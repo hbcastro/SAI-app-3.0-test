@@ -21,8 +21,8 @@ Organização de Projeto
 │  
 ├── models -> Arquivos de modelos treinados, escalonadores e afins  
 │  
-├── notebooks -> Jupyter notebooks. Convenção de nomeação é um número (para  
-│                 ordenação) as iniciais do criados e uma descrição curta delimitada `-`  
+├── notebooks -> Jupyter notebooks. Convenção de nomeação é um número (para
+│                 ordenação) as iniciais do criados e uma descrição curta delimitada, como
 │                `1.0-gl-initial-data-exploration`.  
 │  
 ├── README.md  
