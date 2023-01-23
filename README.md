@@ -1,0 +1,44 @@
+Padrão de Projeto - Inteligência Industrial IHM
+==============================
+
+Este repositório contém a estrutura básica a ser seguida em projetos de
+ciência dos dados na inteligência industrial.
+
+
+Organização de Projeto
+------------
+
+.
+├── data
+│   ├── external -> Dados não críticos ao pipeline mas úteis para o projeto
+│   ├── interim -> Dados intermediários
+│   ├── processed -> Dados finais para modelagem
+│   └── raw -> Fonte de dados iniciais e IMUTÁVEIS
+│
+├── docs -> Documentações de código, projeto, metadados e afins
+│
+├── Makefile -> Makefiles para automação e registro de comandos manuais
+│
+├── models -> Arquivos de modelos treinados, escalonadores e afins
+│
+├── notebooks -> Jupyter notebooks. Convenção de nomeação é um número (para
+│                 ordenação) as iniciais do criados e uma descrição curta delimitada `-`
+│                `1.0-gl-initial-data-exploration`.
+│
+├── README.md
+│
+└── src -> Armazena .py de estágios DVC e código base
+    │
+    ├── __init__.py -> Torna src um módulo python
+    │
+    └── utils -> Armazena código base
+        │
+        ├── data -> Funções/classes para processamento de dados
+        │
+        ├── features -> Funções/classes para engenharia de features
+        │
+        ├── models -> Funções/classes para treinamento e inferência de modelos
+        │
+        ├── evaluation -> Funções/classes para avaliação de modelos, dados, artefatos, etc.
+        │
+        └── visualization -> Funções/classes para visualização
