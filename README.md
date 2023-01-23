@@ -4,6 +4,9 @@ Padrão de Projeto - Inteligência Industrial IHM
 Este repositório contém a estrutura básica a ser seguida em projetos de
 ciência dos dados na inteligência industrial.
 
+Após clonar, remova o diretório `.git`. Inicie o versionamento git do projeto
+imediatamente em seguida por meio de `git init`.
+
 
 Organização de Projeto
 ------------
