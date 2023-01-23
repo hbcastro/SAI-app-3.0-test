@@ -8,7 +8,7 @@ ciência dos dados na inteligência industrial.
 Organização de Projeto
 ------------
 
-.
+.  
 ├── data  
 │   ├── external -> Dados não críticos ao pipeline mas úteis para o projeto  
 │   ├── interim -> Dados intermediários  
