@@ -27,6 +27,14 @@ Organização de Projeto
 ├── notebooks -> Jupyter notebooks. Convenção de nomeação é um número (para  
 │                 ordenação) as iniciais do criados e uma descrição curta delimitada, como  
 │                `1.0-gl-initial-data-exploration`.  
+│
+├── reports -> Saídas dos estágios finais do pipeline, como métricas e gráficos.
+│   │ 
+│   ├── features -> Salvar lista de features e seu feature importance
+│   │              
+│   ├── figures -> Salvar gráfico de predição, matriz de confusão...
+│   │
+│   └── metrics -> Salvar métricas de avaliação de modelos, como acurácia, MAE, MSE...
 │  
 ├── README.md  
 │  
