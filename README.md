@@ -11,31 +11,28 @@ imediatamente em seguida por meio de `git init`.
 Organização de Projeto
 ------------
 
-.  
+
+```
+root
 ├── data  
-│   ├── external -> Dados não críticos ao pipeline mas úteis para o projeto  
-│   ├── interim -> Dados intermediários  
-│   ├── processed -> Dados finais para modelagem  
-│   └── raw -> Fonte de dados iniciais e IMUTÁVEIS  
-│  
+│   ├── external  -> Dados não críticos ao pipeline mas úteis para o projeto  
+│   ├── interim   -> Dados intermediários  
+│   ├── processed -> Dados finais para modelagem  
+│   └── raw       -> Fonte de dados iniciais e IMUTÁVEIS
+|
 ├── docs -> Documentações de código, projeto, metadados e afins  
-│  
+|
 ├── Makefile -> Makefiles para automação e registro de comandos manuais  
-│  
+|
 ├── models -> Arquivos de modelos treinados, escalonadores e afins  
-│  
-├── notebooks -> Jupyter notebooks. Convenção de nomeação é um número (para  
-│                 ordenação) as iniciais do criados e uma descrição curta delimitada, como  
-│                `1.0-gl-initial-data-exploration`.  
-│
+|
+├── notebooks -> Jupyter notebooks. Convenção de nomeação é um número (para  ordenação) as iniciais do criados e uma descrição curta delimitada, como  `1.0-gl-initial-data-exploration`.  
+|
 ├── reports -> Saídas dos estágios finais do pipeline, como métricas e gráficos.
-│   │ 
 │   ├── features -> Salvar lista de features e seu feature importance
-│   │              
 │   ├── figures -> Salvar gráfico de predição, matriz de confusão...
-│   │
 │   └── metrics -> Salvar métricas de avaliação de modelos, como acurácia, MAE, MSE...
-│  
+|
 ├── README.md  
 │  
 └── src -> Armazena .py de estágios DVC e código base  
@@ -53,3 +50,4 @@ Organização de Projeto
         ├── evaluation -> Funções/classes para avaliação de modelos, dados, artefatos, etc.  
         │  
         └── visualization -> Funções/classes para visualização  
+```
