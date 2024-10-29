@@ -1,10 +1,11 @@
 """Manage MLflow credentials and use."""
 import os
 import random
+import logging
 
+import mlflow
 import numpy as np
 from dotenv import load_dotenv
-import mlflow
 
 
 def config_mlflow():
@@ -82,3 +83,43 @@ def load_registered_model_by_name(model_name: str):
     logged_model = f"runs:/{run_id}/model"
     loaded_model = mlflow.pyfunc.load_model(logged_model)
     return loaded_model
+
+
+def get_registered_model_params(model_name: str) -> list:
+    """
+    Get the features used to train the model.
+
+    Args:
+        model_name: The name of the model to get the features.
+
+    Returns:
+        features: The list of features used to train the model.
+    """
+    config_mlflow()
+    client = mlflow.MlflowClient()
+    registered_model = client.get_registered_model(model_name)
+    run_id = registered_model.latest_versions[-1].run_id
+    params = client.get_run(run_id).data.params
+
+    return params
+
+
+def delete_model_versions(model_name: str):
+    """
+    Delete model versions from an MLflow server, except the first one.
+
+    This function connects to an MLflow server using the provided tracking
+        URI, username, and password.
+    It deletes the model versions from the server, except the first one, in
+        case we want to restart the streaming process.
+
+    Args:
+        model_name: The name of the model to only keep the first version.
+    """
+    config_mlflow()
+    logging.info(f"Deleting all versions of model {model_name} "
+                 "except the first one.")
+    client = mlflow.MlflowClient(tracking_uri=os.getenv("MLFLOW_TRACKING_URI"))
+    for mv in client.search_model_versions(f"name='{model_name}'"):
+        if mv.version != 1:
+            client.delete_model_version(mv.name, mv.version)
