@@ -45,8 +45,8 @@ def create_mlflow_experiment(artifact_location: str,
     config_mlflow()
 
     try:
-        mlflow.create_experiment(
-            experiment_name, artifact_location=artifact_location)
+        mlflow.create_experiment(name=experiment_name,
+                                 artifact_location=artifact_location)
     except mlflow.exceptions.MlflowException:
         pass
 
