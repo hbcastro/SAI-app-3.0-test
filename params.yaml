@@ -1,7 +1,10 @@
 all:
   # MLflow configuration for the project.
-  mlflow_experiment_name: # Add name of experiment here.
-  mlflow_artifact_location: # Add artifact location path in S3 here.
-  mlflow_autolog: # Define autolog for experiments here: False or True.
+  mlflow_experiment_name: #! Add name of experiment here.
+  # tag stages -> dev or prd.
+  # tag version -> change according to the version of the project.
+  mlflow_experiment_tags: { "stage": "dev", "version": "v0.2" }
+  mlflow_artifact_location: #! Add s3 artifact location path here.
+  mlflow_autolog: #! Define autolog for experiments here: False or True.
 
 # Add parameters for other stages here...
