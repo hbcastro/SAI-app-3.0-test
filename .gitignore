@@ -1,0 +1,10 @@
+# environment variables
+.env
+
+# data
+*.xlsx
+*.csv
+
+# python
+*cpython*
+__pycache__/
