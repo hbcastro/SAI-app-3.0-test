@@ -59,8 +59,10 @@ def create_mlflow_experiment(artifact_location: str,
         pass
 
 
-def register_mlflow_model(model_name: str, model_path: str,
-                   model_tags: dict = None, model_alias: str = None) -> None:
+def register_mlflow_model(model_name: str,
+                          model_path: str,
+                          model_tags: dict = None,
+                          model_alias: str = None) -> None:
     """
     Register a model in an MLflow server.
 
@@ -92,7 +94,8 @@ def register_mlflow_model(model_name: str, model_path: str,
             name=model_name, alias=model_alias, version=rm.version)
 
 
-def load_registered_model_by_name(model_name: str) -> mlflow.pyfunc.PyFuncModel:
+def load_registered_model_by_name(
+        model_name: str) -> mlflow.pyfunc.PyFuncModel:
     """
     Loads a pre-trained model from an MLflow server.
 
