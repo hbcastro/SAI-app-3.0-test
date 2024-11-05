@@ -29,7 +29,7 @@ def config_mlflow():
 
 def create_mlflow_experiment(artifact_location: str,
                              experiment_name: str = "exp_mlflow",
-                             autolog: bool = False):
+                             autolog: bool = False) -> None:
     """
     Configure MLflow experiment.
 
@@ -59,7 +59,40 @@ def create_mlflow_experiment(artifact_location: str,
         pass
 
 
-def load_registered_model_by_name(model_name: str):
+def register_mlflow_model(model_name: str, model_path: str,
+                   model_tags: dict = None, model_alias: str = None) -> None:
+    """
+    Register a model in an MLflow server.
+
+    This function connects to an MLflow server using the provided tracking URI,
+    username, and password.
+    It registers the specified model using the provided model name,
+    path, tags and alias.
+
+    Args:
+        model_name (str): The name of the model to register.
+        model_path (str): The path to the model to register.
+            Expected something like: "runs:/{run_id}/artifacts/model"
+        model_tags (dict, optional): The tags to associate with the model.
+            Defaults to None.
+        model_alias (str, optional): The alias to associate with the model.
+            Defaults to None.
+
+    Returns:
+        None
+    """
+    config_mlflow()
+    client = mlflow.MlflowClient(tracking_uri=os.getenv("MLFLOW_TRACKING_URI"))
+
+    rm = mlflow.register_model(
+        model_uri=model_path, name=model_name, tags=model_tags)
+
+    if model_alias is not None:
+        client.set_registered_model_alias(
+            name=model_name, alias=model_alias, version=rm.version)
+
+
+def load_registered_model_by_name(model_name: str) -> mlflow.pyfunc.PyFuncModel:
     """
     Loads a pre-trained model from an MLflow server.
 
@@ -104,7 +137,7 @@ def get_registered_model_params(model_name: str) -> list:
     return params
 
 
-def delete_model_versions(model_name: str):
+def delete_model_versions(model_name: str) -> None:
     """
     Delete model versions from an MLflow server, except the first one.
 
