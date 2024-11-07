@@ -94,6 +94,23 @@ def register_mlflow_model(model_name: str,
             name=model_name, alias=model_alias, version=rm.version)
 
 
+def get_last_updated_experiment() -> str:
+    """
+    Get the name of the last updated experiment.
+
+    This function connects to an MLflow server using the provided tracking URI,
+    username, and password.
+    It retrieves the last updated experiment and returns its name.
+
+    Returns:
+        str: The name of the last updated experiment.
+    """
+    config_mlflow()
+    client = mlflow.MlflowClient(tracking_uri=os.getenv("MLFLOW_TRACKING_URI"))
+    exp = client.search_experiments(order_by=["last_update_time DESC"])[0]
+    return exp.name
+
+
 def load_registered_model_by_name(
         model_name: str) -> mlflow.pyfunc.PyFuncModel:
     """
