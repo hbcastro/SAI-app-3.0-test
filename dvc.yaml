@@ -1,1 +1,40 @@
-# Add DVC Stages here...
+vars:
+  - params.yaml         # torna todas as chaves do params.yaml disponíveis via ${…}
+
+stages:
+
+  # ──────────────────── ESTÁGIO 1: DATA-LOADING ────────────────────────
+  data_loading:
+    cmd: python data_loading.py
+      --input_dir  ${data_loading.raw_files_path}
+      --output_dir ${data_loading.interim_parquet_path}
+      --chunk_size ${data_loading.chunk_size}
+    deps:
+      - ${data_loading.raw_files_path}        # diretório com os .csv/.xlsx
+      - data_loading.py
+      - utils/data/io.py
+    outs:
+      - ${data_loading.interim_parquet_path}  # diretório gerado
+    params:
+      - data_loading.raw_files_path
+      - data_loading.interim_parquet_path
+      - data_loading.chunk_size
+    desc: "Converte .csv/.xlsx em .parquet normalizados"
+
+  # ──────────────────── ESTÁGIO 2: DATA-VALIDATION ─────────────────────
+  data_validation:
+    cmd: python data_validation.py
+    deps:
+      - ${data_validation.parquet_dir}
+      - data_validation.py
+      - utils/data/tests_functions.py
+    params:
+      - data_validation.null_ratio_max
+      - data_validation.dup_row_ratio_max
+      - data_validation.outlier_ratio_max
+      - data_validation.iqr_k
+      - data_validation.const_eps
+      - data_validation.quasi_lim
+      - data_validation.files
+    outs: []          # validação não gera artefato versionado
+    desc: "Executa a bateria de testes de qualidade nos .parquet gerados"
