@@ -1,5 +1,5 @@
 vars:
-  - params.yaml         # torna todas as chaves do params.yaml disponíveis via ${…}
+  - params.yaml         # torna todas as chaves do params disponíveis via ${…}
 
 stages:
 
