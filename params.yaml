@@ -7,4 +7,52 @@ all:
   mlflow_artifact_location: #! Add s3 artifact location path here.
   mlflow_autolog: #! Define autolog for experiments here: False or True.
 
-# Add parameters for other stages here...
+paths:
+  raw_dir: &raw_dir data/raw
+  interim_dir: &interim_dir data/interim_parquet   # saída .parquet
+data_loading:
+  raw_files_path: *raw_dir
+  interim_parquet_path: *interim_dir
+  chunk_size: 100000
+
+  # arquivos a carregar
+  files: &source_files
+    - 142_DADOS_PID_SECAGEM-BRAAX3L1Y0X5C3.csv
+    - 142_DADOS_PID_SECAGEM.csv
+    - MES - Inf. Produção Secagem 1.xlsx
+    - MES - Inf. Produção Secagem 2.xlsx
+    - MES - Métricas.xlsx
+    - PIMS - Secadores.xlsx
+    - PIMS - Sep. Magnetica.xlsx
+    - TAG's - PlantTriage.xlsx
+    - Variáveis AR.xlsx
+
+  # colunas candidatas a timestamp – parametrizado!
+  timestamp_columns:
+    - Timestamp
+    - Timestamps
+    - Date
+    - Período da amostra
+    - Hora de início
+
+# ───────────────────────── ESTÁGIO 2 – DATA-VALIDATION ───────────────────
+data_validation:
+  parquet_dir: *interim_dir
+  files:
+    - 142_DADOS_PID_SECAGEM-BRAAX3L1Y0X5C3      # mesmas bases, porém sem extensão
+    - 142_DADOS_PID_SECAGEM
+    - MES - Inf. Produção Secagem 1
+    - MES - Inf. Produção Secagem 2
+    - MES - Métricas
+    - PIMS - Secadores
+    - PIMS - Sep. Magnetica
+    - TAG's - PlantTriage
+    - Variáveis AR
+
+  # Limites/hiper-parâmetros usados nas funções de teste
+  null_ratio_max:    0.20   # 20 %
+  dup_row_ratio_max: 0.01   # 1 %
+  outlier_ratio_max: 0.05   # 5 %
+  iqr_k:             1.5
+  const_eps:         0.0001
+  quasi_lim:         0.01
