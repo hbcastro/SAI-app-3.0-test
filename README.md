@@ -1,4 +1,4 @@
-Padrão de Projeto - Inteligência Industrial IHM
+Padrão de Projeto - Inteligência Industrial IHM.
 ==============================
 
 Este repositório contém a estrutura básica a ser seguida em projetos de
