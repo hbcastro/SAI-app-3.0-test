@@ -1,0 +1,5 @@
+[core]
+    remote = aws
+    autostage = true
+['remote "aws"']
+    url = s3://ds-capacitacao-homero-castro/dvc/
