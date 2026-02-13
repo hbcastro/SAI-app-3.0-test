@@ -54,8 +54,10 @@ def mock_yaml_file():
     Returns:
         MagicMock: A mock object simulating the open function.
     """
+
     def _mock_file(data):
         return mock_open(read_data=data)
+
     return _mock_file
 
 
@@ -71,9 +73,11 @@ def mock_sys_argv():
     Yields:
         None
     """
+
     def _mock_argv(argv):
-        with patch.object(sys, 'argv', argv):
+        with patch.object(sys, "argv", argv):
             yield
+
     return _mock_argv
 
 
@@ -99,8 +103,7 @@ def test_get_params_with_stage_fn_and_all(params_with_all, mock_yaml_file):
         assert params == expected
 
 
-def test_get_params_with_stage_fn_without_all(
-        params_without_all, mock_yaml_file):
+def test_get_params_with_stage_fn_without_all(params_without_all, mock_yaml_file):
     """
     Test get_params with stage_fn but without 'all' in params.yaml.
 
@@ -135,8 +138,7 @@ def test_get_params_missing_stage_fn(params_without_all, mock_yaml_file):
         assert "Is the stage file name" in str(exc_info.value)
 
 
-def test_get_params_with_inferred_stage_fn_and_all(
-        params_with_all, mock_yaml_file):
+def test_get_params_with_inferred_stage_fn_and_all(params_with_all, mock_yaml_file):
     """
     Test get_params without stage_fn, inferring from sys.argv with 'all'
     present.
@@ -149,7 +151,7 @@ def test_get_params_with_inferred_stage_fn_and_all(
         parameters.
     """
     test_argv = ["stage1.py"]
-    with patch.object(sys, 'argv', test_argv):
+    with patch.object(sys, "argv", test_argv):
         with patch("builtins.open", mock_yaml_file(params_with_all)):
             params = get_params()
             expected = {
@@ -162,7 +164,8 @@ def test_get_params_with_inferred_stage_fn_and_all(
 
 
 def test_get_params_with_inferred_stage_fn_without_all(
-        params_without_all, mock_yaml_file):
+    params_without_all, mock_yaml_file
+):
     """
     Test get_params without stage_fn, inferring from sys.argv without 'all'.
 
@@ -174,7 +177,7 @@ def test_get_params_with_inferred_stage_fn_without_all(
         parameters.
     """
     test_argv = ["stage1.py"]
-    with patch.object(sys, 'argv', test_argv):
+    with patch.object(sys, "argv", test_argv):
         with patch("builtins.open", mock_yaml_file(params_without_all)):
             params = get_params()
             expected = {
@@ -184,8 +187,7 @@ def test_get_params_with_inferred_stage_fn_without_all(
             assert params == expected
 
 
-def test_get_params_missing_all_and_stage(
-        params_without_all, mock_yaml_file):
+def test_get_params_missing_all_and_stage(params_without_all, mock_yaml_file):
     """
     Test get_params without stage_fn and nonexistent inferred stage.
 
@@ -196,7 +198,7 @@ def test_get_params_missing_all_and_stage(
         A KeyError is raised with an appropriate error message.
     """
     test_argv = ["nonexistent_stage.py"]
-    with patch.object(sys, 'argv', test_argv):
+    with patch.object(sys, "argv", test_argv):
         with patch("builtins.open", mock_yaml_file(params_without_all)):
             with pytest.raises(KeyError) as exc_info:
                 get_params()
