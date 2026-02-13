@@ -28,11 +28,10 @@ def test_configure_logging_basic_config_called_correctly():
         logging.basicConfig is called once with level=logging.INFO and the
         correct format string.
     """
-    with patch('logging.basicConfig') as mock_basic_config:
+    with patch("logging.basicConfig") as mock_basic_config:
         configure_logging()
         mock_basic_config.assert_called_once_with(
-            level=logging.INFO,
-            format='%(asctime)s - %(levelname)s - %(message)s'
+            level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
         )
 
 
@@ -47,9 +46,9 @@ def test_configure_logging_file_handler_created():
         logging.FileHandler is instantiated once with the argument
         'logs/dvc_logs.log'.
     """
-    with patch('logging.FileHandler') as mock_file_handler:
+    with patch("logging.FileHandler") as mock_file_handler:
         configure_logging()
-        mock_file_handler.assert_called_once_with('logs/dvc_logs.log')
+        mock_file_handler.assert_called_once_with("logs/dvc_logs.log")
 
 
 def test_configure_logging_file_handler_level_set():
@@ -63,7 +62,7 @@ def test_configure_logging_file_handler_level_set():
         logging.DEBUG.
     """
     mock_handler = MagicMock()
-    with patch('logging.FileHandler', return_value=mock_handler):
+    with patch("logging.FileHandler", return_value=mock_handler):
         configure_logging()
         mock_handler.setLevel.assert_called_once_with(logging.DEBUG)
 
@@ -81,12 +80,14 @@ def test_configure_logging_formatter_set():
         with this Formatter.
     """
     mock_handler = MagicMock()
-    with patch('logging.FileHandler',
-               return_value=mock_handler) as _, \
-         patch('logging.Formatter') as mock_formatter:
+    with (
+        patch("logging.FileHandler", return_value=mock_handler) as _,
+        patch("logging.Formatter") as mock_formatter,
+    ):
         configure_logging()
         mock_formatter.assert_called_once_with(
-            '%(asctime)s - %(levelname)s - %(message)s')
+            "%(asctime)s - %(levelname)s - %(message)s"
+        )
         mock_handler.setFormatter.assert_called_once()
 
 
@@ -102,8 +103,10 @@ def test_configure_logging_handler_added_to_logger():
         FileHandler.
     """
     mock_handler = MagicMock()
-    with patch('logging.FileHandler', return_value=mock_handler), \
-         patch('logging.getLogger') as mock_get_logger:
+    with (
+        patch("logging.FileHandler", return_value=mock_handler),
+        patch("logging.getLogger") as mock_get_logger,
+    ):
         mock_logger = MagicMock()
         mock_get_logger.return_value = mock_logger
         configure_logging()

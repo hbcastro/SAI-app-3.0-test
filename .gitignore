@@ -5,6 +5,9 @@
 *.xlsx
 *.csv
 
+# image
+*.png
+
 # python
 *cpython*
 __pycache__/

@@ -1,4 +1,5 @@
 """Manage MLflow credentials and use."""
+
 import os
 import random
 import logging
@@ -18,18 +19,17 @@ def config_mlflow():
     os.environ["MLFLOW_TRACKING_USERNAME"] = POSTGRES_USER
     os.environ["MLFLOW_TRACKING_PASSWORD"] = POSTGRES_PASSWORD
     os.environ["POSTGRES_DB_MLFLOW"] = POSTGRES_DB_MLFLOW
-    os.environ["MLFLOW_TRACKING_URI"] = (
-        "postgresql+psycopg2://{}:{}@{}/{}".format(
-            POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST,
-            POSTGRES_DB_MLFLOW))
-    os.environ['PYTHONHASHSEED'] = str(2506)
+    os.environ["MLFLOW_TRACKING_URI"] = "postgresql+psycopg2://{}:{}@{}/{}".format(
+        POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_DB_MLFLOW
+    )
+    os.environ["PYTHONHASHSEED"] = str(2506)
     np.random.seed(2506)
     random.seed(2506)
 
 
-def create_mlflow_experiment(artifact_location: str,
-                             experiment_name: str = "exp_mlflow",
-                             autolog: bool = False) -> None:
+def create_mlflow_experiment(
+    artifact_location: str, experiment_name: str = "exp_mlflow", autolog: bool = False
+) -> None:
     """
     Configure MLflow experiment.
 
@@ -46,8 +46,9 @@ def create_mlflow_experiment(artifact_location: str,
     config_mlflow()
 
     try:
-        mlflow.create_experiment(name=experiment_name,
-                                 artifact_location=artifact_location)
+        mlflow.create_experiment(
+            name=experiment_name, artifact_location=artifact_location
+        )
     except mlflow.exceptions.MlflowException:
         pass
 
@@ -59,10 +60,9 @@ def create_mlflow_experiment(artifact_location: str,
         pass
 
 
-def register_mlflow_model(model_name: str,
-                          model_path: str,
-                          model_tags: dict = None,
-                          model_alias: str = None) -> None:
+def register_mlflow_model(
+    model_name: str, model_path: str, model_tags: dict = None, model_alias: str = None
+) -> None:
     """
     Register a model in an MLflow server.
 
@@ -86,12 +86,12 @@ def register_mlflow_model(model_name: str,
     config_mlflow()
     client = mlflow.MlflowClient(tracking_uri=os.getenv("MLFLOW_TRACKING_URI"))
 
-    rm = mlflow.register_model(
-        model_uri=model_path, name=model_name, tags=model_tags)
+    rm = mlflow.register_model(model_uri=model_path, name=model_name, tags=model_tags)
 
     if model_alias is not None:
         client.set_registered_model_alias(
-            name=model_name, alias=model_alias, version=rm.version)
+            name=model_name, alias=model_alias, version=rm.version
+        )
 
 
 def get_last_updated_experiment() -> str:
@@ -111,8 +111,7 @@ def get_last_updated_experiment() -> str:
     return exp.name
 
 
-def load_registered_model_by_name(
-        model_name: str) -> mlflow.pyfunc.PyFuncModel:
+def load_registered_model_by_name(model_name: str) -> mlflow.pyfunc.PyFuncModel:
     """
     Loads a pre-trained model from an MLflow server.
 
@@ -170,8 +169,7 @@ def delete_model_versions(model_name: str) -> None:
         model_name: The name of the model to only keep the first version.
     """
     config_mlflow()
-    logging.info(f"Deleting all versions of model {model_name} "
-                 "except the first one.")
+    logging.info(f"Deleting all versions of model {model_name} except the first one.")
     client = mlflow.MlflowClient(tracking_uri=os.getenv("MLFLOW_TRACKING_URI"))
     for mv in client.search_model_versions(f"name='{model_name}'"):
         if mv.version != 1:
