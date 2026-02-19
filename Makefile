@@ -7,6 +7,16 @@ clean:
 prepare_environment:
 	pip install -r requirements.txt
 
+## Verify all documents with ruff but doesn't fix then
+check:
+	-ruff check .
+	-ruff format --check --diff .
+
+## Automatically apply the changes with ruff'
+format:
+	ruff check --fix .
+	ruff format .
+
 help:
 	@echo "$$(tput bold)Available rules:$$(tput sgr0)"
 	@echo
