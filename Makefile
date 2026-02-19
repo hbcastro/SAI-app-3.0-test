@@ -7,6 +7,21 @@ clean:
 prepare_environment:
 	pip install -r requirements.txt
 
+.PHONY: lint format check
+
+# Roda a verificação completa sem alterar os arquivos
+check:
+	-ruff check .
+	-ruff format --check --diff .
+
+# Aplica as correções automaticamente
+format:
+	ruff check --fix .
+	ruff format .
+
+# Atalho para rodar tudo de uma vez
+lint: format check
+
 help:
 	@echo "$$(tput bold)Available rules:$$(tput sgr0)"
 	@echo
