@@ -5,6 +5,7 @@ stages:
     - src/data_preprocessing.py
     - src/utils/data/io.py
     - src/utils/data/preprocessing.py
+    - data/raw
     params:
     - data_preprocessing
     outs:

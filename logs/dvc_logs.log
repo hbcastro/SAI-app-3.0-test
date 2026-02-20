@@ -79,3 +79,21 @@
 
 2026-02-20 14:54:30,108 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
 
+2026-02-20 15:59:14,549 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-20 15:59:16,379 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-20 15:59:16,585 - INFO - Data aggregated by 1h, using median
+2026-02-20 15:59:16,590 - INFO - New features with 1 to 6 lags inserted.
+2026-02-20 15:59:16,703 - INFO - Preprocessed data saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-20 15:59:16,704 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-02-20 15:59:47,624 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-20 15:59:50,046 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-20 15:59:50,236 - INFO - Data aggregated by 1h, using median
+2026-02-20 15:59:50,240 - INFO - New features with 1 to 5 lags inserted.
+2026-02-20 15:59:50,325 - INFO - Preprocessed data saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-20 15:59:50,325 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
