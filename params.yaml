@@ -8,3 +8,10 @@ all:
   mlflow_autolog: #! Define autolog for experiments here: False or True.
 
 # Add parameters for other stages here...
+
+preprocessing:
+  raw_data_path: "data/raw/MiningProcess_Flotation_Plant_Database"
+  processed_data_path: "data/interim/preprocessed"
+  aggregate_by: "1h"
+  aggregate_with: "median"
+  n_lags: 5
