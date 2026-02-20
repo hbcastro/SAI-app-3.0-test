@@ -4,6 +4,7 @@
 # data
 *.xlsx
 *.csv
+*.parquet
 
 # image
 *.png

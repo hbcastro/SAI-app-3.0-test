@@ -1,28 +1,24 @@
-""" Module with functions to preprocess the raw data. """
-import pandas as pd
-import logging
-from src.utils.dvc.dvclogging import configure_logging
+"""Module with functions to preprocess the raw data."""
 
-def aggregate_data(df: pd.DataFrame, sample_time: int, method: str) -> pd.DataFrame:
+import pandas as pd
+
+
+def aggregate_data(df: pd.DataFrame, sample_time: str, method: str) -> pd.DataFrame:
     """
     Aggregates the data with a specific sample time and method.
 
     Args:
         df: DataFrame to be aggegated.
-        sample_time: Period to resampling.
-        method: MEthod of aggregation (e.g. mean, median)
-    
+        sample_time: Period to resampling ("1h", "1d", "1m" etc.).
+        method: MEthod of aggregation (mean, median, max etc.)
+
     Returns:
         agg_df: Aggregated DataFrame
     """
-
-    configure_logging()
-
-    logging.info(f"Agregating the dataset by {sample_time} with {method}.")
     agg_df = df.resample(sample_time).agg(method).dropna(how="all")
-    logging.info("Aggregation completed.")
 
     return agg_df
+
 
 def insert_lag(df: pd.DataFrame, n_lags: int) -> pd.DataFrame:
     """
