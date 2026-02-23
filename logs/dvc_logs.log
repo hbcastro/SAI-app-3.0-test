@@ -97,3 +97,57 @@
 
 2026-02-20 15:59:50,325 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
 
+2026-02-23 10:49:59,211 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 10:49:59,420 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 10:50:46,180 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 10:50:46,227 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 10:51:05,593 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 10:51:05,634 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 10:51:08,577 - INFO - 15 features selected using rank and not considering % Iron Concentrate
+2026-02-23 11:02:01,726 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-23 11:02:03,846 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-23 11:02:04,061 - INFO - Data aggregated by 1h, using median
+2026-02-23 11:02:04,066 - INFO - New features with 1 to 5 lags inserted.
+2026-02-23 11:02:04,144 - INFO - Preprocessed data saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-23 11:02:04,144 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-02-23 11:02:19,789 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 11:02:19,834 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 11:03:34,273 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 11:03:34,316 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 11:03:39,079 - INFO - 15 features selected using rank and not considering % Iron Concentrate
+2026-02-23 11:03:39,096 - INFO - Data with selected features saved to data/processed/feature_selection_result.parquet
+2026-02-23 11:03:39,096 - INFO - 
+========== FEATURES SELECTED ==========
+
+2026-02-23 11:03:59,660 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 11:03:59,702 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 11:04:02,539 - INFO - 15 features selected using rank and not considering % Iron Concentrate
+2026-02-23 11:04:02,554 - INFO - Data with selected features saved to data/processed/feature_selection_result.parquet
+
+2026-02-23 11:04:02,554 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-23 11:06:04,470 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 11:06:04,513 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 11:06:07,211 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-23 11:06:07,244 - INFO - Data with selected features saved to data/processed/feature_selection_result.parquet
+
+2026-02-23 11:06:07,244 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-23 11:14:32,754 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 11:14:32,796 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 11:14:35,553 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-23 11:14:35,579 - INFO - Data with selected features saved to data/processed/feature_selection_result.parquet
+
+2026-02-23 11:14:35,579 - INFO - ========== FEATURES SELECTED ==========
+

@@ -10,8 +10,8 @@ stages:
       nfiles: 2
     - path: src/data_preprocessing.py
       hash: md5
-      md5: 5c8a3692cab061799e243e1c08b52346
-      size: 1131
+      md5: a7b53c06a3a0b8fbca52b024caed77d1
+      size: 1134
     - path: src/utils/data/io.py
       hash: md5
       md5: 567a7b0636f00301d959d8b7d1073238
@@ -24,7 +24,7 @@ stages:
       params.yaml:
         data_preprocessing:
           raw_data_path: data/raw/MiningProcess_Flotation_Plant_Database.csv
-          processed_data_path: data/interim/preprocessed.parquet
+          preprocessed_data_path: data/interim/preprocessed.parquet
           aggregate_by: 1h
           aggregate_with: median
           n_lags: 5
@@ -33,3 +33,40 @@ stages:
       hash: md5
       md5: 646ebe38de58d26c7720ebc4207a30b3
       size: 3240819
+  feature_selection:
+    cmd: python src/feature_selection.py
+    deps:
+    - path: data/interim
+      hash: md5
+      md5: 1564744fb7704cf590e22dd6d2e4b30a.dir
+      size: 3240819
+      nfiles: 2
+    - path: src/utils/features/featureengineering.py
+      hash: md5
+      md5: 2076ac8ab6172ad149d02f22e6e49fbc
+      size: 3012
+    params:
+      params.yaml:
+        feature_selection:
+          preprocessed_data_path: data/interim/preprocessed.parquet
+          selected_data_path: data/processed/feature_selection_result.parquet
+          method: rank
+          target: '% Silica Concentrate'
+          consider_iron_concentrate: false
+          n_features: 30
+          Random_Forest_params:
+            n_estimators: 100
+            criterion: squared_error
+            max_depth: 5
+            min_samples_split: 2
+            min_samples_leaf: 1
+            min_weight_fraction_leaf: 0.0
+            max_features: 1
+            max_leaf_nodes: 2
+            bootstrap: true
+            random_state: 42
+    outs:
+    - path: data/processed/feature_selection_result.parquet
+      hash: md5
+      md5: b0f13d26953e12809ce9c82395cf4c70
+      size: 741400

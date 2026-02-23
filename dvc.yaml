@@ -10,3 +10,12 @@ stages:
     - data_preprocessing
     outs:
     - data/interim/preprocessed.parquet
+  feature_selection:
+    cmd: python src/feature_selection.py
+    deps:
+    - src/utils/features/featureengineering.py
+    - data/interim
+    params:
+    - feature_selection
+    outs:
+    - data/processed/feature_selection_result.parquet

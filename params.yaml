@@ -1,4 +1,5 @@
 all:
+  seed: 42
   # MLflow configuration for the project.
   mlflow_experiment_name: #! Add name of experiment here.
   # tag stages -> dev or prd.
@@ -11,7 +12,29 @@ all:
 
 data_preprocessing:
   raw_data_path: "data/raw/MiningProcess_Flotation_Plant_Database.csv"
-  processed_data_path: "data/interim/preprocessed.parquet"
+  preprocessed_data_path: "data/interim/preprocessed.parquet"
   aggregate_by: "1h"
   aggregate_with: "median"
   n_lags: 5
+
+feature_selection:
+  preprocessed_data_path: "data/interim/preprocessed.parquet"
+  selected_data_path: "data/processed/feature_selection_result.parquet"
+
+  method: "rank"
+  target: "% Silica Concentrate"
+  consider_iron_concentrate: False
+  n_features: 30
+
+  Random_Forest_params:
+    n_estimators: 100
+    criterion: 'squared_error'
+    max_depth: 5
+    min_samples_split: 2
+    min_samples_leaf: 1
+    min_weight_fraction_leaf: 0.0
+    max_features: 1
+    max_leaf_nodes: 2
+    bootstrap: True
+    random_state: 42
+  

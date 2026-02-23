@@ -10,7 +10,7 @@ if __name__ == "__main__":
     params = get_params()
 
     RAW_PATH = params["raw_data_path"]
-    PROCESSED_PATH = params["processed_data_path"]
+    PROCESSED_PATH = params["preprocessed_data_path"]
 
     RESAMPLE_TIME = params["aggregate_by"]
     AGG_METHOD = params["aggregate_with"]
