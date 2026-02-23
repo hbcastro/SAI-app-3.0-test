@@ -18,9 +18,17 @@ data_preprocessing:
   use_shifted_features: True
   n_lags: 5
 
+data_split:
+  preprocessed_data_path: "data/interim/preprocessed.parquet"
+  ratios: [0.7, 0.2, 0.1] # Train, Validation, Test
+  filepaths:
+  - "data/processed/train_data.parquet"
+  - "data/processed/valid_data.parquet"
+  - "data/processed/test_data.parquet"
+
 feature_selection:
   preprocessed_data_path: "data/interim/preprocessed.parquet"
-  selected_data_path: "data/processed/feature_selection_result.parquet"
+  selected_data_path: "data/interim/feature_selection_result.parquet"
 
   method: "vote"
   target: "% Silica Concentrate"

@@ -1,7 +1,36 @@
 import pandas as pd
 from sklearn.feature_selection import mutual_info_regression
 from sklearn.ensemble import RandomForestRegressor
+from dvc.dvclogging import configure_logging
+from data.io import save_df_as_parquet
+import logging
 
+def data_split(df: pd.DataFrame, ratios: list, filepaths: list) -> None:
+    """
+    Separates a pandas DataFrame into 3 datasets, *train*, *validation* and *test*
+    according to the specifics ratios.
+
+    Args:
+        df: DataFrame to be splitted;
+        ratios: ratios of train, validation and test (e.g. [0.7, 0.2, 0.1]);
+        filepaths: paths to save datasets os train, validation and test.
+    """
+    assert sum(ratios) == 1.0, "Ratios must sum 1."
+    
+    n = len(df)
+    
+    train_end = int(n * ratios[0])
+    val_end = int(n * (ratios[0] + ratios[1]))
+    
+    train = df.iloc[:train_end]
+    val = df.iloc[train_end:val_end]
+    test = df.iloc[val_end:]
+
+    save_df_as_parquet(train, filepaths[0])
+    save_df_as_parquet(val, filepaths[1])
+    save_df_as_parquet(test, filepaths[2])
+    
+    return train, val, test
 
 def feature_selection(
     df: pd.DataFrame,
@@ -23,8 +52,8 @@ def feature_selection(
         df: pandas DataFrame with processed data;
         method: method used to select the features, can either be "rank" or "vote";
         target: target variable name;
-        rf_params: Parameters of the Random Forest model used for feature importance;
-        consider_iron_conc: Indicates if the feature "% Iron Concentrate" should be considered
+        rf_params: parameters of the Random Forest model used for feature importance;
+        consider_iron_conc: indicates if the feature "% Iron Concentrate" should be considered
             on the possibly selected features;
         n_features: number of features to be selected.
 
@@ -32,55 +61,61 @@ def feature_selection(
         df_selected: pandas DataFrame with only the selected features.
     """
 
+    configure_logging()
+
     df_diff = df.diff().dropna()
 
-    corr_w_target_pearson = abs(
-        df_diff.corr(method="pearson")[target].to_frame(name="Pearson Corr (abs)")
-    )
-
-    corr_w_target_spearman = abs(
-        df_diff.corr(method="spearman")[target].to_frame(name="Spearman Corr (abs)")
-    )
-
-    # Using the same features/lags to calculate Mutual Information score
-    X = df_diff.drop(columns=[target])
+    to_drop = [target]
+    if not consider_iron_conc and "% Iron Concentrate" in df_diff.columns:
+        to_drop.append("% Iron Concentrate")
+        
+    X = df_diff.drop(columns=to_drop)
     y = df_diff[target]
 
-    mi_scores = mutual_info_regression(X, y, random_state=42)
+    # Correlation metrics
+    pearson = X.corrwith(y, method="pearson").abs()
+    spearman = X.corrwith(y, method="spearman").abs()
 
-    corr_w_target_MI = pd.DataFrame(mi_scores, index=X.columns, columns=["MI Score"])
+    # Mutual information
+    mi_scores = pd.Series(
+        mutual_info_regression(X, y, random_state=42), 
+        index=X.columns
+    )
+
+    # Random Forest feature importance
+    rf = RandomForestRegressor(**rf_params)
+    rf.fit(X, y)
+    rf_importance = pd.Series(rf.feature_importances_, index=X.columns)
 
     # Comparing the values found by each method
-    corr_w_target = pd.concat(
-        [corr_w_target_pearson, corr_w_target_spearman, corr_w_target_MI], axis=1
-    )
+    scores = pd.DataFrame({
+        "pearson": pearson,
+        "spearman": spearman,
+        "mi": mi_scores,
+        "rf": rf_importance
+    })
+    try:
+        if method == "rank":
+            rankings = scores.rank(ascending=False)
+            selected_features = rankings.mean(axis=1).nsmallest(n_features).index
+        
+        elif method == "vote":
+            votes = pd.DataFrame(False, index=scores.index, columns=scores.columns)
 
-    # Using a RandomForest regressor to measure feature importance
-    if consider_iron_conc:
-        X = df_diff.drop(columns=[target])
-        corr_w_target = corr_w_target.drop(index=[target])
-    else:
-        X = df_diff.drop(columns=[target, "% Iron Concentrate"])
-        corr_w_target = corr_w_target.drop(index=[target, "% Iron Concentrate"])
-    y = df_diff[target]
+            for coluna in scores.columns:
+                top_features_metric = scores[coluna].nlargest(n_features).index
+                votes.loc[top_features_metric, coluna] = True
 
-    rf_selector = RandomForestRegressor(**rf_params)
-
-    rf_selector.fit(X, y)
-
-    importances = pd.DataFrame(
-        {"feature": X.columns, "importance": rf_selector.feature_importances_}
-    )
-    importances = importances.set_index("feature")
-
-    df_consensual = pd.concat([corr_w_target, importances], axis=1)
-    rankings = df_consensual.rank(ascending=False)
-    df_consensual["Mean_Rank"] = rankings.mean(axis=1)
-
-    selected_features = (
-        df_consensual.sort_values("Mean_Rank").head(n_features).index.tolist()
-    )
-
+            votes['Total_votes'] = votes.sum(axis=1)
+            approved_features = votes[votes['Total_votes'] >= 2]
+            selected_features = approved_features.index.tolist()
+        
+        else:
+            raise ValueError(f"Method '{method}' not recognized. Use 'rank' or 'vote'.")
+    
+    except ValueError as e:
+        logging.error(f"Invalid method selected: {e}")
+    
     df_selected = df[selected_features]
     return df_selected
 

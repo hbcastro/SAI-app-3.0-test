@@ -20,4 +20,4 @@ stages:
     params:
     - feature_selection
     outs:
-    - data/processed/feature_selection_result.parquet
+    - data/interim/feature_selection_result.parquet
