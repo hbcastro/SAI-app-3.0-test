@@ -44,6 +44,42 @@ def load_csv_data(filepath: str) -> pd.DataFrame:
         raise (f"Unexpected error loading the data: {e}")
 
 
+def load_parquet_data(filepath: str) -> pd.DataFrame:
+    """
+    Load the CSV file and return it as a pandas DataFrame.
+
+    Args:
+        filepath: Path to CSV file.
+
+    Returns:
+        df: pandas DataFrame with the data.
+
+    Raises:
+        FileNotFoundError: If file not found.
+        ValueError: If file empty or poorly formatted.
+        Exception: For other unexpected I/O erros.
+    """
+
+    try:
+        path = Path(filepath)
+
+        if not path.exists():
+            raise FileNotFoundError(f"File not found: {filepath}")
+
+        df = pd.read_parquet(filepath)
+
+        return df
+
+    except FileNotFoundError as e:
+        raise (f"Path error: {e}")
+
+    except pd.errors.EmptyDataError:
+        raise ("CSV file is empty")
+
+    except Exception as e:
+        raise (f"Unexpected error loading the data: {e}")
+
+
 def save_df_as_parquet(df: pd.DataFrame, filepath: str) -> None:
     """
     Save a pandas DataFrame as a parquet on a specific path.

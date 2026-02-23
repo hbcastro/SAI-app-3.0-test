@@ -1,4 +1,4 @@
-import pandas as pd
+from utils.data.io import load_parquet_data, save_df_as_parquet
 from utils.features.featureengineering import feature_selection
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
@@ -18,7 +18,7 @@ if __name__ == "__main__":
 
     logging.info("========== SELECTING FEATURES ==========\n")
 
-    df_preprocessed = pd.read_parquet(INPUT_DATA_PATH)
+    df_preprocessed = load_parquet_data(INPUT_DATA_PATH)
     logging.info(f"Preprocessed df loaded from {INPUT_DATA_PATH}")
 
     df_selected = feature_selection(
@@ -29,6 +29,7 @@ if __name__ == "__main__":
         CONSIDER_IRON_CONCENTRATE,
         N_FEATURES,
     )
+
     if CONSIDER_IRON_CONCENTRATE:
         logging.info(
             f"{len(df_selected.columns)} features selected using {FS_METHOD} and considering % Iron Concentrate"
@@ -38,7 +39,7 @@ if __name__ == "__main__":
             f"{len(df_selected.columns)} features selected using {FS_METHOD} and not considering % Iron Concentrate"
         )
 
-    df_selected.to_parquet(OUTPUT_DATA_PATH)
+    save_df_as_parquet(df_selected, OUTPUT_DATA_PATH)
 
     logging.info(f"Data with selected features saved to {OUTPUT_DATA_PATH}\n")
 

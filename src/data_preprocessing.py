@@ -15,6 +15,8 @@ if __name__ == "__main__":
     RESAMPLE_TIME = params["aggregate_by"]
     AGG_METHOD = params["aggregate_with"]
 
+    SHIFTED_FEATURES = params["use_shifted_features"]
+
     N_LAGS = params["n_lags"]
 
     logging.info("========= LOADING AND PREPROCESSING DATA  ========\n")
@@ -25,10 +27,14 @@ if __name__ == "__main__":
     agg_df = aggregate_data(raw_df, "1h", "median")
     logging.info(f"Data aggregated by {RESAMPLE_TIME}, using {AGG_METHOD}")
 
-    shifted_df = insert_lag(agg_df, N_LAGS)
-    logging.info(f"New features with 1 to {N_LAGS} lags inserted.")
+    if SHIFTED_FEATURES:
+        shifted_df = insert_lag(agg_df, N_LAGS)
+        logging.info(f"New features with 1 to {N_LAGS} lags inserted.")
 
-    save_df_as_parquet(shifted_df, PROCESSED_PATH)
-    logging.info(f"Preprocessed data saved as parquet to {PROCESSED_PATH}\n")
+        save_df_as_parquet(shifted_df, PROCESSED_PATH)
+        logging.info(f"Preprocessed data with lags saved as parquet to {PROCESSED_PATH}\n")
+    else:
+        save_df_as_parquet(agg_df, PROCESSED_PATH)
+        logging.info(f"Preprocessed data without lags saved as parquet to {PROCESSED_PATH}\n")
 
     logging.info("========= DATA PREPROCESSED SUCCESSFULLY  =========\n")

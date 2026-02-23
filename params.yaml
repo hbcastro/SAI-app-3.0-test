@@ -15,13 +15,14 @@ data_preprocessing:
   preprocessed_data_path: "data/interim/preprocessed.parquet"
   aggregate_by: "1h"
   aggregate_with: "median"
+  use_shifted_features: True
   n_lags: 5
 
 feature_selection:
   preprocessed_data_path: "data/interim/preprocessed.parquet"
   selected_data_path: "data/processed/feature_selection_result.parquet"
 
-  method: "rank"
+  method: "vote"
   target: "% Silica Concentrate"
   consider_iron_concentrate: False
   n_features: 30
@@ -37,4 +38,3 @@ feature_selection:
     max_leaf_nodes: 2
     bootstrap: True
     random_state: 42
-  

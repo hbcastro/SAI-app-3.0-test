@@ -151,3 +151,20 @@
 
 2026-02-23 11:14:35,579 - INFO - ========== FEATURES SELECTED ==========
 
+2026-02-23 13:02:51,502 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-23 13:02:53,638 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-23 13:02:53,848 - INFO - Data aggregated by 1h, using median
+2026-02-23 13:02:53,852 - INFO - New features with 1 to 5 lags inserted.
+2026-02-23 13:02:53,951 - INFO - Preprocessed data with lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-23 13:02:53,951 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-02-23 13:02:56,372 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-23 13:02:56,431 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-23 13:02:59,295 - INFO - 30 features selected using vote and not considering % Iron Concentrate
+2026-02-23 13:02:59,322 - INFO - Data with selected features saved to data/processed/feature_selection_result.parquet
+
+2026-02-23 13:02:59,322 - INFO - ========== FEATURES SELECTED ==========
+

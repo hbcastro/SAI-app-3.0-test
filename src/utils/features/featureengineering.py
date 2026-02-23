@@ -77,7 +77,10 @@ def feature_selection(
     rankings = df_consensual.rank(ascending=False)
     df_consensual["Mean_Rank"] = rankings.mean(axis=1)
 
-    selected_features = df_consensual.sort_values("Mean_Rank").head(n_features).index.tolist()
+    selected_features = (
+        df_consensual.sort_values("Mean_Rank").head(n_features).index.tolist()
+    )
 
     df_selected = df[selected_features]
     return df_selected
+
