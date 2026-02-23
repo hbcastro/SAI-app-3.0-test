@@ -1,0 +1,73 @@
+schema: '2.0'
+stages:
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: b254db2f66d485a9e190c252e23a134f.dir
+      size: 183766261
+      nfiles: 2
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 0445498093e1a6bec32767657f965bf4
+      size: 1396
+    - path: src/utils/data/io.py
+      hash: md5
+      md5: ff1136770fe7c359b96d5f2318d753f4
+      size: 2509
+    - path: src/utils/data/preprocessing.py
+      hash: md5
+      md5: e48b0d59c41f5bf1329a33853944c1c9
+      size: 1163
+    params:
+      params.yaml:
+        data_preprocessing:
+          raw_data_path: data/raw/MiningProcess_Flotation_Plant_Database.csv
+          preprocessed_data_path: data/interim/preprocessed.parquet
+          aggregate_by: 1h
+          aggregate_with: median
+          use_shifted_features: true
+          n_lags: 5
+    outs:
+    - path: data/interim/preprocessed.parquet
+      hash: md5
+      md5: 646ebe38de58d26c7720ebc4207a30b3
+      size: 3240819
+  feature_selection:
+    cmd: python src/feature_selection.py
+    deps:
+    - path: data/interim
+      hash: md5
+      md5: 1564744fb7704cf590e22dd6d2e4b30a.dir
+      size: 3240819
+      nfiles: 2
+    - path: src/utils/features/featureengineering.py
+      hash: md5
+      md5: 65d06c3c9afc0bab9b1fcc9457f3966a
+      size: 3028
+    params:
+      params.yaml:
+        feature_selection:
+          preprocessed_data_path: data/interim/preprocessed.parquet
+          selected_data_path: data/processed/feature_selection_result.parquet
+          method: vote
+          target: '% Silica Concentrate'
+          consider_iron_concentrate: false
+          n_features: 30
+          Random_Forest_params:
+            n_estimators: 100
+            criterion: squared_error
+            max_depth: 5
+            min_samples_split: 2
+            min_samples_leaf: 1
+            min_weight_fraction_leaf: 0.0
+            max_features: 1
+            max_leaf_nodes: 2
+            bootstrap: true
+            random_state: 42
+    outs:
+    - path: data/processed/feature_selection_result.parquet
+      hash: md5
+      md5: b0f13d26953e12809ce9c82395cf4c70
+      size: 741400

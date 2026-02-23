@@ -110,6 +110,7 @@ nest-asyncio==1.6.0
 networkx==3.6.1
 nodeenv==1.10.0
 numpy==2.4.2
+nvidia-nccl-cu12==2.29.3
 omegaconf==2.3.0
 opentelemetry-api==1.39.1
 opentelemetry-proto==1.39.1
@@ -194,6 +195,7 @@ voluptuous==0.16.0
 wcwidth==0.6.0
 Werkzeug==3.1.5
 wrapt==2.1.1
+xgboost==3.2.0
 yarl==1.22.0
 zc.lockfile==4.0
 zipp==3.23.0
