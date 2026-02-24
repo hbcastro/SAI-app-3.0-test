@@ -3,6 +3,29 @@ from sklearn.feature_selection import mutual_info_regression
 from sklearn.ensemble import RandomForestRegressor
 
 
+def data_split(df: pd.DataFrame, ratios: list) -> list[pd.DataFrame]:
+    """
+    Separates a pandas DataFrame into 3 datasets, *train*, *validation* and *test*
+    according to the specifics ratios.
+
+    Args:
+        df: DataFrame to be splitted;
+        ratios: ratios of train, validation and test (e.g. [0.7, 0.2, 0.1]);
+    """
+    assert sum(ratios) == 1.0, "Ratios must sum 1."
+
+    n = len(df)
+
+    train_end = int(n * ratios[0])
+    val_end = int(n * (ratios[0] + ratios[1]))
+
+    train = df.iloc[:train_end]
+    val = df.iloc[train_end:val_end]
+    test = df.iloc[val_end:]
+
+    return train, val, test
+
+
 def feature_selection(
     df: pd.DataFrame,
     method: str,
@@ -10,7 +33,7 @@ def feature_selection(
     rf_params: dict,
     consider_iron_conc: bool,
     n_features: int,
-) -> pd.DataFrame:
+) -> list:
     """
     Selects the top *n_features* according to 4 metrics: Pearson and Spearman correlation,
     Mutual Information and Random Forest feature importance. It can use two different
@@ -23,64 +46,90 @@ def feature_selection(
         df: pandas DataFrame with processed data;
         method: method used to select the features, can either be "rank" or "vote";
         target: target variable name;
-        rf_params: Parameters of the Random Forest model used for feature importance;
-        consider_iron_conc: Indicates if the feature "% Iron Concentrate" should be considered
+        rf_params: parameters of the Random Forest model used for feature importance;
+        consider_iron_conc: indicates if the feature "% Iron Concentrate" should be considered
             on the possibly selected features;
         n_features: number of features to be selected.
 
     Returns:
-        df_selected: pandas DataFrame with only the selected features.
+        selected_features: list with the selected features
     """
 
     df_diff = df.diff().dropna()
 
-    corr_w_target_pearson = abs(
-        df_diff.corr(method="pearson")[target].to_frame(name="Pearson Corr (abs)")
-    )
+    to_drop = [target]
+    if not consider_iron_conc and "% Iron Concentrate" in df_diff.columns:
+        to_drop.append("% Iron Concentrate")
 
-    corr_w_target_spearman = abs(
-        df_diff.corr(method="spearman")[target].to_frame(name="Spearman Corr (abs)")
-    )
-
-    # Using the same features/lags to calculate Mutual Information score
-    X = df_diff.drop(columns=[target])
+    X = df_diff.drop(columns=to_drop)
     y = df_diff[target]
 
-    mi_scores = mutual_info_regression(X, y, random_state=42)
+    # Correlation metrics
+    pearson = X.corrwith(y, method="pearson").abs()
+    spearman = X.corrwith(y, method="spearman").abs()
 
-    corr_w_target_MI = pd.DataFrame(mi_scores, index=X.columns, columns=["MI Score"])
+    # Mutual information
+    mi_scores = pd.Series(
+        mutual_info_regression(X, y, random_state=42), index=X.columns
+    )
+
+    # Random Forest feature importance
+    rf = RandomForestRegressor(**rf_params)
+    rf.fit(X, y)
+    rf_importance = pd.Series(rf.feature_importances_, index=X.columns)
 
     # Comparing the values found by each method
-    corr_w_target = pd.concat(
-        [corr_w_target_pearson, corr_w_target_spearman, corr_w_target_MI], axis=1
+    scores = pd.DataFrame(
+        {"pearson": pearson, "spearman": spearman, "mi": mi_scores, "rf": rf_importance}
     )
+    try:
+        if method == "rank":
+            rankings = scores.rank(ascending=False)
+            selected_features = rankings.mean(axis=1).nsmallest(n_features).index
 
-    # Using a RandomForest regressor to measure feature importance
-    if consider_iron_conc:
-        X = df_diff.drop(columns=[target])
-        corr_w_target = corr_w_target.drop(index=[target])
-    else:
-        X = df_diff.drop(columns=[target, "% Iron Concentrate"])
-        corr_w_target = corr_w_target.drop(index=[target, "% Iron Concentrate"])
-    y = df_diff[target]
+        elif method == "vote":
+            votes = pd.DataFrame(False, index=scores.index, columns=scores.columns)
 
-    rf_selector = RandomForestRegressor(**rf_params)
+            for coluna in scores.columns:
+                top_features_metric = scores[coluna].nlargest(n_features).index
+                votes.loc[top_features_metric, coluna] = True
 
-    rf_selector.fit(X, y)
+            votes["Total_votes"] = votes.sum(axis=1)
+            approved_features = votes[votes["Total_votes"] >= 2]
+            selected_features = approved_features.index.tolist()
 
-    importances = pd.DataFrame(
-        {"feature": X.columns, "importance": rf_selector.feature_importances_}
-    )
-    importances = importances.set_index("feature")
+        else:
+            raise ValueError(f"Method '{method}' not recognized. Use 'rank' or 'vote'.")
 
-    df_consensual = pd.concat([corr_w_target, importances], axis=1)
-    rankings = df_consensual.rank(ascending=False)
-    df_consensual["Mean_Rank"] = rankings.mean(axis=1)
+    except ValueError as e:
+        print(f"Invalid method selected: {e}")
 
-    selected_features = (
-        df_consensual.sort_values("Mean_Rank").head(n_features).index.tolist()
-    )
+    return selected_features
 
-    df_selected = df[selected_features]
-    return df_selected
 
+def save_selected_feat_to_list(selected_feat: list, txt_path: str) -> None:
+    """
+    Saves selected features on a txt file.
+
+    Args:
+        selected_feat: selected_features from the chosen selection method
+        txt_path: path of the txt file where the features names will be saved
+    """
+    with open(txt_path, "w", encoding="utf-8") as f:
+        for feature in selected_feat:
+            f.write(f"{feature}\n")
+
+
+def load_features_from_txt(filepath: str) -> list[str]:
+    """
+    Read and load the features names from a txt file
+
+    Args:
+        filepath: path to the txt file to be read.
+
+    Returns:
+        features: list of features read from the txt file.
+    """
+    with open(filepath, "r", encoding="utf-8") as f:
+        features = [line.strip() for line in f.readlines()]
+    return features

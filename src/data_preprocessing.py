@@ -32,9 +32,13 @@ if __name__ == "__main__":
         logging.info(f"New features with 1 to {N_LAGS} lags inserted.")
 
         save_df_as_parquet(shifted_df, PROCESSED_PATH)
-        logging.info(f"Preprocessed data with lags saved as parquet to {PROCESSED_PATH}\n")
+        logging.info(
+            f"Preprocessed data with lags saved as parquet to {PROCESSED_PATH}\n"
+        )
     else:
         save_df_as_parquet(agg_df, PROCESSED_PATH)
-        logging.info(f"Preprocessed data without lags saved as parquet to {PROCESSED_PATH}\n")
+        logging.info(
+            f"Preprocessed data without lags saved as parquet to {PROCESSED_PATH}\n"
+        )
 
     logging.info("========= DATA PREPROCESSED SUCCESSFULLY  =========\n")

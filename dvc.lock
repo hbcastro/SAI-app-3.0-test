@@ -10,8 +10,8 @@ stages:
       nfiles: 2
     - path: src/data_preprocessing.py
       hash: md5
-      md5: 0445498093e1a6bec32767657f965bf4
-      size: 1396
+      md5: 72df2138d211e6b64174e70d5696ecd5
+      size: 1440
     - path: src/utils/data/io.py
       hash: md5
       md5: ff1136770fe7c359b96d5f2318d753f4
@@ -39,19 +39,31 @@ stages:
     deps:
     - path: data/interim
       hash: md5
-      md5: 1564744fb7704cf590e22dd6d2e4b30a.dir
-      size: 3240819
-      nfiles: 2
+      md5: 903d56ed94440e8b153f15d8245fa0db.dir
+      size: 6830630
+      nfiles: 5
+    - path: src/utils/data/io.py
+      hash: md5
+      md5: ff1136770fe7c359b96d5f2318d753f4
+      size: 2509
     - path: src/utils/features/featureengineering.py
       hash: md5
-      md5: 65d06c3c9afc0bab9b1fcc9457f3966a
-      size: 3028
+      md5: 8cab3f51b999d7fc7f0835eb0206ca8a
+      size: 4446
     params:
       params.yaml:
         feature_selection:
-          preprocessed_data_path: data/interim/preprocessed.parquet
-          selected_data_path: data/processed/feature_selection_result.parquet
-          method: vote
+          data_to_select_path: data/interim/preprocessed.parquet
+          selected_data_path: src/utils/features/features_selected.txt
+          splitted_data_path:
+          - data/interim/full_train_data.parquet
+          - data/interim/full_valid_data.parquet
+          - data/interim/full_test_data.parquet
+          model_data_path:
+          - data/processed/model_train_data.parquet
+          - data/processed/model_valid_data.parquet
+          - data/processed/model_test_data.parquet
+          method: rank
           target: '% Silica Concentrate'
           consider_iron_concentrate: false
           n_features: 30
@@ -67,7 +79,51 @@ stages:
             bootstrap: true
             random_state: 42
     outs:
-    - path: data/processed/feature_selection_result.parquet
+    - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: b0f13d26953e12809ce9c82395cf4c70
-      size: 741400
+      md5: bdc042fc9fc47c2884a9b4cd22609c1e
+      size: 109407
+    - path: data/processed/model_train_data.parquet
+      hash: md5
+      md5: 50a51afc3f445c01913a9045b0a20b9b
+      size: 528441
+    - path: data/processed/model_valid_data.parquet
+      hash: md5
+      md5: dd476dc11de1a1520a2e529883ebea13
+      size: 184721
+    - path: src/utils/features/features_selected.txt
+      hash: md5
+      md5: 8cfb37bf69e434cd0258a4023bd9b774
+      size: 845
+  data_split:
+    cmd: python src/data_split.py
+    deps:
+    - path: data/interim/preprocessed.parquet
+      hash: md5
+      md5: 646ebe38de58d26c7720ebc4207a30b3
+      size: 3240819
+    params:
+      params.yaml:
+        data_split:
+          preprocessed_data_path: data/interim/preprocessed.parquet
+          ratios:
+          - 0.7
+          - 0.2
+          - 0.1
+          filepaths:
+          - data/interim/full_train_data.parquet
+          - data/interim/full_valid_data.parquet
+          - data/interim/full_test_data.parquet
+    outs:
+    - path: data/interim/full_test_data.parquet
+      hash: md5
+      md5: 1e1397729af46d3dcc137cc26538af05
+      size: 478753
+    - path: data/interim/full_train_data.parquet
+      hash: md5
+      md5: 4fa0fb3910e3910b24d1195adc9daffa
+      size: 2303617
+    - path: data/interim/full_valid_data.parquet
+      hash: md5
+      md5: e5ec75f5836e2f04f44f478ed19fc43c
+      size: 807441

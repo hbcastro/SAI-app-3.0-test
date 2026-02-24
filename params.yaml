@@ -18,11 +18,27 @@ data_preprocessing:
   use_shifted_features: True
   n_lags: 5
 
-feature_selection:
+data_split:
   preprocessed_data_path: "data/interim/preprocessed.parquet"
-  selected_data_path: "data/processed/feature_selection_result.parquet"
+  ratios: [0.7, 0.2, 0.1] # Train, Validation, Test
+  filepaths:
+  - "data/interim/full_train_data.parquet"
+  - "data/interim/full_valid_data.parquet"
+  - "data/interim/full_test_data.parquet"
 
-  method: "vote"
+feature_selection:
+  data_to_select_path: "data/interim/preprocessed.parquet"
+  selected_data_path: "src/utils/features/features_selected.txt"
+  splitted_data_path:
+  - "data/interim/full_train_data.parquet"
+  - "data/interim/full_valid_data.parquet"
+  - "data/interim/full_test_data.parquet"
+  model_data_path:
+  - "data/processed/model_train_data.parquet"
+  - "data/processed/model_valid_data.parquet"
+  - "data/processed/model_test_data.parquet"
+
+  method: "rank"
   target: "% Silica Concentrate"
   consider_iron_concentrate: False
   n_features: 30
