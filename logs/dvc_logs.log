@@ -168,3 +168,191 @@
 
 2026-02-23 13:02:59,322 - INFO - ========== FEATURES SELECTED ==========
 
+2026-02-24 11:01:51,137 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 11:01:51,339 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 11:01:51,339 - INFO - Data splitted with raios [[0.7, 0.2, 0.1]]
+2026-02-24 11:01:51,539 - INFO - saved to:
+data/processed/train_data.parquet
+data/processed/train_data.parquet
+data/processed/train_data.parquet
+
+2026-02-24 11:01:51,540 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 11:02:17,217 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 11:02:17,296 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 11:02:17,297 - INFO - Data splitted with raios [[0.7, 0.2, 0.1]]
+2026-02-24 11:02:17,474 - INFO - saved to:
+data/processed/train_data.parquet
+data/processed/valid_data.parquet
+data/processed/test_data.parquet
+
+2026-02-24 11:02:17,474 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 11:03:20,892 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 11:03:20,931 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 11:03:20,931 - INFO - Data splitted with train/valid/test ratios: [0.7, 0.2, 0.1]
+2026-02-24 11:03:21,028 - INFO - saved to:
+     data/processed/train_data.parquet
+     data/processed/valid_data.parquet
+     data/processed/test_data.parquet
+
+2026-02-24 11:03:21,029 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 11:34:26,388 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 11:34:26,579 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 11:34:29,377 - INFO - 4092 features selected using vote and not considering % Iron Concentrate
+2026-02-24 11:39:44,116 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 11:39:44,158 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 11:39:46,889 - INFO - 29 features selected using vote and not considering % Iron Concentrate
+2026-02-24 11:40:27,850 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 11:40:27,895 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 11:40:30,464 - INFO - 29 features selected using vote and not considering % Iron Concentrate
+2026-02-24 11:40:30,464 - INFO - Data with selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 11:40:30,464 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-24 12:13:03,045 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 12:13:03,217 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 12:13:05,897 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-24 12:13:05,897 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 12:13:23,968 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:13:24,005 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:13:24,005 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:13:24,101 - INFO - saved to:
+     data/interim/full_train.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:13:24,101 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:13:31,309 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 12:13:31,347 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 12:13:34,088 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-24 12:13:34,089 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 12:13:34,169 - INFO - Data with selected features saved to ['data/processed/model_train_data.parquet', 'data/processed/model_valid_data.parquet', 'data/processed/model_test_data.parquet']
+
+2026-02-24 12:13:34,170 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-24 12:17:27,974 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-24 12:17:30,161 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-24 12:17:30,388 - INFO - Data aggregated by 1h, using median
+2026-02-24 12:17:30,392 - INFO - New features with 1 to 5 lags inserted.
+2026-02-24 12:17:30,465 - INFO - Preprocessed data with lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-24 12:17:30,465 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-02-24 12:17:32,135 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:17:32,182 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:17:32,182 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:17:32,278 - INFO - saved to:
+     data/interim/full_train.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:17:32,278 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:19:11,843 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:19:11,887 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:19:11,888 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:19:11,987 - INFO - saved to:
+     data/interim/full_train.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:19:11,987 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:21:34,075 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:21:34,113 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:21:34,114 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:21:34,207 - INFO - saved to:
+     data/interim/full_train.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:21:34,207 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:21:50,956 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:21:50,996 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:21:50,996 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:21:51,092 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:21:51,092 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:21:59,079 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:21:59,120 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:21:59,120 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:21:59,216 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:21:59,217 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:22:08,965 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:22:09,002 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:22:09,002 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:22:09,094 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:22:09,095 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:23:01,020 - INFO - ========== SPLITING DATA ==========
+
+2026-02-24 12:23:01,058 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-24 12:23:01,059 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-24 12:23:01,154 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-24 12:23:01,154 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-24 12:23:03,012 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 12:23:03,048 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 12:23:05,603 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-24 12:23:05,603 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 12:23:05,682 - INFO - Data with selected features saved to
+:data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-24 12:23:05,683 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-24 12:24:06,278 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 12:24:06,317 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 12:24:08,827 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-24 12:24:08,827 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 12:24:08,908 - INFO - Data with selected features saved to
+:data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-24 12:24:08,908 - INFO - ========== FEATURES SELECTED ==========
+

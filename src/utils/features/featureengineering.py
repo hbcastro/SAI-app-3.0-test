@@ -1,11 +1,9 @@
 import pandas as pd
 from sklearn.feature_selection import mutual_info_regression
 from sklearn.ensemble import RandomForestRegressor
-from dvc.dvclogging import configure_logging
-from data.io import save_df_as_parquet
-import logging
 
-def data_split(df: pd.DataFrame, ratios: list, filepaths: list) -> None:
+
+def data_split(df: pd.DataFrame, ratios: list) -> list[pd.DataFrame]:
     """
     Separates a pandas DataFrame into 3 datasets, *train*, *validation* and *test*
     according to the specifics ratios.
@@ -13,24 +11,20 @@ def data_split(df: pd.DataFrame, ratios: list, filepaths: list) -> None:
     Args:
         df: DataFrame to be splitted;
         ratios: ratios of train, validation and test (e.g. [0.7, 0.2, 0.1]);
-        filepaths: paths to save datasets os train, validation and test.
     """
     assert sum(ratios) == 1.0, "Ratios must sum 1."
-    
+
     n = len(df)
-    
+
     train_end = int(n * ratios[0])
     val_end = int(n * (ratios[0] + ratios[1]))
-    
+
     train = df.iloc[:train_end]
     val = df.iloc[train_end:val_end]
     test = df.iloc[val_end:]
 
-    save_df_as_parquet(train, filepaths[0])
-    save_df_as_parquet(val, filepaths[1])
-    save_df_as_parquet(test, filepaths[2])
-    
     return train, val, test
+
 
 def feature_selection(
     df: pd.DataFrame,
@@ -39,7 +33,7 @@ def feature_selection(
     rf_params: dict,
     consider_iron_conc: bool,
     n_features: int,
-) -> pd.DataFrame:
+) -> list:
     """
     Selects the top *n_features* according to 4 metrics: Pearson and Spearman correlation,
     Mutual Information and Random Forest feature importance. It can use two different
@@ -58,17 +52,15 @@ def feature_selection(
         n_features: number of features to be selected.
 
     Returns:
-        df_selected: pandas DataFrame with only the selected features.
+        selected_features: list with the selected features
     """
-
-    configure_logging()
 
     df_diff = df.diff().dropna()
 
     to_drop = [target]
     if not consider_iron_conc and "% Iron Concentrate" in df_diff.columns:
         to_drop.append("% Iron Concentrate")
-        
+
     X = df_diff.drop(columns=to_drop)
     y = df_diff[target]
 
@@ -78,8 +70,7 @@ def feature_selection(
 
     # Mutual information
     mi_scores = pd.Series(
-        mutual_info_regression(X, y, random_state=42), 
-        index=X.columns
+        mutual_info_regression(X, y, random_state=42), index=X.columns
     )
 
     # Random Forest feature importance
@@ -88,17 +79,14 @@ def feature_selection(
     rf_importance = pd.Series(rf.feature_importances_, index=X.columns)
 
     # Comparing the values found by each method
-    scores = pd.DataFrame({
-        "pearson": pearson,
-        "spearman": spearman,
-        "mi": mi_scores,
-        "rf": rf_importance
-    })
+    scores = pd.DataFrame(
+        {"pearson": pearson, "spearman": spearman, "mi": mi_scores, "rf": rf_importance}
+    )
     try:
         if method == "rank":
             rankings = scores.rank(ascending=False)
             selected_features = rankings.mean(axis=1).nsmallest(n_features).index
-        
+
         elif method == "vote":
             votes = pd.DataFrame(False, index=scores.index, columns=scores.columns)
 
@@ -106,16 +94,40 @@ def feature_selection(
                 top_features_metric = scores[coluna].nlargest(n_features).index
                 votes.loc[top_features_metric, coluna] = True
 
-            votes['Total_votes'] = votes.sum(axis=1)
-            approved_features = votes[votes['Total_votes'] >= 2]
+            votes["Total_votes"] = votes.sum(axis=1)
+            approved_features = votes[votes["Total_votes"] >= 2]
             selected_features = approved_features.index.tolist()
-        
+
         else:
             raise ValueError(f"Method '{method}' not recognized. Use 'rank' or 'vote'.")
-    
-    except ValueError as e:
-        logging.error(f"Invalid method selected: {e}")
-    
-    df_selected = df[selected_features]
-    return df_selected
 
+    except ValueError as e:
+        print(f"Invalid method selected: {e}")
+
+    return selected_features
+
+def save_selected_feat_to_list(selected_feat: list, txt_path: str) -> None:
+    """
+    Saves selected features on a txt file.
+
+    Args:
+        selected_feat: selected_features from the chosen selection method
+        txt_path: path of the txt file where the features names will be saved
+    """
+    with open(txt_path, 'w', encoding='utf-8') as f:
+        for feature in selected_feat:
+            f.write(f"{feature}\n")
+
+def load_features_from_txt(filepath: str) -> list[str]:
+    """
+    Read and load the features names from a txt file
+
+    Args:
+        filepath: path to the txt file to be read.
+    
+    Returns:
+        features: list of features read from the txt file.
+    """
+    with open(filepath, 'r', encoding='utf-8') as f:
+        features = [line.strip() for line in f.readlines()]
+    return features

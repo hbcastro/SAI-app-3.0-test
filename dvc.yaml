@@ -10,6 +10,17 @@ stages:
     - data_preprocessing
     outs:
     - data/interim/preprocessed.parquet
+
+  data_split:
+    cmd: python src/data_split.py
+    deps:
+    - data/interim/preprocessed.parquet
+    params:
+    - data_split
+    outs:
+    - data/interim/full_train_data.parquet
+    - data/interim/full_valid_data.parquet
+    - data/interim/full_test_data.parquet
   
   feature_selection:
     cmd: python src/feature_selection.py
@@ -20,4 +31,7 @@ stages:
     params:
     - feature_selection
     outs:
-    - data/interim/feature_selection_result.parquet
+    - src/utils/features/features_selected.txt
+    - data/processed/model_train_data.parquet
+    - data/processed/model_valid_data.parquet
+    - data/processed/model_test_data.parquet
