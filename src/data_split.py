@@ -6,7 +6,6 @@ import logging
 
 
 if __name__ == "__main__":
-    
     configure_logging()
     params = get_params()
 
@@ -26,9 +25,11 @@ if __name__ == "__main__":
     save_df_as_parquet(df_train, OUTPUT_DATA_PATHS[0])
     save_df_as_parquet(df_valid, OUTPUT_DATA_PATHS[1])
     save_df_as_parquet(df_test, OUTPUT_DATA_PATHS[2])
-    logging.info("saved to:\n"
-                 f"     {OUTPUT_DATA_PATHS[0]}\n"
-                 f"     {OUTPUT_DATA_PATHS[1]}\n"
-                 f"     {OUTPUT_DATA_PATHS[2]}\n")
+    logging.info(
+        "saved to:\n"
+        f"     {OUTPUT_DATA_PATHS[0]}\n"
+        f"     {OUTPUT_DATA_PATHS[1]}\n"
+        f"     {OUTPUT_DATA_PATHS[2]}\n"
+    )
 
     logging.info("========== DATA SPLITTED ==========\n")

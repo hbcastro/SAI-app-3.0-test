@@ -1,5 +1,8 @@
 from utils.data.io import load_parquet_data, save_df_as_parquet
-from utils.features.featureengineering import feature_selection, save_selected_feat_to_list
+from utils.features.featureengineering import (
+    feature_selection,
+    save_selected_feat_to_list,
+)
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
 import logging
@@ -52,9 +55,11 @@ if __name__ == "__main__":
     save_df_as_parquet(df_model_valid, MODEL_DATA_PATH[1])
     save_df_as_parquet(df_model_test, MODEL_DATA_PATH[2])
 
-    logging.info("Data with selected features saved to\n:"
-                 f"{MODEL_DATA_PATH[0]}\n"
-                 f"{MODEL_DATA_PATH[1]}\n"
-                 f"{MODEL_DATA_PATH[2]}\n")
+    logging.info(
+        "Data with selected features saved to\n:"
+        f"{MODEL_DATA_PATH[0]}\n"
+        f"{MODEL_DATA_PATH[1]}\n"
+        f"{MODEL_DATA_PATH[2]}\n"
+    )
 
     logging.info("========== FEATURES SELECTED ==========\n")

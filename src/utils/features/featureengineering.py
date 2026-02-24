@@ -106,6 +106,7 @@ def feature_selection(
 
     return selected_features
 
+
 def save_selected_feat_to_list(selected_feat: list, txt_path: str) -> None:
     """
     Saves selected features on a txt file.
@@ -114,9 +115,10 @@ def save_selected_feat_to_list(selected_feat: list, txt_path: str) -> None:
         selected_feat: selected_features from the chosen selection method
         txt_path: path of the txt file where the features names will be saved
     """
-    with open(txt_path, 'w', encoding='utf-8') as f:
+    with open(txt_path, "w", encoding="utf-8") as f:
         for feature in selected_feat:
             f.write(f"{feature}\n")
+
 
 def load_features_from_txt(filepath: str) -> list[str]:
     """
@@ -124,10 +126,10 @@ def load_features_from_txt(filepath: str) -> list[str]:
 
     Args:
         filepath: path to the txt file to be read.
-    
+
     Returns:
         features: list of features read from the txt file.
     """
-    with open(filepath, 'r', encoding='utf-8') as f:
+    with open(filepath, "r", encoding="utf-8") as f:
         features = [line.strip() for line in f.readlines()]
     return features
