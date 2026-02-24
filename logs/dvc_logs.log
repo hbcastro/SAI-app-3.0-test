@@ -356,3 +356,16 @@ data/processed/model_test_data.parquet
 
 2026-02-24 12:24:08,908 - INFO - ========== FEATURES SELECTED ==========
 
+2026-02-24 13:33:18,437 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 13:33:18,485 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 13:33:21,139 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-24 13:33:21,139 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 13:33:21,225 - INFO - Data with selected features saved to
+:data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-24 13:33:21,225 - INFO - ========== FEATURES SELECTED ==========
+
