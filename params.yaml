@@ -16,7 +16,7 @@ data_preprocessing:
   aggregate_by: "1h"
   aggregate_with: "median"
   use_shifted_features: True
-  n_lags: 5
+  n_lags: 2
 
 data_split:
   preprocessed_data_path: "data/interim/preprocessed.parquet"
@@ -44,14 +44,13 @@ feature_selection:
   n_features: 10
 
   Random_Forest_params:
-    n_estimators: 200
+    n_estimators: 400
     criterion: 'squared_error'
     max_depth: 20
     min_samples_split: 2
     min_samples_leaf: 1
     min_weight_fraction_leaf: 0.0
-    max_features: 3
-    max_leaf_nodes: 2
+    max_features: "sqrt"
     bootstrap: True
     random_state: 42
 
@@ -59,10 +58,16 @@ train_model:
   grid_search: True
   grid_params:
     n_estimators: [100, 500, 1000]
-    max_depth: [10, 50, 100]
+    max_depth: [5, 10, 50]
     learning_rate: [1e-4, 1e-2, 0.1]
     subsample: [0.8, 0.9, 1]
     colsample_bytree: [0.8, 1]
+  fixed_model_params:
+    n_estimators: 500
+    max_depth: 10
+    learning_rate: 1e-2
+    subsample: 0.8
+    colsample_bytree: 0.8
   target: "% Silica Concentrate"
   model_train_data_path: data/processed/model_train_data.parquet
   model_valid_data_path: data/processed/model_valid_data.parquet

@@ -21,7 +21,7 @@
     "max_cat_threshold": null,
     "max_cat_to_onehot": null,
     "max_delta_step": null,
-    "max_depth": 10,
+    "max_depth": 5,
     "max_leaves": null,
     "min_child_weight": null,
     "missing": NaN,
@@ -35,7 +35,7 @@
     "reg_lambda": null,
     "sampling_method": null,
     "scale_pos_weight": null,
-    "subsample": 0.8,
+    "subsample": 0.9,
     "tree_method": null,
     "validate_parameters": null,
     "verbosity": null

@@ -75,6 +75,7 @@ def separate_inputs_outputs(
 
     return inputs, targets
 
+
 def save_to_json(info: dict, filepath: str) -> None:
     """
     Saves any info to a json file.
@@ -85,3 +86,17 @@ def save_to_json(info: dict, filepath: str) -> None:
     """
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(info, f, indent=4, ensure_ascii=False)
+
+def load_xgb_model(model_params: dict) -> XGBRegressor:
+    """
+    Creates and returns XGBRegressor model from a dictionary of parameters.
+
+    Args:
+        model_params: dictionary of model parameters
+    
+    Returns:
+        XGBRegressor model
+    """
+    model = XGBRegressor(objective="reg:squarederror", **model_params)
+
+    return model

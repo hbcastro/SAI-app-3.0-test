@@ -28,19 +28,19 @@ stages:
           aggregate_by: 1h
           aggregate_with: median
           use_shifted_features: true
-          n_lags: 5
+          n_lags: 2
     outs:
     - path: data/interim/preprocessed.parquet
       hash: md5
-      md5: 646ebe38de58d26c7720ebc4207a30b3
-      size: 3240819
+      md5: 4972e4f51c078f39c414e9dc167a9378
+      size: 1641963
   feature_selection:
     cmd: python src/feature_selection.py
     deps:
     - path: data/interim
       hash: md5
-      md5: 903d56ed94440e8b153f15d8245fa0db.dir
-      size: 6830630
+      md5: a85a013bb1dc238f4e29c2be1b5c453c.dir
+      size: 3459873
       nfiles: 5
     - path: src/utils/data/io.py
       hash: md5
@@ -68,40 +68,39 @@ stages:
           consider_iron_concentrate: false
           n_features: 10
           Random_Forest_params:
-            n_estimators: 200
+            n_estimators: 400
             criterion: squared_error
             max_depth: 20
             min_samples_split: 2
             min_samples_leaf: 1
             min_weight_fraction_leaf: 0.0
-            max_features: 3
-            max_leaf_nodes: 2
+            max_features: sqrt
             bootstrap: true
             random_state: 42
     outs:
     - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: 34c74cd9c60167bba336ea8770a90a09
-      size: 41236
+      md5: ab116b05aae081fdabeb63e4d73778a5
+      size: 41504
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 40b434e6ad890817535dbc9896e3517b
-      size: 187570
+      md5: 18c1a9e59004a9d22222e655c79602ab
+      size: 198155
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: 75203878cc2e26101172e0a220c7ec90
-      size: 66048
+      md5: e62f893486ba5532bc8b270a889474db
+      size: 67010
     - path: reports/features/features_selected.txt
       hash: md5
-      md5: d2202ed3a1b6942fb9f390b1b74e423b
-      size: 311
+      md5: 5447e60c8a819c53cb582efb166e2bb0
+      size: 288
   data_split:
     cmd: python src/data_split.py
     deps:
     - path: data/interim/preprocessed.parquet
       hash: md5
-      md5: 646ebe38de58d26c7720ebc4207a30b3
-      size: 3240819
+      md5: 4972e4f51c078f39c414e9dc167a9378
+      size: 1641963
     params:
       params.yaml:
         data_split:
@@ -117,13 +116,13 @@ stages:
     outs:
     - path: data/interim/full_test_data.parquet
       hash: md5
-      md5: 1e1397729af46d3dcc137cc26538af05
-      size: 478753
+      md5: 2a50277702b33cd331cc012ab7f49138
+      size: 241806
     - path: data/interim/full_train_data.parquet
       hash: md5
-      md5: 4fa0fb3910e3910b24d1195adc9daffa
-      size: 2303617
+      md5: 04eb10f0d153256a7eb0f9769db66c56
+      size: 1167437
     - path: data/interim/full_valid_data.parquet
       hash: md5
-      md5: e5ec75f5836e2f04f44f478ed19fc43c
-      size: 807441
+      md5: e8f9337aaf514cae7107c590c0d4aca4
+      size: 408667

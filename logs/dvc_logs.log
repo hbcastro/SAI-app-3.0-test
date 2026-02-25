@@ -471,3 +471,182 @@ data/processed/model_train_data.parquet
 data/processed/model_valid_data.parquet
 
 2026-02-25 10:21:52,560 - INFO - Grid search done. Saving params and metrics.
+2026-02-25 12:07:33,116 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-25 12:07:35,483 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-25 12:07:35,720 - INFO - Data aggregated by 1h, using median
+2026-02-25 12:07:35,724 - INFO - New features with 1 to 2 lags inserted.
+2026-02-25 12:07:35,824 - INFO - Preprocessed data with lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-25 12:07:35,824 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-02-25 12:07:38,857 - INFO - ========== SPLITING DATA ==========
+
+2026-02-25 12:07:38,923 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-25 12:07:38,923 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-25 12:07:38,981 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-25 12:07:38,981 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-25 12:07:40,971 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-25 12:07:41,003 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-25 12:07:42,691 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-02-25 12:07:42,691 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-02-25 12:07:42,740 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-25 12:07:42,740 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-25 12:07:57,963 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 12:07:57,995 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 12:43:59,539 - INFO - Grid search done.
+2026-02-25 12:43:59,546 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 12:43:59,547 - INFO - ========== MODEL TRAINED ==========
+
+2026-02-25 13:30:02,587 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-02-25 13:30:04,788 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-02-25 13:30:05,036 - INFO - Data aggregated by 1h, using median
+2026-02-25 13:30:05,100 - INFO - Preprocessed data without lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-02-25 13:30:05,100 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-02-25 13:30:07,992 - INFO - ========== SPLITING DATA ==========
+
+2026-02-25 13:30:08,049 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-02-25 13:30:08,049 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-02-25 13:30:08,082 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-02-25 13:30:08,083 - INFO - ========== DATA SPLITTED ==========
+
+2026-02-25 13:30:10,066 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-25 13:30:10,092 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-25 13:30:39,381 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-25 13:30:39,409 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-25 13:30:45,053 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-02-25 13:30:45,053 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-02-25 13:30:45,092 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-25 13:30:45,092 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-25 13:31:38,050 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 13:31:38,076 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 14:19:34,019 - INFO - Grid search done.
+2026-02-25 14:19:34,049 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 14:19:34,049 - INFO - ========== MODEL TRAINED ==========
+
+2026-02-25 14:35:55,809 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-25 14:35:55,959 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-25 14:36:06,818 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-02-25 14:36:06,818 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-02-25 14:36:06,867 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-25 14:36:06,867 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-25 14:37:42,689 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 14:37:42,719 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 15:02:16,767 - INFO - Grid search done.
+2026-02-25 15:02:16,771 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 15:02:16,771 - INFO - ========== MODEL TRAINED ==========
+
+2026-02-25 15:19:45,333 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 15:19:45,333 - INFO - Model will be loaded from reports/metrics/model_params.json
+2026-02-25 15:19:45,333 - INFO - ========== MODEL SELECTED ==========
+
+2026-02-25 15:25:40,740 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 15:25:40,740 - INFO - Model will be loaded from reports/metrics/model_params.json
+2026-02-25 15:25:40,740 - INFO - ========== MODEL SELECTED ==========
+
+2026-02-25 15:39:34,904 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 15:39:34,905 - INFO - Model will be loaded from reports/metrics/model_params.json
+2026-02-25 15:39:34,905 - INFO - ========== MODEL SELECTED ==========
+
+2026-02-25 15:53:49,576 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 15:55:09,413 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 15:56:10,670 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 16:01:12,182 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 16:04:34,022 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 16:04:59,989 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 16:06:01,052 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-02-25 16:06:04,887 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 16:06:04,887 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-02-25 16:06:53,143 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 16:06:53,170 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 16:07:04,655 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 16:07:04,683 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 16:29:49,670 - INFO - Grid search done.
+2026-02-25 16:29:49,677 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 16:29:49,678 - INFO - ========== MODEL TRAINED ==========
+

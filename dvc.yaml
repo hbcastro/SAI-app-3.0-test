@@ -35,3 +35,16 @@ stages:
     - data/processed/model_train_data.parquet
     - data/processed/model_valid_data.parquet
     - data/processed/model_test_data.parquet
+
+  train_model:
+    cmd: python src/train_model.py
+    deps:
+    - src/utils/models/modeling.py
+    - data/processed/model_train_data.parquet
+    - data/processed/model_valid_data.parquet
+    params:
+    - train_model
+    outs:
+    - reports/metrics/model_params.json
+    - reports/metrics/errors.json
+    - reports/metrics/valid_preds.npy
