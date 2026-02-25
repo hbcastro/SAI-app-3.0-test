@@ -1,0 +1,11 @@
+% Silica Concentrate_lag_1
+% Iron Concentrate_lag_1
+% Iron Concentrate_lag_2
+Flotation Column 04 Level_lag_2
+Flotation Column 06 Level_lag_2
+Ore Pulp Density_lag_2
+Flotation Column 02 Level_lag_2
+% Silica Concentrate_lag_2
+Ore Pulp pH
+Flotation Column 03 Level_lag_2
+% Silica Concentrate
