@@ -126,3 +126,62 @@ stages:
       hash: md5
       md5: e8f9337aaf514cae7107c590c0d4aca4
       size: 408667
+  train_model:
+    cmd: python src/train_model.py
+    deps:
+    - path: data/processed/model_train_data.parquet
+      hash: md5
+      md5: 18c1a9e59004a9d22222e655c79602ab
+      size: 198155
+    - path: data/processed/model_valid_data.parquet
+      hash: md5
+      md5: e62f893486ba5532bc8b270a889474db
+      size: 67010
+    - path: src/utils/models/modeling.py
+      hash: md5
+      md5: 0d4515e539cba886e7024318734c9d01
+      size: 2844
+    params:
+      params.yaml:
+        train_model:
+          grid_search: true
+          grid_params:
+            n_estimators:
+            - 100
+            - 500
+            - 1000
+            max_depth:
+            - 5
+            - 10
+            - 50
+            learning_rate:
+            - 0.0001
+            - 0.01
+            - 0.1
+            subsample:
+            - 0.8
+            - 0.9
+            - 1
+            colsample_bytree:
+            - 0.8
+            - 1
+          fixed_model_params:
+            n_estimators: 500
+            max_depth: 10
+            learning_rate: 0.01
+            subsample: 0.8
+            colsample_bytree: 0.8
+          target: '% Silica Concentrate'
+          model_train_data_path: data/processed/model_train_data.parquet
+          model_valid_data_path: data/processed/model_valid_data.parquet
+          random_state: 42
+          n_splits_cv: 5
+          scoring_func: neg_mean_squared_error
+          model_params_path: reports/metrics/model_params.json
+          error_metrics_path: reports/metrics/errors.json
+          model_preds_path: reports/metrics/valid_preds.npy
+    outs:
+    - path: reports/metrics/valid_preds.npy
+      hash: md5
+      md5: a92009b1f055f78ad0c90603f4132b65
+      size: 3404

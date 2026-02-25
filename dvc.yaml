@@ -45,6 +45,4 @@ stages:
     params:
     - train_model
     outs:
-    - reports/metrics/model_params.json
-    - reports/metrics/errors.json
     - reports/metrics/valid_preds.npy

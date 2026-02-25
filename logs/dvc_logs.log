@@ -650,3 +650,45 @@ reports/metrics/errors.json
 
 2026-02-25 16:29:49,678 - INFO - ========== MODEL TRAINED ==========
 
+2026-02-25 16:34:43,039 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 16:34:43,069 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 16:59:09,468 - INFO - Grid search done.
+2026-02-25 16:59:09,473 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 16:59:09,473 - INFO - ========== MODEL TRAINED ==========
+
+2026-02-25 18:26:55,292 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 18:26:55,448 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 18:26:58,067 - INFO - Grid search done.
+2026-02-25 18:26:58,071 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 18:26:58,071 - INFO - ========== MODEL TRAINED ==========
+
+2026-02-25 18:27:17,285 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 18:27:17,312 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 18:49:30,531 - INFO - Grid search done.
+2026-02-25 18:49:30,536 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-02-25 18:49:30,536 - INFO - ========== MODEL TRAINED ==========
+
