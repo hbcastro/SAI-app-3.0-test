@@ -356,3 +356,118 @@ data/processed/model_test_data.parquet
 
 2026-02-24 12:24:08,908 - INFO - ========== FEATURES SELECTED ==========
 
+2026-02-24 15:58:51,109 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 15:58:51,171 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 15:58:54,226 - INFO - 30 features selected using rank and not considering % Iron Concentrate
+2026-02-24 15:58:54,226 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 15:58:54,331 - INFO - Data with selected features saved to
+:data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-24 15:58:54,331 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-24 16:03:15,616 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 16:03:15,671 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 16:03:45,178 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 16:03:45,223 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 16:05:45,631 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 16:05:45,678 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 16:07:56,730 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 16:07:56,771 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 16:07:59,839 - INFO - 31 features selected using rank and not considering % Iron Concentrate
+2026-02-24 16:07:59,840 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 16:07:59,924 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-24 16:07:59,924 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-24 16:08:23,398 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-24 16:08:23,441 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-24 16:08:26,356 - INFO - 27 features selected using vote and not considering % Iron Concentrate
+2026-02-24 16:08:26,356 - INFO - List of selected features saved to src/utils/features/features_selected.txt
+
+2026-02-24 16:08:26,450 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-24 16:08:26,451 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-24 17:40:56,369 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-24 17:40:56,422 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-24 17:40:59,204 - INFO - Grid search done. Saving params and metrics.
+2026-02-24 17:41:53,057 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-24 17:41:53,087 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-24 17:41:55,680 - INFO - Grid search done. Saving params and metrics.
+2026-02-24 17:42:25,398 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-24 17:42:25,432 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-24 17:43:02,407 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-24 17:43:02,443 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-24 18:00:14,035 - INFO - Grid search done. Saving params and metrics.
+2026-02-25 09:36:10,229 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 09:36:10,396 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 09:36:13,092 - INFO - Grid search done. Saving params and metrics.
+2026-02-25 09:38:59,892 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-25 09:38:59,954 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-25 09:39:02,923 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-02-25 09:39:02,924 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-02-25 09:39:03,011 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-25 09:39:03,012 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-25 09:39:53,304 - INFO - ========== SELECTING FEATURES ==========
+
+2026-02-25 09:39:53,345 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-02-25 09:39:56,254 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-02-25 09:39:56,254 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-02-25 09:39:56,318 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-02-25 09:39:56,318 - INFO - ========== FEATURES SELECTED ==========
+
+2026-02-25 09:40:31,558 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-02-25 09:40:31,586 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-02-25 10:21:52,560 - INFO - Grid search done. Saving params and metrics.

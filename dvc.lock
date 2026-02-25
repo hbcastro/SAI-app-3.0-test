@@ -48,13 +48,13 @@ stages:
       size: 2509
     - path: src/utils/features/featureengineering.py
       hash: md5
-      md5: 8cab3f51b999d7fc7f0835eb0206ca8a
-      size: 4446
+      md5: 2501ca883d6a1a57f28873c599c74f05
+      size: 4577
     params:
       params.yaml:
         feature_selection:
           data_to_select_path: data/interim/preprocessed.parquet
-          selected_data_path: src/utils/features/features_selected.txt
+          selected_data_path: reports/features/features_selected.txt
           splitted_data_path:
           - data/interim/full_train_data.parquet
           - data/interim/full_valid_data.parquet
@@ -66,35 +66,35 @@ stages:
           method: rank
           target: '% Silica Concentrate'
           consider_iron_concentrate: false
-          n_features: 30
+          n_features: 10
           Random_Forest_params:
-            n_estimators: 100
+            n_estimators: 200
             criterion: squared_error
-            max_depth: 5
+            max_depth: 20
             min_samples_split: 2
             min_samples_leaf: 1
             min_weight_fraction_leaf: 0.0
-            max_features: 1
+            max_features: 3
             max_leaf_nodes: 2
             bootstrap: true
             random_state: 42
     outs:
     - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: bdc042fc9fc47c2884a9b4cd22609c1e
-      size: 109407
+      md5: 34c74cd9c60167bba336ea8770a90a09
+      size: 41236
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 50a51afc3f445c01913a9045b0a20b9b
-      size: 528441
+      md5: 40b434e6ad890817535dbc9896e3517b
+      size: 187570
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: dd476dc11de1a1520a2e529883ebea13
-      size: 184721
-    - path: src/utils/features/features_selected.txt
+      md5: 75203878cc2e26101172e0a220c7ec90
+      size: 66048
+    - path: reports/features/features_selected.txt
       hash: md5
-      md5: 8cfb37bf69e434cd0258a4023bd9b774
-      size: 845
+      md5: d2202ed3a1b6942fb9f390b1b74e423b
+      size: 311
   data_split:
     cmd: python src/data_split.py
     deps:

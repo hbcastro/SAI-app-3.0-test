@@ -85,7 +85,10 @@ def feature_selection(
     try:
         if method == "rank":
             rankings = scores.rank(ascending=False)
-            selected_features = rankings.mean(axis=1).nsmallest(n_features).index
+            selected_features = (
+                rankings.mean(axis=1).nsmallest(n_features).index.to_list()
+            )
+            selected_features.append(target)
 
         elif method == "vote":
             votes = pd.DataFrame(False, index=scores.index, columns=scores.columns)
@@ -97,6 +100,7 @@ def feature_selection(
             votes["Total_votes"] = votes.sum(axis=1)
             approved_features = votes[votes["Total_votes"] >= 2]
             selected_features = approved_features.index.tolist()
+            selected_features.append(target)
 
         else:
             raise ValueError(f"Method '{method}' not recognized. Use 'rank' or 'vote'.")

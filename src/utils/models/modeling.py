@@ -1,14 +1,23 @@
 import pandas as pd
+import numpy as np
 from xgboost import XGBRegressor
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
+import json
 
-def train_and_evaluate_xgboost(params_grid: dict,
-                               X_train: pd.DataFrame,
-                               y_train: pd.Series,
-                               X_valid: pd.DataFrame,
-                               y_valid: pd.Series,
-                               random_state: int,
-                               n_splits_cv: int) -> tuple:
+from tqdm import tqdm
+from tqdm_joblib import tqdm_joblib  # Requer: pip install tqdm-joblib
+
+
+def train_and_evaluate_xgboost(
+    grid_params: dict,
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+    X_valid: pd.DataFrame,
+    y_valid: pd.Series,
+    random_state: int,
+    n_splits_cv: int,
+    scoring_func: str,
+) -> tuple[XGBRegressor, np.ndarray[float], float]:
     """
     Train and evaluate a xgboost with hiperparameter tuning through grid search.
 
@@ -18,26 +27,61 @@ def train_and_evaluate_xgboost(params_grid: dict,
         y_train: labels for training
         X_valid: input data for validation
         y_valid: labels for validation
-    
+
     Returns:
         tuple: model and validation predictions
     """
     tscv = TimeSeriesSplit(n_splits=n_splits_cv)
 
-    model = XGBRegressor(objective='reg:squarederror', random_state=random_state)
+    model = XGBRegressor(objective="reg:squarederror", random_state=random_state)
 
     grid_search = GridSearchCV(
         estimator=model,
-        param_grid=params_grid,
+        param_grid=grid_params,
         cv=tscv,
-        scoring='neg_root_mean_squared_error',
-        verbose=1,
-        n_jobs=-1
+        scoring=scoring_func,
+        verbose=0,
+        n_jobs=-1,
     )
 
-    grid_search.fit(X_train, y_train)
+    num_combinations = np.prod([len(v) for v in grid_params.values()])
+    total_fits = num_combinations * n_splits_cv
+
+    with tqdm_joblib(tqdm(desc="Treinando folds", total=total_fits)):
+        grid_search.fit(X_train, y_train)
 
     best_model = grid_search.best_estimator_
     valid_preds = best_model.predict(X_valid)
+    best_score_cv_train = -grid_search.best_score_
 
-    return best_model, valid_preds
+    return best_model, valid_preds, best_score_cv_train
+
+
+def separate_inputs_outputs(
+    df: pd.DataFrame, target: str
+) -> tuple[pd.DataFrame, pd.Series]:
+    """
+    Separates the inputs variables and the target from a pandas DataFrame.
+
+    Args:
+        df: pandas DataFrame with the complete data (features and target);
+        target: target column name.
+
+    Returns:
+        tuple: inputs as pd.DataFrame and target as pd.Series
+    """
+    inputs = df.drop(columns=[target])
+    targets = df[target]
+
+    return inputs, targets
+
+def save_to_json(info: dict, filepath: str) -> None:
+    """
+    Saves any info to a json file.
+
+    Args:
+        model_params: parameters of the model to be saved;
+        filepath: location of the json file
+    """
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(info, f, indent=4, ensure_ascii=False)
