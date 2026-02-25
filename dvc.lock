@@ -28,19 +28,19 @@ stages:
           aggregate_by: 1h
           aggregate_with: median
           use_shifted_features: true
-          n_lags: 5
+          n_lags: 2
     outs:
     - path: data/interim/preprocessed.parquet
       hash: md5
-      md5: 646ebe38de58d26c7720ebc4207a30b3
-      size: 3240819
+      md5: 4972e4f51c078f39c414e9dc167a9378
+      size: 1641963
   feature_selection:
     cmd: python src/feature_selection.py
     deps:
     - path: data/interim
       hash: md5
-      md5: 903d56ed94440e8b153f15d8245fa0db.dir
-      size: 6830630
+      md5: a85a013bb1dc238f4e29c2be1b5c453c.dir
+      size: 3459873
       nfiles: 5
     - path: src/utils/data/io.py
       hash: md5
@@ -48,13 +48,13 @@ stages:
       size: 2509
     - path: src/utils/features/featureengineering.py
       hash: md5
-      md5: dbecb3b755ef57ad2308249208eba3bc
-      size: 4445
+      md5: 2501ca883d6a1a57f28873c599c74f05
+      size: 4577
     params:
       params.yaml:
         feature_selection:
           data_to_select_path: data/interim/preprocessed.parquet
-          selected_data_path: src/utils/features/features_selected.txt
+          selected_data_path: reports/features/features_selected.txt
           splitted_data_path:
           - data/interim/full_train_data.parquet
           - data/interim/full_valid_data.parquet
@@ -66,42 +66,41 @@ stages:
           method: rank
           target: '% Silica Concentrate'
           consider_iron_concentrate: false
-          n_features: 30
+          n_features: 10
           Random_Forest_params:
-            n_estimators: 100
+            n_estimators: 400
             criterion: squared_error
-            max_depth: 5
+            max_depth: 20
             min_samples_split: 2
             min_samples_leaf: 1
             min_weight_fraction_leaf: 0.0
-            max_features: 1
-            max_leaf_nodes: 2
+            max_features: sqrt
             bootstrap: true
             random_state: 42
     outs:
     - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: bdc042fc9fc47c2884a9b4cd22609c1e
-      size: 109407
+      md5: ab116b05aae081fdabeb63e4d73778a5
+      size: 41504
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 50a51afc3f445c01913a9045b0a20b9b
-      size: 528441
+      md5: 18c1a9e59004a9d22222e655c79602ab
+      size: 198155
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: dd476dc11de1a1520a2e529883ebea13
-      size: 184721
-    - path: src/utils/features/features_selected.txt
+      md5: e62f893486ba5532bc8b270a889474db
+      size: 67010
+    - path: reports/features/features_selected.txt
       hash: md5
-      md5: 8cfb37bf69e434cd0258a4023bd9b774
-      size: 845
+      md5: 5447e60c8a819c53cb582efb166e2bb0
+      size: 288
   data_split:
     cmd: python src/data_split.py
     deps:
     - path: data/interim/preprocessed.parquet
       hash: md5
-      md5: 646ebe38de58d26c7720ebc4207a30b3
-      size: 3240819
+      md5: 4972e4f51c078f39c414e9dc167a9378
+      size: 1641963
     params:
       params.yaml:
         data_split:
@@ -117,13 +116,72 @@ stages:
     outs:
     - path: data/interim/full_test_data.parquet
       hash: md5
-      md5: 1e1397729af46d3dcc137cc26538af05
-      size: 478753
+      md5: 2a50277702b33cd331cc012ab7f49138
+      size: 241806
     - path: data/interim/full_train_data.parquet
       hash: md5
-      md5: 4fa0fb3910e3910b24d1195adc9daffa
-      size: 2303617
+      md5: 04eb10f0d153256a7eb0f9769db66c56
+      size: 1167437
     - path: data/interim/full_valid_data.parquet
       hash: md5
-      md5: e5ec75f5836e2f04f44f478ed19fc43c
-      size: 807441
+      md5: e8f9337aaf514cae7107c590c0d4aca4
+      size: 408667
+  train_model:
+    cmd: python src/train_model.py
+    deps:
+    - path: data/processed/model_train_data.parquet
+      hash: md5
+      md5: 18c1a9e59004a9d22222e655c79602ab
+      size: 198155
+    - path: data/processed/model_valid_data.parquet
+      hash: md5
+      md5: e62f893486ba5532bc8b270a889474db
+      size: 67010
+    - path: src/utils/models/modeling.py
+      hash: md5
+      md5: 0d4515e539cba886e7024318734c9d01
+      size: 2844
+    params:
+      params.yaml:
+        train_model:
+          grid_search: true
+          grid_params:
+            n_estimators:
+            - 100
+            - 500
+            - 1000
+            max_depth:
+            - 5
+            - 10
+            - 50
+            learning_rate:
+            - 0.0001
+            - 0.01
+            - 0.1
+            subsample:
+            - 0.8
+            - 0.9
+            - 1
+            colsample_bytree:
+            - 0.8
+            - 1
+          fixed_model_params:
+            n_estimators: 500
+            max_depth: 10
+            learning_rate: 0.01
+            subsample: 0.8
+            colsample_bytree: 0.8
+          target: '% Silica Concentrate'
+          model_train_data_path: data/processed/model_train_data.parquet
+          model_valid_data_path: data/processed/model_valid_data.parquet
+          random_state: 42
+          n_splits_cv: 5
+          scoring_func: neg_mean_squared_error
+          model_params_path: reports/metrics/model_params.json
+          error_metrics_path: reports/metrics/errors.json
+          model_preds_path: reports/metrics/valid_preds.npy
+    outs:
+    - path: reports/metrics/valid_preds.npy
+      hash: md5
+      md5: a92009b1f055f78ad0c90603f4132b65
+      size: 3404

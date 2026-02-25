@@ -56,7 +56,7 @@ if __name__ == "__main__":
     save_df_as_parquet(df_model_test, MODEL_DATA_PATH[2])
 
     logging.info(
-        "Data with selected features saved to\n:"
+        "Data with selected features saved to:\n"
         f"{MODEL_DATA_PATH[0]}\n"
         f"{MODEL_DATA_PATH[1]}\n"
         f"{MODEL_DATA_PATH[2]}\n"
