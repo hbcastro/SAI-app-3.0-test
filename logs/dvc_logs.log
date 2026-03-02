@@ -768,3 +768,51 @@ reports/metrics/errors.json
 
 2026-03-02 14:26:06,354 - INFO - ========== TRAINED MODEL SELECTED ==========
 
+2026-03-02 15:33:05,009 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 15:33:06,036 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 15:33:06,037 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 15:33:52,193 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 15:33:52,391 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 15:34:02,618 - INFO - Grid search done.
+2026-03-02 15:34:02,622 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 15:34:04,460 - INFO - Model saved to models/model.mlem
+2026-03-02 15:34:04,460 - INFO - ========== MODEL TRAINED ==========
+
+2026-03-02 15:34:29,683 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 15:34:30,212 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 15:34:30,212 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 15:35:42,516 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 15:35:42,597 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 16:03:28,309 - INFO - Grid search done.
+2026-03-02 16:03:28,316 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 16:03:30,491 - INFO - Model saved to models/model.mlem
+2026-03-02 16:03:30,491 - INFO - ========== MODEL TRAINED ==========
+

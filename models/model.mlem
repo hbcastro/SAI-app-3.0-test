@@ -1,7 +1,7 @@
 artifacts:
   data:
-    hash: ee7ddc29d887c1ddd51dd169f4f19a11
-    size: 268949
+    hash: 63eb420e2618a08dbe76a892905abba5
+    size: 1280897
     uri: model
 call_orders:
   predict:
