@@ -1,0 +1,32 @@
+artifacts:
+  data:
+    hash: ee7ddc29d887c1ddd51dd169f4f19a11
+    size: 268949
+    uri: model
+call_orders:
+  predict:
+  - - model
+    - predict
+object_type: model
+processors:
+  model:
+    methods:
+      predict:
+        args: []
+        name: predict
+        returns:
+          type: unspecified
+        varargs: args
+        varkw: kwargs
+        varkw_type:
+          ptype: NoneType
+          type: primitive
+    type: sklearn
+requirements:
+- package_name: libgomp1
+  type: unix
+- module: xgboost
+  version: 3.2.0
+- module: sklearn
+  package_name: scikit-learn
+  version: 1.8.0

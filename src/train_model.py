@@ -12,7 +12,8 @@ from utils.models.modeling import (
     train_and_evaluate_xgboost,
     separate_inputs_outputs,
     save_to_json,
-    load_xgb_model,
+    save_model,
+    load_model,
 )
 
 
@@ -28,6 +29,7 @@ if __name__ == "__main__":
 
     ERROR_METRICS_PATH = params["error_metrics_path"]
     MODEL_PREDS_PATH = params["model_preds_path"]
+    MODEL_PATH = params["model_path"]
 
     if GRID_SEARCH:
         GRID_PARAMS = params["grid_params"]
@@ -78,11 +80,13 @@ if __name__ == "__main__":
             f"{ERROR_METRICS_PATH}\n"
         )
 
+        save_model(XGB_model, MODEL_PATH)
+
+        logging.info(f"Model saved to {MODEL_PATH}")
+
         logging.info("========== MODEL TRAINED ==========\n")
 
     else:
-        MODEL_PARAMS = params["fixed_model_params"]
-        
         df_train = load_parquet_data(TRAIN_DATA_PATH)
         X_train, y_train = separate_inputs_outputs(df_train, TARGET)
 
@@ -90,9 +94,8 @@ if __name__ == "__main__":
         X_valid, y_valid = separate_inputs_outputs(df_valid, TARGET)
 
         logging.info("========== USING PRE-TRAINED MODEL==========\n")
-        XGB_model = load_xgb_model(MODEL_PARAMS)
-        XGB_model.fit(X_train, y_train)
-
+        XGB_model = load_model(MODEL_PATH)
+        
         valid_predictions = XGB_model.predict(X_valid)
 
         model_params = XGB_model.get_params()
