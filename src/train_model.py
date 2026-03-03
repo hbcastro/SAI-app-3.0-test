@@ -95,7 +95,7 @@ if __name__ == "__main__":
 
         logging.info("========== USING PRE-TRAINED MODEL==========\n")
         XGB_model = load_model(MODEL_PATH)
-        
+
         valid_predictions = XGB_model.predict(X_valid)
 
         model_params = XGB_model.get_params()

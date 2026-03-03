@@ -10,5 +10,5 @@ def evaluate_model(
     Evaluate the XGBoost model on the specific dataset.
 
     Args:
-        
+
     """

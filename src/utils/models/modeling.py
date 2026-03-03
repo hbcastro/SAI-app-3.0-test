@@ -89,19 +89,21 @@ def save_to_json(info: dict, filepath: str) -> None:
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(info, f, indent=4, ensure_ascii=False)
 
+
 def load_model(mlem_path: str) -> XGBRegressor:
     """
     Load model from a .mlem file.
 
     Args:
         model_path: path to .mlem file
-    
+
     Returns:
         XGBRegressor model
     """
     mlem_object = load_meta(mlem_path, load_value=True)
 
     return mlem_object.get_value()
+
 
 def save_model(model: object, model_path: str) -> None:
     """
