@@ -2,6 +2,13 @@ import pandas as pd
 from xgboost import XGBRegressor
 import plotly.graph_objects as go
 
+import numpy as np
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    root_mean_squared_error,
+)
+
 
 def evaluate_prediction(
     df_inputs: pd.DataFrame,
@@ -26,7 +33,9 @@ def evaluate_prediction(
         dict[str:float]: dictionary of the metrics, in the format {"name of the metric" : "value"}
     """
 
-    preds = model.fit(df_inputs)
+    model.fit(df_inputs, df_true_outputs)
+
+    preds = model.predict(df_inputs)
 
     fig = go.Figure()
 
@@ -58,3 +67,11 @@ def evaluate_prediction(
     )
 
     fig.write_html(f"{figures_folder_path}/{dataset_name}_eval_plot.html")
+
+    errors = {
+            "mae": mean_absolute_error(y_valid, valid_predictions),
+            "mse": mean_squared_error(y_valid, valid_predictions),
+            "rmse": root_mean_squared_error(y_valid, valid_predictions),
+        }
+    
+    np.save(f"{metrics_folder_path}/{dataset_name}_", valid_predictions)
