@@ -30,7 +30,7 @@ def evaluate_prediction(
         dataset_name (str): Name of the dataset (train, valid, test etc.) for saving.
 
     Returns:
-        dict[str:float]: dictionary of the metrics, in the format {"name of the metric" : "value"}
+        dict[str, float]: dictionary of the metrics, in the format {"name of the metric" : "value"}
     """
 
     model.fit(df_inputs, df_true_outputs)
@@ -69,9 +69,11 @@ def evaluate_prediction(
     fig.write_html(f"{figures_folder_path}/{dataset_name}_eval_plot.html")
 
     errors = {
-            "mae": mean_absolute_error(y_valid, valid_predictions),
-            "mse": mean_squared_error(y_valid, valid_predictions),
-            "rmse": root_mean_squared_error(y_valid, valid_predictions),
+            "mae": mean_absolute_error(df_true_outputs, preds),
+            "mse": mean_squared_error(df_true_outputs, preds),
+            "rmse": root_mean_squared_error(df_true_outputs, preds),
         }
     
-    np.save(f"{metrics_folder_path}/{dataset_name}_", valid_predictions)
+    np.save(f"{metrics_folder_path}/{dataset_name}_predictions.npy", preds)
+
+    return errors

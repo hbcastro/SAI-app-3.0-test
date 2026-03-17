@@ -8,6 +8,7 @@
 
 # image
 *.png
+*.html
 
 # python
 *cpython*

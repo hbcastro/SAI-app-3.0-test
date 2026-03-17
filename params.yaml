@@ -76,14 +76,11 @@ feature_selection:
 
 evaluate_model:
   datasets_to_eval:
-    - "train"
-    - "validation"
-    - "test"
+    train: *model_train_data_path
+    validation: *model_valid_data_path
+    test: "data/processed/model_test_data.parquet"
   model_path: *model_path
   target: *target
-  model_train_data_path: *model_train_data_path
-  model_valid_data_path: *model_valid_data_path
-  model_test_data_path: "data/processed/model_test_data.parquet"
-
-  figures_folder_path: "reports/figures"
+  
+  figures_folder_path: "reports/figures/model"
   metrics_folder_path: "reports/metrics"
