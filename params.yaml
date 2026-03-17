@@ -39,7 +39,7 @@ feature_selection:
   - "data/processed/model_test_data.parquet"
 
   method: "rank"
-  target: "% Silica Concentrate"
+  target: &target "% Silica Concentrate"
   consider_iron_concentrate: False
   n_features: 10
 
@@ -55,26 +55,32 @@ feature_selection:
     random_state: 42
 
 train_model:
-  grid_search: True
+  grid_search: False
   grid_params:
     n_estimators: [100, 500, 1000]
     max_depth: [5, 10, 50]
     learning_rate: [1e-4, 1e-2, 0.1]
     subsample: [0.8, 0.9, 1]
     colsample_bytree: [0.8, 1]
-  fixed_model_params:
-    n_estimators: 500
-    max_depth: 10
-    learning_rate: 1e-2
-    subsample: 0.8
-    colsample_bytree: 0.8
-  target: "% Silica Concentrate"
-  model_train_data_path: data/processed/model_train_data.parquet
-  model_valid_data_path: data/processed/model_valid_data.parquet
+  target: *target
+  model_train_data_path: &model_train_data_path data/processed/model_train_data.parquet
+  model_valid_data_path: &model_valid_data_path data/processed/model_valid_data.parquet
   random_state: 42
   n_splits_cv: 5
   scoring_func: 'neg_mean_squared_error'
 
-  model_params_path: reports/metrics/model_params.json
-  error_metrics_path: reports/metrics/errors.json
-  model_preds_path: reports/metrics/valid_preds.npy
+  model_path: &model_path "models/model.mlem"
+  model_params_path: "models/model_params.json"
+  error_metrics_path: "reports/metrics/errors.json"
+  model_preds_path: "reports/metrics/valid_preds.npy"
+
+evaluate_model:
+  datasets_to_eval:
+    train: *model_train_data_path
+    validation: *model_valid_data_path
+    test: "data/processed/model_test_data.parquet"
+  model_path: *model_path
+  target: *target
+  
+  figures_folder_path: "reports/figures/model"
+  metrics_folder_path: "reports/metrics"

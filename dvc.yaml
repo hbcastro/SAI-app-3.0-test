@@ -32,17 +32,35 @@ stages:
     - feature_selection
     outs:
     - reports/features/features_selected.txt
-    - data/processed/model_train_data.parquet
-    - data/processed/model_valid_data.parquet
-    - data/processed/model_test_data.parquet
+    - &model_train_data data/processed/model_train_data.parquet
+    - &model_val_data data/processed/model_valid_data.parquet
+    - &model_test_data data/processed/model_test_data.parquet
 
   train_model:
     cmd: python src/train_model.py
     deps:
-    - src/utils/models/modeling.py
-    - data/processed/model_train_data.parquet
-    - data/processed/model_valid_data.parquet
+      - src/utils/models/modeling.py
+      - data/processed/model_train_data.parquet
+      - data/processed/model_valid_data.parquet
     params:
-    - train_model
+      - train_model
     outs:
-    - reports/metrics/valid_preds.npy
+      - models/model.mlem:
+          persist: true
+      - models/model:
+          persist: true
+    
+
+  evaluate_model:
+    cmd: python src/evaluate_model.py
+    deps:
+    - models/model.mlem
+    - *model_train_data
+    - *model_val_data
+    - *model_test_data
+    params:
+    - evaluate_model
+    outs:
+    - reports/metrics/train_predictions.npy
+    - reports/metrics/validation_predictions.npy
+    - reports/metrics/test_predictions.npy

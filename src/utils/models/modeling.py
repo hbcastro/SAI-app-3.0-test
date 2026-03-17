@@ -4,6 +4,8 @@ from xgboost import XGBRegressor
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 import json
 
+from mlem.api import save, load_meta
+
 from tqdm import tqdm
 from tqdm_joblib import tqdm_joblib  # Requer: pip install tqdm-joblib
 
@@ -87,16 +89,28 @@ def save_to_json(info: dict, filepath: str) -> None:
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(info, f, indent=4, ensure_ascii=False)
 
-def load_xgb_model(model_params: dict) -> XGBRegressor:
+
+def load_model(mlem_path: str) -> XGBRegressor:
     """
-    Creates and returns XGBRegressor model from a dictionary of parameters.
+    Load model from a .mlem file.
 
     Args:
-        model_params: dictionary of model parameters
-    
+        model_path: path to .mlem file
+
     Returns:
         XGBRegressor model
     """
-    model = XGBRegressor(objective="reg:squarederror", **model_params)
+    mlem_object = load_meta(mlem_path, load_value=True)
 
-    return model
+    return mlem_object.get_value()
+
+
+def save_model(model: object, model_path: str) -> None:
+    """
+    Save model to MLEM structure and MLEM metadata.
+
+    Args:
+        model (object): model object
+        model_path (str): path to save the model
+    """
+    save(model, model_path)

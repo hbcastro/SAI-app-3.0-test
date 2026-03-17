@@ -139,12 +139,12 @@ stages:
       size: 67010
     - path: src/utils/models/modeling.py
       hash: md5
-      md5: 0d4515e539cba886e7024318734c9d01
-      size: 2844
+      md5: 1ea03e56b0dc0d8eeaae97a7cf7f2a77
+      size: 3070
     params:
       params.yaml:
         train_model:
-          grid_search: true
+          grid_search: false
           grid_params:
             n_estimators:
             - 100
@@ -165,23 +165,65 @@ stages:
             colsample_bytree:
             - 0.8
             - 1
-          fixed_model_params:
-            n_estimators: 500
-            max_depth: 10
-            learning_rate: 0.01
-            subsample: 0.8
-            colsample_bytree: 0.8
           target: '% Silica Concentrate'
           model_train_data_path: data/processed/model_train_data.parquet
           model_valid_data_path: data/processed/model_valid_data.parquet
           random_state: 42
           n_splits_cv: 5
           scoring_func: neg_mean_squared_error
-          model_params_path: reports/metrics/model_params.json
+          model_path: models/model.mlem
+          model_params_path: models/model_params.json
           error_metrics_path: reports/metrics/errors.json
           model_preds_path: reports/metrics/valid_preds.npy
     outs:
-    - path: reports/metrics/valid_preds.npy
+    - path: models/model
       hash: md5
-      md5: a92009b1f055f78ad0c90603f4132b65
+      md5: 63eb420e2618a08dbe76a892905abba5
+      size: 1280897
+    - path: models/model.mlem
+      hash: md5
+      md5: 4dafb49d1f552079585a3e21c28a20e9
+      size: 582
+  evaluate_model:
+    cmd: python src/evaluate_model.py
+    deps:
+    - path: data/processed/model_test_data.parquet
+      hash: md5
+      md5: ab116b05aae081fdabeb63e4d73778a5
+      size: 41504
+    - path: data/processed/model_train_data.parquet
+      hash: md5
+      md5: 18c1a9e59004a9d22222e655c79602ab
+      size: 198155
+    - path: data/processed/model_valid_data.parquet
+      hash: md5
+      md5: e62f893486ba5532bc8b270a889474db
+      size: 67010
+    - path: models/model.mlem
+      hash: md5
+      md5: 4dafb49d1f552079585a3e21c28a20e9
+      size: 582
+    params:
+      params.yaml:
+        evaluate_model:
+          datasets_to_eval:
+            train: data/processed/model_train_data.parquet
+            validation: data/processed/model_valid_data.parquet
+            test: data/processed/model_test_data.parquet
+          model_path: models/model.mlem
+          target: '% Silica Concentrate'
+          figures_folder_path: reports/figures/model
+          metrics_folder_path: reports/metrics
+    outs:
+    - path: reports/metrics/test_predictions.npy
+      hash: md5
+      md5: 90f8cdbe6fa4a78b22e240416a1bb9a0
+      size: 1768
+    - path: reports/metrics/train_predictions.npy
+      hash: md5
+      md5: 77a4df65588e1fe62e92efd2a95353bd
+      size: 11592
+    - path: reports/metrics/validation_predictions.npy
+      hash: md5
+      md5: 67fadb40de8994a26be52eaa5c983543
       size: 3404

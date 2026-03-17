@@ -692,3 +692,248 @@ reports/metrics/errors.json
 
 2026-02-25 18:49:30,536 - INFO - ========== MODEL TRAINED ==========
 
+2026-03-02 14:19:16,693 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 14:19:16,899 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 14:19:21,102 - INFO - Grid search done.
+2026-03-02 14:19:21,108 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 14:19:23,278 - INFO - Model saved to models/model.mlem
+2026-03-02 14:19:23,278 - INFO - ========== MODEL TRAINED ==========
+
+2026-03-02 14:20:16,294 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 14:20:36,596 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 14:22:37,853 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 14:22:38,434 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 14:22:38,434 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 14:24:07,472 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 14:24:07,544 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 14:24:10,933 - INFO - Grid search done.
+2026-03-02 14:24:10,936 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 14:24:12,336 - INFO - Model saved to models/model.mlem
+2026-03-02 14:24:12,336 - INFO - ========== MODEL TRAINED ==========
+
+2026-03-02 14:24:45,713 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 14:24:45,789 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 14:24:49,406 - INFO - Grid search done.
+2026-03-02 14:24:49,411 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 14:24:50,829 - INFO - Model saved to models/model.mlem
+2026-03-02 14:24:50,829 - INFO - ========== MODEL TRAINED ==========
+
+2026-03-02 14:25:39,572 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 14:25:40,105 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 14:25:40,105 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 14:26:05,716 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 14:26:06,354 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 14:26:06,354 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 15:33:05,009 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 15:33:06,036 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 15:33:06,037 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 15:33:52,193 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 15:33:52,391 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 15:34:02,618 - INFO - Grid search done.
+2026-03-02 15:34:02,622 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 15:34:04,460 - INFO - Model saved to models/model.mlem
+2026-03-02 15:34:04,460 - INFO - ========== MODEL TRAINED ==========
+
+2026-03-02 15:34:29,683 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-02 15:34:30,212 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 15:34:30,212 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-02 15:35:42,516 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-03-02 15:35:42,597 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-03-02 16:03:28,309 - INFO - Grid search done.
+2026-03-02 16:03:28,316 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-02 16:03:30,491 - INFO - Model saved to models/model.mlem
+2026-03-02 16:03:30,491 - INFO - ========== MODEL TRAINED ==========
+
+2026-03-17 08:49:23,605 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 08:49:23,606 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 08:49:50,598 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 08:49:50,598 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 08:51:29,483 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 08:51:29,483 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 08:51:57,868 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 08:51:57,869 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 08:54:02,737 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 08:54:02,737 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 08:54:03,393 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-03-17 08:54:04,424 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-03-17 08:54:05,128 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-03-17 08:54:05,635 - INFO - Figures saved to: reports/figures.
+
+2026-03-17 08:54:05,636 - INFO - Metrics saved to: reports/metrics.
+
+2026-03-17 08:54:05,636 - INFO - =========== MODEL EVALUATED ===========
+
+2026-03-17 08:57:04,570 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 08:57:04,571 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 08:57:05,185 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-03-17 08:57:06,315 - INFO - mae: 0.383517581251931
+
+2026-03-17 08:57:06,316 - INFO - mse: 0.3007782627683573
+
+2026-03-17 08:57:06,316 - INFO - rmse: 0.5484325507921255
+
+2026-03-17 08:57:06,316 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-03-17 08:57:06,837 - INFO - mae: 0.23332718554980805
+
+2026-03-17 08:57:06,837 - INFO - mse: 0.10970059919670593
+
+2026-03-17 08:57:06,837 - INFO - rmse: 0.33121080778970047
+
+2026-03-17 08:57:06,837 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-03-17 08:57:07,693 - INFO - mae: 0.2121599215942163
+
+2026-03-17 08:57:07,693 - INFO - mse: 0.0849636456026752
+
+2026-03-17 08:57:07,693 - INFO - rmse: 0.29148524079732613
+
+2026-03-17 08:57:07,693 - INFO - Figures saved to: reports/figures.
+
+2026-03-17 08:57:07,693 - INFO - Metrics saved to: reports/metrics.
+
+2026-03-17 08:57:07,693 - INFO - =========== MODEL EVALUATED ===========
+
+2026-03-17 13:09:53,484 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-17 13:09:54,566 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-17 13:09:54,566 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-17 13:10:18,281 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 13:10:18,281 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 13:10:18,882 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-03-17 13:10:20,153 - INFO - mae: 0.383517581251931
+
+2026-03-17 13:10:20,153 - INFO - mse: 0.3007782627683573
+
+2026-03-17 13:10:20,153 - INFO - rmse: 0.5484325507921255
+
+2026-03-17 13:10:20,155 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-03-17 13:10:20,679 - INFO - mae: 0.23332718554980805
+
+2026-03-17 13:10:20,679 - INFO - mse: 0.10970059919670593
+
+2026-03-17 13:10:20,680 - INFO - rmse: 0.33121080778970047
+
+2026-03-17 13:10:20,680 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-03-17 13:10:21,368 - INFO - mae: 0.2121599215942163
+
+2026-03-17 13:10:21,368 - INFO - mse: 0.0849636456026752
+
+2026-03-17 13:10:21,368 - INFO - rmse: 0.29148524079732613
+
+2026-03-17 13:10:21,369 - INFO - Figures saved to: reports/figures/model.
+
+2026-03-17 13:10:21,369 - INFO - Metrics saved to: reports/metrics.
+
+2026-03-17 13:10:21,369 - INFO - =========== MODEL EVALUATED ===========
+
+2026-03-17 13:24:46,010 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-17 13:24:46,560 - INFO - Model parameters saved to: reports/metrics/model_params.json
+
+2026-03-17 13:24:46,560 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-17 13:26:33,012 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-17 13:26:33,590 - INFO - Model parameters saved to: models/model_params.json
+
+2026-03-17 13:26:33,590 - INFO - ========== TRAINED MODEL SELECTED ==========
+
