@@ -1,10 +1,4 @@
 import logging
-import numpy as np
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_squared_error,
-    root_mean_squared_error,
-)
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
 from utils.data.io import load_parquet_data
@@ -63,26 +57,14 @@ if __name__ == "__main__":
         logging.info("Grid search done.")
 
         model_params = XGB_model.get_params()
-        errors = {
-            "mae": mean_absolute_error(y_valid, valid_predictions),
-            "mse": mean_squared_error(y_valid, valid_predictions),
-            "rmse": root_mean_squared_error(y_valid, valid_predictions),
-        }
 
         save_to_json(model_params, MODEL_PARAMS_PATH)
-        np.save(MODEL_PREDS_PATH, valid_predictions)
-        save_to_json(errors, ERROR_METRICS_PATH)
-
-        logging.info(
-            "Model parameters, predictions and metrics saved to:\n"
-            f"{MODEL_PARAMS_PATH}\n"
-            f"{MODEL_PREDS_PATH}\n"
-            f"{ERROR_METRICS_PATH}\n"
-        )
 
         save_model(XGB_model, MODEL_PATH)
 
-        logging.info(f"Model saved to {MODEL_PATH}")
+        logging.info(f"Model and its parameters saved to:\n"
+                     f"{MODEL_PATH}\n"
+                     f"{MODEL_PARAMS_PATH}")
 
         logging.info("========== MODEL TRAINED ==========\n")
 
@@ -99,21 +81,10 @@ if __name__ == "__main__":
         valid_predictions = XGB_model.predict(X_valid)
 
         model_params = XGB_model.get_params()
-        errors = {
-            "mae": mean_absolute_error(y_valid, valid_predictions),
-            "mse": mean_squared_error(y_valid, valid_predictions),
-            "rmse": root_mean_squared_error(y_valid, valid_predictions),
-        }
 
         save_to_json(model_params, MODEL_PARAMS_PATH)
-        np.save(MODEL_PREDS_PATH, valid_predictions)
-        save_to_json(errors, ERROR_METRICS_PATH)
 
         logging.info(
-            "Model parameters, predictions and metrics saved to:\n"
-            f"{MODEL_PARAMS_PATH}\n"
-            f"{MODEL_PREDS_PATH}\n"
-            f"{ERROR_METRICS_PATH}\n"
-        )
+            f"Model parameters saved to: {MODEL_PARAMS_PATH}\n")
 
         logging.info("========== TRAINED MODEL SELECTED ==========\n")

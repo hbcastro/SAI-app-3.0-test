@@ -882,3 +882,58 @@ reports/metrics/errors.json
 
 2026-03-17 08:57:07,693 - INFO - =========== MODEL EVALUATED ===========
 
+2026-03-17 13:09:53,484 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-17 13:09:54,566 - INFO - Model parameters, predictions and metrics saved to:
+reports/metrics/model_params.json
+reports/metrics/valid_preds.npy
+reports/metrics/errors.json
+
+2026-03-17 13:09:54,566 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-17 13:10:18,281 - INFO - =========== EVALUATING MODEL ============
+
+2026-03-17 13:10:18,281 - INFO - Loading model from models/model.mlem.
+
+2026-03-17 13:10:18,882 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-03-17 13:10:20,153 - INFO - mae: 0.383517581251931
+
+2026-03-17 13:10:20,153 - INFO - mse: 0.3007782627683573
+
+2026-03-17 13:10:20,153 - INFO - rmse: 0.5484325507921255
+
+2026-03-17 13:10:20,155 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-03-17 13:10:20,679 - INFO - mae: 0.23332718554980805
+
+2026-03-17 13:10:20,679 - INFO - mse: 0.10970059919670593
+
+2026-03-17 13:10:20,680 - INFO - rmse: 0.33121080778970047
+
+2026-03-17 13:10:20,680 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-03-17 13:10:21,368 - INFO - mae: 0.2121599215942163
+
+2026-03-17 13:10:21,368 - INFO - mse: 0.0849636456026752
+
+2026-03-17 13:10:21,368 - INFO - rmse: 0.29148524079732613
+
+2026-03-17 13:10:21,369 - INFO - Figures saved to: reports/figures/model.
+
+2026-03-17 13:10:21,369 - INFO - Metrics saved to: reports/metrics.
+
+2026-03-17 13:10:21,369 - INFO - =========== MODEL EVALUATED ===========
+
+2026-03-17 13:24:46,010 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-17 13:24:46,560 - INFO - Model parameters saved to: reports/metrics/model_params.json
+
+2026-03-17 13:24:46,560 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-03-17 13:26:33,012 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-17 13:26:33,590 - INFO - Model parameters saved to: models/model_params.json
+
+2026-03-17 13:26:33,590 - INFO - ========== TRAINED MODEL SELECTED ==========
+
