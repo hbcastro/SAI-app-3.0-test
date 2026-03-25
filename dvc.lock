@@ -10,22 +10,22 @@ stages:
       nfiles: 2
     - path: src/data_preprocessing.py
       hash: md5
-      md5: 72df2138d211e6b64174e70d5696ecd5
-      size: 1440
+      md5: 87961e18307d16debc3b104516859636
+      size: 1471
     - path: src/utils/data/io.py
       hash: md5
-      md5: ff1136770fe7c359b96d5f2318d753f4
-      size: 2509
+      md5: 478034ad3aab83542e55d526cf6379ed
+      size: 2644
     - path: src/utils/data/preprocessing.py
       hash: md5
-      md5: e48b0d59c41f5bf1329a33853944c1c9
-      size: 1163
+      md5: 0afac3395f41b31542f2397951e4560d
+      size: 1169
     params:
       params.yaml:
         data_preprocessing:
           raw_data_path: data/raw/MiningProcess_Flotation_Plant_Database.csv
           preprocessed_data_path: data/interim/preprocessed.parquet
-          aggregate_by: 1h
+          aggregate_by: 2h
           aggregate_with: median
           use_shifted_features: true
           n_lags: 2
@@ -44,12 +44,12 @@ stages:
       nfiles: 5
     - path: src/utils/data/io.py
       hash: md5
-      md5: ff1136770fe7c359b96d5f2318d753f4
-      size: 2509
+      md5: 478034ad3aab83542e55d526cf6379ed
+      size: 2644
     - path: src/utils/features/featureengineering.py
       hash: md5
-      md5: 2501ca883d6a1a57f28873c599c74f05
-      size: 4577
+      md5: b26cdbabf54c7a5d7b428edc22fb00b8
+      size: 4633
     params:
       params.yaml:
         feature_selection:
@@ -90,10 +90,6 @@ stages:
       hash: md5
       md5: e62f893486ba5532bc8b270a889474db
       size: 67010
-    - path: reports/features/features_selected.txt
-      hash: md5
-      md5: 5447e60c8a819c53cb582efb166e2bb0
-      size: 288
   data_split:
     cmd: python src/data_split.py
     deps:
@@ -139,8 +135,8 @@ stages:
       size: 67010
     - path: src/utils/models/modeling.py
       hash: md5
-      md5: 1ea03e56b0dc0d8eeaae97a7cf7f2a77
-      size: 3070
+      md5: 2c0ae7e36b5784e36e7dc700e177070a
+      size: 3099
     params:
       params.yaml:
         train_model:

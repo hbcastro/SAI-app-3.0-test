@@ -1,13 +1,12 @@
-import pandas as pd
-from xgboost import XGBRegressor
-import plotly.graph_objects as go
-
 import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
 from sklearn.metrics import (
     mean_absolute_error,
     mean_squared_error,
     root_mean_squared_error,
 )
+from xgboost import XGBRegressor
 
 
 def evaluate_prediction(
@@ -19,18 +18,23 @@ def evaluate_prediction(
     dataset_name: str,
 ) -> dict[str:float]:
     """
-    Evaluates the model predictions to a dataset. Saves the predict vs. real plot and the error metrics to a specific path.
+    Evaluates the model predictions to a dataset. Saves the predict vs. real
+    plot and the error metrics to a specific path.
 
     Args:
         df_inputs (pd.DataFrame): Input variables for the model prediction.
         df_true_outputs (pd.DataFrame): Expected values for the output.
         model (XGBRegressor): Model to be evaluated.
-        figures_folder_path (str): Path to the folder where the plots figures will be saved.
-        metrics_folder_path (str): Path to the folder where the error metrics will be saved.
-        dataset_name (str): Name of the dataset (train, valid, test etc.) for saving.
+        figures_folder_path (str): Path to the folder where the plots figures
+            will be saved.
+        metrics_folder_path (str): Path to the folder where the error metrics
+            will be saved.
+        dataset_name (str): Name of the dataset (train, valid, test etc.) for
+            saving.
 
     Returns:
-        dict[str, float]: dictionary of the metrics, in the format {"name of the metric" : "value"}
+        dict[str, float]: dictionary of the metrics, in the format {"name of
+            the metric" : "value"}
     """
 
     model.fit(df_inputs, df_true_outputs)
@@ -69,11 +73,11 @@ def evaluate_prediction(
     fig.write_html(f"{figures_folder_path}/{dataset_name}_eval_plot.html")
 
     errors = {
-            "mae": mean_absolute_error(df_true_outputs, preds),
-            "mse": mean_squared_error(df_true_outputs, preds),
-            "rmse": root_mean_squared_error(df_true_outputs, preds),
-        }
-    
+        "mae": mean_absolute_error(df_true_outputs, preds),
+        "mse": mean_squared_error(df_true_outputs, preds),
+        "rmse": root_mean_squared_error(df_true_outputs, preds),
+    }
+
     np.save(f"{metrics_folder_path}/{dataset_name}_predictions.npy", preds)
 
     return errors

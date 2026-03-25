@@ -1,12 +1,12 @@
 import pandas as pd
-from sklearn.feature_selection import mutual_info_regression
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.feature_selection import mutual_info_regression
 
 
 def data_split(df: pd.DataFrame, ratios: list) -> list[pd.DataFrame]:
     """
-    Separates a pandas DataFrame into 3 datasets, *train*, *validation* and *test*
-    according to the specifics ratios.
+    Separates a pandas DataFrame into 3 datasets, *train*, *validation* and
+    *test* according to the specifics ratios.
 
     Args:
         df: DataFrame to be splitted;
@@ -35,20 +35,22 @@ def feature_selection(
     n_features: int,
 ) -> list:
     """
-    Selects the top *n_features* according to 4 metrics: Pearson and Spearman correlation,
-    Mutual Information and Random Forest feature importance. It can use two different
-    methods: "rank", where the features are ranked on each metric, the average
-    ranking per feature is calculated and the ones with lowest rankes are selected;
-    and "vote" where only features on the top *n_features* of at least two metrics
-    are selected.
+    Selects the top *n_features* according to 4 metrics: Pearson and Spearman
+    correlation, Mutual Information and Random Forest feature importance. It
+    can use two different methods: "rank", where the features are ranked on
+    each metric, the average ranking per feature is calculated and the ones
+    with lowest rankes are selected; and "vote" where only features on the top
+    *n_features* of at least two metrics are selected.
 
     Args:
         df: pandas DataFrame with processed data;
-        method: method used to select the features, can either be "rank" or "vote";
+        method: method used to select the features, can either be "rank" or
+            "vote";
         target: target variable name;
-        rf_params: parameters of the Random Forest model used for feature importance;
-        consider_iron_conc: indicates if the feature "% Iron Concentrate" should be considered
-            on the possibly selected features;
+        rf_params: parameters of the Random Forest model used for feature
+            importance;
+        consider_iron_conc: indicates if the feature "% Iron Concentrate"
+            should be considered on the possibly selected features;
         n_features: number of features to be selected.
 
     Returns:
@@ -80,7 +82,12 @@ def feature_selection(
 
     # Comparing the values found by each method
     scores = pd.DataFrame(
-        {"pearson": pearson, "spearman": spearman, "mi": mi_scores, "rf": rf_importance}
+        {
+            "pearson": pearson,
+            "spearman": spearman,
+            "mi": mi_scores,
+            "rf": rf_importance,
+        }
     )
     try:
         if method == "rank":
@@ -91,7 +98,9 @@ def feature_selection(
             selected_features.append(target)
 
         elif method == "vote":
-            votes = pd.DataFrame(False, index=scores.index, columns=scores.columns)
+            votes = pd.DataFrame(
+                False, index=scores.index, columns=scores.columns
+            )
 
             for coluna in scores.columns:
                 top_features_metric = scores[coluna].nlargest(n_features).index
@@ -103,7 +112,9 @@ def feature_selection(
             selected_features.append(target)
 
         else:
-            raise ValueError(f"Method '{method}' not recognized. Use 'rank' or 'vote'.")
+            raise ValueError(
+                f"Method '{method}' not recognized. Use 'rank' or 'vote'."
+            )
 
     except ValueError as e:
         print(f"Invalid method selected: {e}")
@@ -134,6 +145,6 @@ def load_features_from_txt(filepath: str) -> list[str]:
     Returns:
         features: list of features read from the txt file.
     """
-    with open(filepath, "r", encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         features = [line.strip() for line in f.readlines()]
     return features

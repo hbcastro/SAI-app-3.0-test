@@ -1,15 +1,15 @@
 import logging
+
+from utils.data.io import load_parquet_data
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
-from utils.data.io import load_parquet_data
 from utils.models.modeling import (
-    train_and_evaluate_xgboost,
-    separate_inputs_outputs,
-    save_to_json,
-    save_model,
     load_model,
+    save_model,
+    save_to_json,
+    separate_inputs_outputs,
+    train_and_evaluate_xgboost,
 )
-
 
 if __name__ == "__main__":
     configure_logging()
@@ -62,9 +62,11 @@ if __name__ == "__main__":
 
         save_model(XGB_model, MODEL_PATH)
 
-        logging.info(f"Model and its parameters saved to:\n"
-                     f"{MODEL_PATH}\n"
-                     f"{MODEL_PARAMS_PATH}")
+        logging.info(
+            f"Model and its parameters saved to:\n"
+            f"{MODEL_PATH}\n"
+            f"{MODEL_PARAMS_PATH}"
+        )
 
         logging.info("========== MODEL TRAINED ==========\n")
 
@@ -84,7 +86,6 @@ if __name__ == "__main__":
 
         save_to_json(model_params, MODEL_PARAMS_PATH)
 
-        logging.info(
-            f"Model parameters saved to: {MODEL_PARAMS_PATH}\n")
+        logging.info(f"Model parameters saved to: {MODEL_PARAMS_PATH}\n")
 
         logging.info("========== TRAINED MODEL SELECTED ==========\n")

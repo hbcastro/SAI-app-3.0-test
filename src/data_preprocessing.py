@@ -1,9 +1,9 @@
 import logging
+
 from utils.data.io import load_csv_data, save_df_as_parquet
 from utils.data.preprocessing import aggregate_data, insert_lag
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
-
 
 if __name__ == "__main__":
     configure_logging()
@@ -33,12 +33,14 @@ if __name__ == "__main__":
 
         save_df_as_parquet(shifted_df, PROCESSED_PATH)
         logging.info(
-            f"Preprocessed data with lags saved as parquet to {PROCESSED_PATH}\n"
+            "Preprocessed data with lags saved as parquet to "
+            f"{PROCESSED_PATH}\n"
         )
     else:
         save_df_as_parquet(agg_df, PROCESSED_PATH)
         logging.info(
-            f"Preprocessed data without lags saved as parquet to {PROCESSED_PATH}\n"
+            f"Preprocessed data without lags saved as parquet to "
+            f"{PROCESSED_PATH}\n"
         )
 
     logging.info("========= DATA PREPROCESSED SUCCESSFULLY  =========\n")

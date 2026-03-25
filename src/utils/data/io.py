@@ -2,8 +2,9 @@
 Module with functions to load and save data
 """
 
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 
 def load_csv_data(filepath: str) -> pd.DataFrame:
@@ -29,19 +30,23 @@ def load_csv_data(filepath: str) -> pd.DataFrame:
             raise FileNotFoundError(f"File not found: {filepath}")
 
         df = pd.read_csv(
-            filepath, sep=",", decimal=",", index_col="date", parse_dates=["date"]
+            filepath,
+            sep=",",
+            decimal=",",
+            index_col="date",
+            parse_dates=["date"],
         )
 
         return df
 
     except FileNotFoundError as e:
-        raise (f"Path error: {e}")
+        raise (f"Path error: {e}") from e
 
-    except pd.errors.EmptyDataError:
-        raise ("CSV file is empty")
+    except pd.errors.EmptyDataError as e:
+        raise (f"CSV file is empty: {e}") from e
 
     except Exception as e:
-        raise (f"Unexpected error loading the data: {e}")
+        raise (f"Unexpected error loading the data: {e}") from e
 
 
 def load_parquet_data(filepath: str) -> pd.DataFrame:
@@ -71,13 +76,13 @@ def load_parquet_data(filepath: str) -> pd.DataFrame:
         return df
 
     except FileNotFoundError as e:
-        raise (f"Path error: {e}")
+        raise (f"Path error: {e}") from e
 
-    except pd.errors.EmptyDataError:
-        raise ("CSV file is empty")
+    except pd.errors.EmptyDataError as e:
+        raise (f"CSV file is empty: {e}") from e
 
     except Exception as e:
-        raise (f"Unexpected error loading the data: {e}")
+        raise (f"Unexpected error loading the data: {e}") from e
 
 
 def save_df_as_parquet(df: pd.DataFrame, filepath: str) -> None:
@@ -97,7 +102,12 @@ def save_df_as_parquet(df: pd.DataFrame, filepath: str) -> None:
         if df.empty:
             raise ValueError("Empty DataFrame. Nothing was saved.")
 
-        df.to_parquet(filepath, index=True, engine="pyarrow", compression="snappy")
+        df.to_parquet(
+            filepath, index=True, engine="pyarrow", compression="snappy"
+        )
 
     except Exception as e:
-        raise (f"Unexpected error while saving DataFrame as parquet to {filepath}: {e}")
+        raise (
+            "Unexpected error while saving DataFrame as parquet to "
+            f"{filepath}: {e}"
+        )

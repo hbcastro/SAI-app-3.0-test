@@ -11,8 +11,8 @@ ensuring that:
     - The FileHandler is added to the root logger.
 """
 
-from unittest.mock import patch, MagicMock
 import logging
+from unittest.mock import MagicMock, patch
 
 from src.utils.dvc.dvclogging import configure_logging
 
@@ -31,7 +31,8 @@ def test_configure_logging_basic_config_called_correctly():
     with patch("logging.basicConfig") as mock_basic_config:
         configure_logging()
         mock_basic_config.assert_called_once_with(
-            level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+            level=logging.INFO,
+            format="%(asctime)s - %(levelname)s - %(message)s",
         )
 
 

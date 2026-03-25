@@ -3,7 +3,9 @@
 import pandas as pd
 
 
-def aggregate_data(df: pd.DataFrame, sample_time: str, method: str) -> pd.DataFrame:
+def aggregate_data(
+    df: pd.DataFrame, sample_time: str, method: str
+) -> pd.DataFrame:
     """
     Aggregates the data with a specific sample time and method.
 

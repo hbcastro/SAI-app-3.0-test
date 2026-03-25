@@ -937,3 +937,44 @@ reports/metrics/errors.json
 
 2026-03-17 13:26:33,590 - INFO - ========== TRAINED MODEL SELECTED ==========
 
+2026-03-19 19:13:11,467 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-03-19 19:13:14,030 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-03-19 19:13:14,228 - INFO - Data aggregated by 2h, using median
+2026-03-19 19:13:14,231 - INFO - New features with 1 to 2 lags inserted.
+2026-03-19 19:13:14,284 - INFO - Preprocessed data with lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-03-19 19:13:14,284 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-03-19 19:13:17,170 - INFO - ========== SELECTING FEATURES ==========
+
+2026-03-19 19:13:17,204 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-03-19 19:13:27,920 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-03-19 19:13:27,921 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-03-19 19:13:27,982 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-03-19 19:13:27,982 - INFO - ========== FEATURES SELECTED ==========
+
+2026-03-19 19:15:39,260 - INFO - ========== SELECTING FEATURES ==========
+
+2026-03-19 19:15:39,295 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-03-19 19:15:49,640 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-03-19 19:15:49,641 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-03-19 19:15:49,693 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-03-19 19:15:49,693 - INFO - ========== FEATURES SELECTED ==========
+
+2026-03-19 19:15:54,506 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-03-19 19:15:55,173 - INFO - Model parameters saved to: models/model_params.json
+
+2026-03-19 19:15:55,173 - INFO - ========== TRAINED MODEL SELECTED ==========
+

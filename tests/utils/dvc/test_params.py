@@ -13,9 +13,10 @@ Fixtures are used to provide mock YAML data and simulate different
 environments, ensuring that tests are isolated and reproducible.
 """
 
-import pytest
-from unittest.mock import mock_open, patch
 import sys
+from unittest.mock import mock_open, patch
+
+import pytest
 
 from src.utils.dvc.params import get_params
 
@@ -103,7 +104,9 @@ def test_get_params_with_stage_fn_and_all(params_with_all, mock_yaml_file):
         assert params == expected
 
 
-def test_get_params_with_stage_fn_without_all(params_without_all, mock_yaml_file):
+def test_get_params_with_stage_fn_without_all(
+    params_without_all, mock_yaml_file
+):
     """
     Test get_params with stage_fn but without 'all' in params.yaml.
 
@@ -138,7 +141,9 @@ def test_get_params_missing_stage_fn(params_without_all, mock_yaml_file):
         assert "Is the stage file name" in str(exc_info.value)
 
 
-def test_get_params_with_inferred_stage_fn_and_all(params_with_all, mock_yaml_file):
+def test_get_params_with_inferred_stage_fn_and_all(
+    params_with_all, mock_yaml_file
+):
     """
     Test get_params without stage_fn, inferring from sys.argv with 'all'
     present.
