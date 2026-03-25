@@ -1,13 +1,12 @@
-import pandas as pd
-import numpy as np
-from xgboost import XGBRegressor
-from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 import json
 
-from mlem.api import save, load_meta
-
+import numpy as np
+import pandas as pd
+from mlem.api import load_meta, save
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from tqdm import tqdm
 from tqdm_joblib import tqdm_joblib  # Requer: pip install tqdm-joblib
+from xgboost import XGBRegressor
 
 
 def train_and_evaluate_xgboost(
@@ -21,10 +20,12 @@ def train_and_evaluate_xgboost(
     scoring_func: str,
 ) -> tuple[XGBRegressor, np.ndarray[float], float]:
     """
-    Train and evaluate a xgboost with hiperparameter tuning through grid search.
+    Train and evaluate a xgboost with hiperparameter tuning through grid
+    search.
 
     Args:
-        optimization_params: dictionary with the name and the range of the parameter;
+        optimization_params: dictionary with the name and the range of the
+            parameter;
         X_train: input data for training
         y_train: labels for training
         X_valid: input data for validation
@@ -35,7 +36,9 @@ def train_and_evaluate_xgboost(
     """
     tscv = TimeSeriesSplit(n_splits=n_splits_cv)
 
-    model = XGBRegressor(objective="reg:squarederror", random_state=random_state)
+    model = XGBRegressor(
+        objective="reg:squarederror", random_state=random_state
+    )
 
     grid_search = GridSearchCV(
         estimator=model,

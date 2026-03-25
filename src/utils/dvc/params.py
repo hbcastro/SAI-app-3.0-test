@@ -2,8 +2,8 @@
 Functions needed to load parameters from params.yaml tracked with DVC
 """
 
-import sys
 import os
+import sys
 
 import yaml
 

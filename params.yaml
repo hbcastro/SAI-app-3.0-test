@@ -13,7 +13,7 @@ all:
 data_preprocessing:
   raw_data_path: "data/raw/MiningProcess_Flotation_Plant_Database.csv"
   preprocessed_data_path: "data/interim/preprocessed.parquet"
-  aggregate_by: "1h"
+  aggregate_by: "2h"
   aggregate_with: "median"
   use_shifted_features: True
   n_lags: 2

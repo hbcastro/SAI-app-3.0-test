@@ -31,7 +31,6 @@ stages:
     params:
     - feature_selection
     outs:
-    - reports/features/features_selected.txt
     - &model_train_data data/processed/model_train_data.parquet
     - &model_val_data data/processed/model_valid_data.parquet
     - &model_test_data data/processed/model_test_data.parquet

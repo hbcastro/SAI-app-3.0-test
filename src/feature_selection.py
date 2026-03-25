@@ -1,11 +1,12 @@
+import logging
+
 from utils.data.io import load_parquet_data, save_df_as_parquet
+from utils.dvc.dvclogging import configure_logging
+from utils.dvc.params import get_params
 from utils.features.featureengineering import (
     feature_selection,
     save_selected_feat_to_list,
 )
-from utils.dvc.dvclogging import configure_logging
-from utils.dvc.params import get_params
-import logging
 
 if __name__ == "__main__":
     configure_logging()
@@ -37,19 +38,27 @@ if __name__ == "__main__":
 
     if CONSIDER_IRON_CONCENTRATE:
         logging.info(
-            f"{len(selected_features)} features selected using {FS_METHOD} and considering % Iron Concentrate"
+            f"{len(selected_features)} features selected using {FS_METHOD} "
+            "and considering % Iron Concentrate"
         )
     else:
         logging.info(
-            f"{len(selected_features)} features selected using {FS_METHOD} and not considering % Iron Concentrate"
+            f"{len(selected_features)} features selected using {FS_METHOD} "
+            "and not considering % Iron Concentrate"
         )
 
     save_selected_feat_to_list(selected_features, SELECTED_FEAT_PATH)
     logging.info(f"List of selected features saved to {SELECTED_FEAT_PATH}\n")
 
-    df_model_train = load_parquet_data(SPLITTED_DATA_PATHS[0])[selected_features]
-    df_model_valid = load_parquet_data(SPLITTED_DATA_PATHS[1])[selected_features]
-    df_model_test = load_parquet_data(SPLITTED_DATA_PATHS[2])[selected_features]
+    df_model_train = load_parquet_data(SPLITTED_DATA_PATHS[0])[
+        selected_features
+    ]
+    df_model_valid = load_parquet_data(SPLITTED_DATA_PATHS[1])[
+        selected_features
+    ]
+    df_model_test = load_parquet_data(SPLITTED_DATA_PATHS[2])[
+        selected_features
+    ]
 
     save_df_as_parquet(df_model_train, MODEL_DATA_PATH[0])
     save_df_as_parquet(df_model_valid, MODEL_DATA_PATH[1])

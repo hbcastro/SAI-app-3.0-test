@@ -1,0 +1,33 @@
+# Same as Flake8.
+line-length = 79
+indent-width = 4
+
+[lint]
+# Here we expand the rules to mirror Flake8 and add intelligence:
+# E, W = Enables all classic PEP 8 errors and warnings (same as pure Flake8)
+# F = Pyflakes (syntax errors and basic logic)
+# I = isort (Automatic import sorting, 100% PEP 8 compatible)
+# B = flake8-bugbear (Catches pitfalls and logical bugs invisible to normal Flake8)
+# UP = pyupgrade (Suggests more modern and faster Python syntax)
+# SIM = flake8-simplify (Simplifies boolean and if/else logic)
+# NPY = NumPy-specific (Checks best practices and array optimization)
+# PD = pandas-vet (Checks best practices with DataFrames)
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "NPY", "PD"]
+
+# We ignore very specific warnings that tend to generate false positives
+ignore = [
+    
+]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+[format]
+# Ruff's formatting configurations were maintained.
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = 72

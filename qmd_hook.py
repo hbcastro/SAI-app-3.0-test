@@ -5,7 +5,6 @@ executed before a commit is made."""
 import os
 import re
 
-
 FLAKE_8_NOT_FOUND_CODE = 32512
 
 # Get the current working directory
@@ -23,7 +22,7 @@ for qmd_file in qmd_files:
     # Get the file path
     file_path = os.path.join(notebooks_folder, qmd_file)
     # Read the file
-    with open(file_path, "r", encoding="utf-8") as file:
+    with open(file_path, encoding="utf-8") as file:
         content = file.read()
     # Get the python code
     python_code = re.findall(r"```{python}(.*?)```", content, re.DOTALL)
