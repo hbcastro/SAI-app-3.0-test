@@ -20,7 +20,7 @@ def config_mlflow():
     os.environ["MLFLOW_TRACKING_PASSWORD"] = POSTGRES_PASSWORD
     os.environ["POSTGRES_DB_MLFLOW"] = POSTGRES_DB_MLFLOW
     os.environ["MLFLOW_TRACKING_URI"] = (
-        f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}/{POSTGRES_DB_MLFLOW}"
+        f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}/{POSTGRES_DB_MLFLOW}" # noqa E501
     )
     os.environ["PYTHONHASHSEED"] = str(2506)
     np.random.seed(2506)

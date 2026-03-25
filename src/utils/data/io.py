@@ -108,5 +108,6 @@ def save_df_as_parquet(df: pd.DataFrame, filepath: str) -> None:
 
     except Exception as e:
         raise (
-            f"Unexpected error while saving DataFrame as parquet to {filepath}: {e}"
+            "Unexpected error while saving DataFrame as parquet to "
+            f"{filepath}: {e}"
         )
