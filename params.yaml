@@ -1,12 +1,12 @@
 all:
   seed: 42
   # MLflow configuration for the project.
-  mlflow_experiment_name: #! Add name of experiment here.
+  mlflow_experiment_name: final-model
   # tag stages -> dev or prd.
   # tag version -> change according to the version of the project.
   mlflow_experiment_tags: { "stage": "dev", "version": "v0.0.0" }
-  mlflow_artifact_location: #! Add s3 artifact location path here.
-  mlflow_autolog: #! Define autolog for experiments here: False or True.
+  mlflow_artifact_location: s3://ds-capacitacao-homero-castro/mlflow/
+  mlflow_autolog: False
 
 # Add parameters for other stages here...
 

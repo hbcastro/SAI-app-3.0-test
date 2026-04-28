@@ -1,5 +1,6 @@
 import json
 
+import mlflow
 import numpy as np
 import pandas as pd
 from mlem.api import load_meta, save
@@ -7,6 +8,8 @@ from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from tqdm import tqdm
 from tqdm_joblib import tqdm_joblib  # Requer: pip install tqdm-joblib
 from xgboost import XGBRegressor
+
+from src.utils.mlflow.manage_mlflow import create_mlflow_experiment
 
 
 def train_and_evaluate_xgboost(
@@ -18,6 +21,10 @@ def train_and_evaluate_xgboost(
     random_state: int,
     n_splits_cv: int,
     scoring_func: str,
+    mlflow_experiment_name: str,
+    mlflow_experiment_tags: dict,
+    mlflow_artifact_location: str,
+    mlflow_autolog: bool,
 ) -> tuple[XGBRegressor, np.ndarray[float], float]:
     """
     Train and evaluate a xgboost with hiperparameter tuning through grid
@@ -34,6 +41,10 @@ def train_and_evaluate_xgboost(
     Returns:
         tuple: model and validation predictions
     """
+    create_mlflow_experiment(artifact_location=mlflow_artifact_location,
+                             experiment_name=mlflow_experiment_name,
+                             autolog=mlflow_autolog)
+
     tscv = TimeSeriesSplit(n_splits=n_splits_cv)
 
     model = XGBRegressor(
@@ -49,17 +60,35 @@ def train_and_evaluate_xgboost(
         n_jobs=-1,
     )
 
-    num_combinations = np.prod([len(v) for v in grid_params.values()])
-    total_fits = num_combinations * n_splits_cv
+    with mlflow.start_run(run_name="Grid_Search_Manual") as parent_run:
+        mlflow.set_tags(mlflow_experiment_tags)
+        mlflow.log_param("model", "XGBoost")
+        mlflow.log_param("cv_strategy", "TimeSeriesSplit")
+        mlflow.log_param("scoring_metric", "neg_mean_squared_error")
 
-    with tqdm_joblib(tqdm(desc="Treinando folds", total=total_fits)):
         grid_search.fit(X_train, y_train)
+
+        results = grid_search.cv_results_
+        for i in range(len(results['params'])):
+            with mlflow.start_run(run_name=f"Iteration_{i}", nested=True):
+                mlflow.log_param(results["params"][i])
+                mlflow.log_metric(
+                    "mean_test_score",
+                    results["mean_test_score"][i]
+                )
+                mlflow.log_metric(
+                    "std_test_score",
+                    results["std_test_score"][i]
+                )
+
+        mlflow.log_param(grid_search.best_params_)
+        mlflow.log_metric("best_score", grid_search.best_score_)
+        mlflow.sklearn.log_model(grid_search.best_estimator_, "best_model")
 
     best_model = grid_search.best_estimator_
     valid_preds = best_model.predict(X_valid)
-    best_score_cv_train = -grid_search.best_score_
 
-    return best_model, valid_preds, best_score_cv_train
+    return best_model, valid_preds
 
 
 def separate_inputs_outputs(

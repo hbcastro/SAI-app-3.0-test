@@ -25,6 +25,11 @@ if __name__ == "__main__":
     MODEL_PREDS_PATH = params["model_preds_path"]
     MODEL_PATH = params["model_path"]
 
+    MLFLOW_EXPERIMENT_NAME = params["mlflow_experiment_name"]
+    MLFLOW_EXPERIMENT_TAGS = params["mlflow_experiment_tags"]
+    MLFLOW_ARTIFACT_LOCATION = params["mlflow_artifact_location"]
+    MLFLOW_AUTOLOG = params["mlflow_autolog"]
+
     if GRID_SEARCH:
         GRID_PARAMS = params["grid_params"]
         RANDOM_STATE = params["random_state"]
@@ -44,7 +49,7 @@ if __name__ == "__main__":
             f"{VALID_DATA_PATH}\n"
         )
 
-        XGB_model, valid_predictions, _ = train_and_evaluate_xgboost(
+        XGB_model, valid_predictions = train_and_evaluate_xgboost(
             GRID_PARAMS,
             X_train,
             y_train,
@@ -53,6 +58,10 @@ if __name__ == "__main__":
             RANDOM_STATE,
             N_SPLITS_CV,
             SCORING_FUNC,
+            MLFLOW_EXPERIMENT_NAME,
+            MLFLOW_EXPERIMENT_TAGS,
+            MLFLOW_ARTIFACT_LOCATION,
+            MLFLOW_AUTOLOG,
         )
         logging.info("Grid search done.")
 
