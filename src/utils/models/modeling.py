@@ -1,15 +1,31 @@
 import json
 
+import joblib
 import mlflow
 import numpy as np
 import pandas as pd
-from mlem.api import load_meta, save
-from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
-from tqdm import tqdm
-from tqdm_joblib import tqdm_joblib  # Requer: pip install tqdm-joblib
+from mlflow.models.signature import infer_signature
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import TimeSeriesSplit
+from skopt import BayesSearchCV
 from xgboost import XGBRegressor
 
-from src.utils.mlflow.manage_mlflow import create_mlflow_experiment
+from utils.mlflow.manage_mlflow import create_mlflow_experiment
+
+
+def mlflow_callback(res):
+    # Forma robusta de pegar os nomes dos parâmetros no skopt
+    param_names = [d.name for d in res.space.dimensions]
+    param_values = res.x_iters[-1]
+    params_dict = dict(zip(param_names, param_values, strict=True))
+
+    current_score = res.func_vals[-1]
+
+    with mlflow.start_run(nested=True, run_name=f"Trial_{len(res.func_vals)}"):
+        mlflow.log_params(params_dict)
+        # O skopt sempre minimiza, se sua métrica for 'neg_mse', 
+        # -current_score vira o MSE positivo.
+        mlflow.log_metric("iteration_score", -current_score)
 
 
 def train_and_evaluate_xgboost(
@@ -41,52 +57,59 @@ def train_and_evaluate_xgboost(
     Returns:
         tuple: model and validation predictions
     """
-    create_mlflow_experiment(artifact_location=mlflow_artifact_location,
-                             experiment_name=mlflow_experiment_name,
-                             autolog=mlflow_autolog)
+    create_mlflow_experiment(
+        artifact_location=mlflow_artifact_location,
+        experiment_name=mlflow_experiment_name,
+        autolog=mlflow_autolog,
+    )
 
     tscv = TimeSeriesSplit(n_splits=n_splits_cv)
 
     model = XGBRegressor(
-        objective="reg:squarederror", random_state=random_state
+        objective="reg:squarederror",
+        random_state=random_state,
     )
 
-    grid_search = GridSearchCV(
-        estimator=model,
-        param_grid=grid_params,
-        cv=tscv,
-        scoring=scoring_func,
-        verbose=0,
-        n_jobs=-1,
-    )
-
-    with mlflow.start_run(run_name="Grid_Search_Manual") as parent_run:
+    with mlflow.start_run(run_name="Bayesian_Search_Opt") as parent_run: # noqa
         mlflow.set_tags(mlflow_experiment_tags)
         mlflow.log_param("model", "XGBoost")
         mlflow.log_param("cv_strategy", "TimeSeriesSplit")
-        mlflow.log_param("scoring_metric", "neg_mean_squared_error")
 
-        grid_search.fit(X_train, y_train)
+        opt = BayesSearchCV(
+            estimator=model,
+            search_spaces=grid_params,
+            n_iter=50,
+            cv=tscv,
+            scoring=scoring_func,
+            random_state=random_state,
+            n_jobs=-1
+        )
+        opt.fit(X_train, y_train, callback=mlflow_callback)
 
-        results = grid_search.cv_results_
-        for i in range(len(results['params'])):
-            with mlflow.start_run(run_name=f"Iteration_{i}", nested=True):
-                mlflow.log_param(results["params"][i])
-                mlflow.log_metric(
-                    "mean_test_score",
-                    results["mean_test_score"][i]
-                )
-                mlflow.log_metric(
-                    "std_test_score",
-                    results["std_test_score"][i]
-                )
+    with mlflow.start_run(run_name="Best_model"):
 
-        mlflow.log_param(grid_search.best_params_)
-        mlflow.log_metric("best_score", grid_search.best_score_)
-        mlflow.sklearn.log_model(grid_search.best_estimator_, "best_model")
+        # TODO: log_data()
 
-    best_model = grid_search.best_estimator_
-    valid_preds = best_model.predict(X_valid)
+        best_model = opt.best_estimator_
+        signature = infer_signature(X_train, best_model.predict(X_train))
+
+        mlflow.xgboost.log_model(best_model, "best_model",
+                                 signature=signature,
+                                 input_example=X_train.head())
+        mlflow.log_params(opt.best_params_)
+
+        # TODO: log_metrics()
+
+        mlflow.log_metric("best_cv_score", opt.best_score_)
+
+        valid_preds = best_model.predict(X_valid)
+        valid_mse = mean_squared_error(y_valid, valid_preds)
+        valid_rmse = np.sqrt(valid_mse)
+
+        mlflow.log_metric("valid_mse", valid_mse)
+        mlflow.log_metric("valid_rmse", valid_rmse)
+
+        # TODO: log_figures()
 
     return best_model, valid_preds
 
@@ -122,27 +145,25 @@ def save_to_json(info: dict, filepath: str) -> None:
         json.dump(info, f, indent=4, ensure_ascii=False)
 
 
-def load_model(mlem_path: str) -> XGBRegressor:
+def load_model(model_path: str) -> XGBRegressor:
     """
-    Load model from a .mlem file.
+    Load model from a file using joblib.
 
     Args:
-        model_path: path to .mlem file
+        model_path: path to model file (ex: model.joblib)
 
     Returns:
         XGBRegressor model
     """
-    mlem_object = load_meta(mlem_path, load_value=True)
-
-    return mlem_object.get_value()
+    return joblib.load(model_path)
 
 
 def save_model(model: object, model_path: str) -> None:
     """
-    Save model to MLEM structure and MLEM metadata.
+    Save model using joblib.
 
     Args:
         model (object): model object
-        model_path (str): path to save the model
+        model_path (str): path to save the model (ex: model.joblib)
     """
-    save(model, model_path)
+    joblib.dump(model, model_path)

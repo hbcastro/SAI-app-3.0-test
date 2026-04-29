@@ -44,7 +44,7 @@ stages:
     params:
       - train_model
     outs:
-      - models/model.mlem:
+      - models/model.joblib:
           persist: true
       - models/model:
           persist: true
@@ -53,7 +53,7 @@ stages:
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
-    - models/model.mlem
+    - models/model.joblib
     - *model_train_data
     - *model_val_data
     - *model_test_data

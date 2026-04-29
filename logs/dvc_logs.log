@@ -978,3 +978,110 @@ data/processed/model_test_data.parquet
 
 2026-03-19 19:15:55,173 - INFO - ========== TRAINED MODEL SELECTED ==========
 
+2026-04-29 14:58:52,363 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-04-29 14:58:56,735 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-04-29 14:58:57,269 - INFO - Data aggregated by 2h, using median
+2026-04-29 14:58:57,272 - INFO - New features with 1 to 2 lags inserted.
+2026-04-29 14:58:57,332 - INFO - Preprocessed data with lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-04-29 14:58:57,341 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-04-29 14:59:00,928 - INFO - ========== SPLITING DATA ==========
+
+2026-04-29 14:59:00,964 - INFO - Data loaded from data/interim/preprocessed.parquet
+2026-04-29 14:59:00,964 - INFO - Data splitted to train/valid/test with ratios: [0.7, 0.2, 0.1]
+2026-04-29 14:59:01,038 - INFO - saved to:
+     data/interim/full_train_data.parquet
+     data/interim/full_valid_data.parquet
+     data/interim/full_test_data.parquet
+
+2026-04-29 14:59:01,038 - INFO - ========== DATA SPLITTED ==========
+
+2026-04-29 14:59:03,296 - INFO - ========== SELECTING FEATURES ==========
+
+2026-04-29 14:59:03,328 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-04-29 14:59:15,114 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-04-29 14:59:15,115 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-04-29 14:59:15,170 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-04-29 14:59:15,170 - INFO - ========== FEATURES SELECTED ==========
+
+2026-04-29 15:05:58,346 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-04-29 15:09:37,681 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-04-29 15:10:10,327 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:10:10,361 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:12:37,262 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:12:37,291 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:14:50,719 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:14:50,772 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:19:48,952 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:19:48,986 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:26:08,190 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:26:08,221 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:27:59,169 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:27:59,199 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:28:12,334 - INFO - Loading cached SSO token for wsl-connection
+2026-04-29 15:28:13,450 - INFO - SSO Token refresh succeeded
+2026-04-29 15:28:19,533 - INFO - Grid search done.
+2026-04-29 15:28:19,538 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-29 15:28:19,538 - INFO - ========== MODEL TRAINED ==========
+
+2026-04-29 15:31:32,856 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:31:32,890 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:31:45,544 - INFO - Loading cached SSO token for wsl-connection
+2026-04-29 15:31:51,784 - INFO - Grid search done.
+2026-04-29 15:31:51,786 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-29 15:31:51,787 - INFO - ========== MODEL TRAINED ==========
+
+2026-04-29 15:32:30,856 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-29 15:32:30,884 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-29 15:41:46,256 - INFO - Loading cached SSO token for wsl-connection
+2026-04-29 15:42:05,111 - INFO - Grid search done.
+2026-04-29 15:42:05,118 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-29 15:42:05,118 - INFO - ========== MODEL TRAINED ==========
+

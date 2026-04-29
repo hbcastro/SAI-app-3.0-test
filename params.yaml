@@ -55,7 +55,7 @@ feature_selection:
     random_state: 42
 
 train_model:
-  grid_search: False
+  grid_search: True
   grid_params:
     n_estimators: [100, 500, 1000]
     max_depth: [5, 10, 50]
@@ -69,7 +69,7 @@ train_model:
   n_splits_cv: 5
   scoring_func: 'neg_mean_squared_error'
 
-  model_path: &model_path "models/model.mlem"
+  model_path: &model_path "models/model.joblib"
   model_params_path: "models/model_params.json"
   error_metrics_path: "reports/metrics/errors.json"
   model_preds_path: "reports/metrics/valid_preds.npy"
