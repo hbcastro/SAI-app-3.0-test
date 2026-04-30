@@ -187,8 +187,6 @@ def train_and_evaluate_xgboost(
         mlflow.log_param("cv_method", cv_method)
         mlflow.log_params(opt.best_params_)
 
-        # TODO: log_metrics()
-
         mlflow.log_metric("best_cv_score", -opt.best_score_)
 
         valid_preds = best_model.predict(X_valid)
@@ -197,8 +195,6 @@ def train_and_evaluate_xgboost(
 
         mlflow.log_metric("valid_mse", valid_mse)
         mlflow.log_metric("valid_rmse", valid_rmse)
-
-        # TODO: log_figures()
 
     return best_model, valid_preds
 

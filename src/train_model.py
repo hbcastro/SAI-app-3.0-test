@@ -106,6 +106,17 @@ if __name__ == "__main__":
         logging.info("========== MODEL TRAINED ==========\n")
 
     else:
+
+        # TODO: change this section to load the model from mlflow server
+        # (must be registered), not from the joblib local path where it
+        # is currently saved
+        #       [ ] - Build the registry pipeline on
+        #               src/utils/evaluation/model_eval.py
+        #       [ ] - Change this section using load_registered_model_by_name()
+        #               function from src/utils/mlflow/manage_mlflow.py
+        #       [ ] - Test the pipeline changing the param 'hyperparam_tuning'
+        #               to False on params.yaml
+
         df_train = load_parquet_data(TRAIN_DATA_PATH)
         X_train, y_train = separate_inputs_outputs(df_train, TARGET)
 
