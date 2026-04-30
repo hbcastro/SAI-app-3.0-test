@@ -1,9 +1,11 @@
 import json
 
+import dvc.api
 import joblib
 import mlflow
 import numpy as np
 import pandas as pd
+from git import Repo
 from mlflow.models.signature import infer_signature
 from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
@@ -11,6 +13,32 @@ from skopt import BayesSearchCV
 from xgboost import XGBRegressor
 
 from utils.mlflow.manage_mlflow import create_mlflow_experiment
+
+
+def log_data(
+    train_data_path,
+    X_train,
+    y_train,
+    val_data_path,
+    X_val,
+    y_val,
+) -> None:
+
+    repo = Repo(".")
+    commit_hash = repo.head.commit.hexsha
+    mlflow.log_param("git_commit_hash", commit_hash)
+
+    mlflow.log_param("X_train_shape", X_train.shape)
+    mlflow.log_param("y_train_shape", y_train.shape)
+    mlflow.log_param("features", X_train.columns.to_list())
+    mlflow.log_param("target", y_train.name)
+    mlflow.log_param('hash_data_train', ''.join(dvc.api.get_url(
+            train_data_path).split('/')[-2:]))
+
+    mlflow.log_param("X_val_shape", X_val.shape)
+    mlflow.log_param("y_val_shape", y_val.shape)
+    mlflow.log_param('hash_data_val', ''.join(dvc.api.get_url(
+            val_data_path).split('/')[-2:]))
 
 
 def mlflow_callback(res):
@@ -28,8 +56,10 @@ def mlflow_callback(res):
 
 def train_and_evaluate_xgboost(
     hyperparams: dict,
+    train_data_path: str,
     X_train: pd.DataFrame,
     y_train: pd.Series,
+    val_data_path: str,
     X_valid: pd.DataFrame,
     y_valid: pd.Series,
     random_state: int,
@@ -77,6 +107,15 @@ def train_and_evaluate_xgboost(
             mlflow.log_params(hyperparams)
             mlflow.log_param("scoring_metric", "neg_mean_squared_error")
 
+            log_data(
+                train_data_path=train_data_path,
+                X_train=X_train,
+                y_train=y_train,
+                val_data_path=val_data_path,
+                X_val=X_valid,
+                y_val=y_valid,
+            )
+
             opt = BayesSearchCV(
                 estimator=model,
                 search_spaces=hyperparams,
@@ -95,6 +134,15 @@ def train_and_evaluate_xgboost(
             mlflow.log_param("cv_strategy", "TimeSeriesSplit")
             mlflow.log_params(hyperparams)
             mlflow.log_param("scoring_metric", "neg_mean_squared_error")
+
+            log_data(
+                train_data_path=train_data_path,
+                X_train=X_train,
+                y_train=y_train,
+                val_data_path=val_data_path,
+                X_val=X_valid,
+                y_val=y_valid,
+            )
 
             opt = GridSearchCV(
                 estimator=model,
@@ -121,7 +169,14 @@ def train_and_evaluate_xgboost(
 
     with mlflow.start_run(run_name="Best_cv_model"):
 
-        # TODO: log_data()
+        log_data(
+            train_data_path=train_data_path,
+            X_train=X_train,
+            y_train=y_train,
+            val_data_path=val_data_path,
+            X_val=X_valid,
+            y_val=y_valid,
+        )
 
         best_model = opt.best_estimator_
         signature = infer_signature(X_train, best_model.predict(X_train))
@@ -129,11 +184,12 @@ def train_and_evaluate_xgboost(
         mlflow.xgboost.log_model(best_model, "best_model",
                                 signature=signature,
                                 input_example=X_train.head())
+        mlflow.log_param("cv_method", cv_method)
         mlflow.log_params(opt.best_params_)
 
         # TODO: log_metrics()
 
-        mlflow.log_metric("best_cv_score", opt.best_score_)
+        mlflow.log_metric("best_cv_score", -opt.best_score_)
 
         valid_preds = best_model.predict(X_valid)
         valid_mse = mean_squared_error(y_valid, valid_preds)

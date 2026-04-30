@@ -51,6 +51,7 @@ if __name__ == "__main__":
                         p_range[1],
                         prior=prior
                     )
+            HYPERPARAMS = search_spaces
         else:
             HYPERPARAMS = params["grid_params"]
 
@@ -73,8 +74,10 @@ if __name__ == "__main__":
 
         XGB_model, valid_predictions = train_and_evaluate_xgboost(
             hyperparams=HYPERPARAMS,
+            train_data_path=TRAIN_DATA_PATH,
             X_train=X_train,
             y_train=y_train,
+            val_data_path=VALID_DATA_PATH,
             X_valid=X_valid,
             y_valid=y_valid,
             random_state=RANDOM_STATE,
@@ -86,7 +89,7 @@ if __name__ == "__main__":
             mlflow_artifact_location=MLFLOW_ARTIFACT_LOCATION,
             mlflow_autolog=MLFLOW_AUTOLOG,
         )
-        logging.info("Grid search done.")
+        logging.info("Hyperparameter tuning done.")
 
         model_params = XGB_model.get_params()
 
