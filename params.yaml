@@ -1,7 +1,7 @@
 all:
   seed: 42
   # MLflow configuration for the project.
-  mlflow_experiment_name: final-model
+  mlflow_experiment_name: model_opt
   # tag stages -> dev or prd.
   # tag version -> change according to the version of the project.
   mlflow_experiment_tags: { "stage": "dev", "version": "v0.0.0" }
@@ -55,13 +55,37 @@ feature_selection:
     random_state: 42
 
 train_model:
-  grid_search: True
+  hyperparam_tuning: True
+  cv_method: "grid_search"  # "grid_search" or "baysean_opt"
+  # grid_params:
+  #   n_estimators: [100, 500, 1000]
+  #   max_depth: [5, 10, 50]
+  #   learning_rate: [1e-4, 1e-2, 0.1]
+  #   subsample: [0.8, 0.9, 1]
+  #   colsample_bytree: [0.8, 1]
   grid_params:
-    n_estimators: [100, 500, 1000]
-    max_depth: [5, 10, 50]
-    learning_rate: [1e-4, 1e-2, 0.1]
-    subsample: [0.8, 0.9, 1]
-    colsample_bytree: [0.8, 1]
+    n_estimators: [5, 10]
+    max_depth: [5, 50]
+    learning_rate: [1e-4]
+    subsample: [0.8, 0.9]
+    colsample_bytree: [0.8]
+  bayesian_params:
+    n_estimators: 
+      type: "int"
+      range: [100, 1000]
+    max_depth: 
+      type: "int"
+      range: [5, 50]
+    learning_rate:
+      type: "real"
+      range: [0.0001, 0.1]
+      prior: "log-uniform"
+    subsample:
+      type: "real"
+      range: [0.8, 1.0]
+    colsample_bytree:
+      type: "real"
+      range: [0.8, 1.0]
   target: *target
   model_train_data_path: &model_train_data_path data/processed/model_train_data.parquet
   model_valid_data_path: &model_valid_data_path data/processed/model_valid_data.parquet

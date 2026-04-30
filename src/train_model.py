@@ -1,5 +1,7 @@
 import logging
 
+from skopt.space import Integer, Real
+
 from utils.data.io import load_parquet_data
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
@@ -15,7 +17,8 @@ if __name__ == "__main__":
     configure_logging()
     params = get_params()
 
-    GRID_SEARCH = params["grid_search"]
+    HYPERPARAM_TUNIG = params["hyperparam_tuning"]
+    CV_METHOD = params["cv_method"]
     MODEL_PARAMS_PATH = params["model_params_path"]
     TRAIN_DATA_PATH = params["model_train_data_path"]
     VALID_DATA_PATH = params["model_valid_data_path"]
@@ -30,8 +33,27 @@ if __name__ == "__main__":
     MLFLOW_ARTIFACT_LOCATION = params["mlflow_artifact_location"]
     MLFLOW_AUTOLOG = params["mlflow_autolog"]
 
-    if GRID_SEARCH:
-        GRID_PARAMS = params["grid_params"]
+    if HYPERPARAM_TUNIG:
+        if CV_METHOD == "baysean_opt":
+            HYPERPARAMS = params['bayesian_params']
+            search_spaces = {}
+
+            for param_name, settings in HYPERPARAMS.items():
+                p_type = settings['type']
+                p_range = settings['range']
+
+                if p_type == "int":
+                    search_spaces[param_name] = Integer(p_range[0], p_range[1])
+                elif p_type == "real":
+                    prior = settings.get('prior', 'uniform')
+                    search_spaces[param_name] = Real(
+                        p_range[0],
+                        p_range[1],
+                        prior=prior
+                    )
+        else:
+            HYPERPARAMS = params["grid_params"]
+
         RANDOM_STATE = params["random_state"]
         N_SPLITS_CV = params["n_splits_cv"]
         SCORING_FUNC = params["scoring_func"]
@@ -50,18 +72,19 @@ if __name__ == "__main__":
         )
 
         XGB_model, valid_predictions = train_and_evaluate_xgboost(
-            GRID_PARAMS,
-            X_train,
-            y_train,
-            X_valid,
-            y_valid,
-            RANDOM_STATE,
-            N_SPLITS_CV,
-            SCORING_FUNC,
-            MLFLOW_EXPERIMENT_NAME,
-            MLFLOW_EXPERIMENT_TAGS,
-            MLFLOW_ARTIFACT_LOCATION,
-            MLFLOW_AUTOLOG,
+            hyperparams=HYPERPARAMS,
+            X_train=X_train,
+            y_train=y_train,
+            X_valid=X_valid,
+            y_valid=y_valid,
+            random_state=RANDOM_STATE,
+            n_splits_cv=N_SPLITS_CV,
+            scoring_func=SCORING_FUNC,
+            cv_method=CV_METHOD,
+            mlflow_experiment_name=MLFLOW_EXPERIMENT_NAME,
+            mlflow_experiment_tags=MLFLOW_EXPERIMENT_TAGS,
+            mlflow_artifact_location=MLFLOW_ARTIFACT_LOCATION,
+            mlflow_autolog=MLFLOW_AUTOLOG,
         )
         logging.info("Grid search done.")
 

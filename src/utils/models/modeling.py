@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from mlflow.models.signature import infer_signature
 from sklearn.metrics import mean_squared_error
-from sklearn.model_selection import TimeSeriesSplit
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from skopt import BayesSearchCV
 from xgboost import XGBRegressor
 
@@ -23,13 +23,11 @@ def mlflow_callback(res):
 
     with mlflow.start_run(nested=True, run_name=f"Trial_{len(res.func_vals)}"):
         mlflow.log_params(params_dict)
-        # O skopt sempre minimiza, se sua métrica for 'neg_mse', 
-        # -current_score vira o MSE positivo.
         mlflow.log_metric("iteration_score", -current_score)
 
 
 def train_and_evaluate_xgboost(
-    grid_params: dict,
+    hyperparams: dict,
     X_train: pd.DataFrame,
     y_train: pd.Series,
     X_valid: pd.DataFrame,
@@ -37,6 +35,7 @@ def train_and_evaluate_xgboost(
     random_state: int,
     n_splits_cv: int,
     scoring_func: str,
+    cv_method: str,
     mlflow_experiment_name: str,
     mlflow_experiment_tags: dict,
     mlflow_artifact_location: str,
@@ -70,23 +69,57 @@ def train_and_evaluate_xgboost(
         random_state=random_state,
     )
 
-    with mlflow.start_run(run_name="Bayesian_Search_Opt") as parent_run: # noqa
-        mlflow.set_tags(mlflow_experiment_tags)
-        mlflow.log_param("model", "XGBoost")
-        mlflow.log_param("cv_strategy", "TimeSeriesSplit")
+    if cv_method == "baysean_opt":
+        with mlflow.start_run(run_name="Bayesian Opt.") as parent_run: # noqa
+            mlflow.set_tags(mlflow_experiment_tags)
+            mlflow.log_param("model", "XGBoost")
+            mlflow.log_param("cv_strategy", "TimeSeriesSplit")
+            mlflow.log_params(hyperparams)
+            mlflow.log_param("scoring_metric", "neg_mean_squared_error")
 
-        opt = BayesSearchCV(
-            estimator=model,
-            search_spaces=grid_params,
-            n_iter=50,
-            cv=tscv,
-            scoring=scoring_func,
-            random_state=random_state,
-            n_jobs=-1
-        )
-        opt.fit(X_train, y_train, callback=mlflow_callback)
+            opt = BayesSearchCV(
+                estimator=model,
+                search_spaces=hyperparams,
+                n_iter=50,
+                cv=tscv,
+                scoring=scoring_func,
+                random_state=random_state,
+                n_jobs=-1
+            )
+            opt.fit(X_train, y_train, callback=mlflow_callback)
 
-    with mlflow.start_run(run_name="Best_model"):
+    if cv_method == "grid_search":
+        with mlflow.start_run(run_name="Grid Search") as parent_run: # noqa
+            mlflow.set_tags(mlflow_experiment_tags)
+            mlflow.log_param("model", "XGBoost")
+            mlflow.log_param("cv_strategy", "TimeSeriesSplit")
+            mlflow.log_params(hyperparams)
+            mlflow.log_param("scoring_metric", "neg_mean_squared_error")
+
+            opt = GridSearchCV(
+                estimator=model,
+                param_grid=hyperparams,
+                cv=tscv,
+                scoring=scoring_func,
+                verbose=0,
+                n_jobs=-1,
+            )
+            opt.fit(X_train, y_train)
+
+            results = opt.cv_results_
+            for i in range(len(results['params'])):
+                with mlflow.start_run(run_name=f"Iteration_{i}", nested=True):
+                    mlflow.log_params(results["params"][i])
+                    mlflow.log_metric(
+                        "mean_test_score",
+                        -results["mean_test_score"][i]
+                    )
+                    mlflow.log_metric(
+                        "std_test_score",
+                        results["std_test_score"][i]
+                    )
+
+    with mlflow.start_run(run_name="Best_cv_model"):
 
         # TODO: log_data()
 
@@ -94,8 +127,8 @@ def train_and_evaluate_xgboost(
         signature = infer_signature(X_train, best_model.predict(X_train))
 
         mlflow.xgboost.log_model(best_model, "best_model",
-                                 signature=signature,
-                                 input_example=X_train.head())
+                                signature=signature,
+                                input_example=X_train.head())
         mlflow.log_params(opt.best_params_)
 
         # TODO: log_metrics()

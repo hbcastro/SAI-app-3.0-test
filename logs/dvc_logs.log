@@ -1085,3 +1085,34 @@ models/model.joblib
 models/model_params.json
 2026-04-29 15:42:05,118 - INFO - ========== MODEL TRAINED ==========
 
+2026-04-30 13:48:14,135 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 13:48:14,295 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 13:50:40,532 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 13:50:40,565 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 13:51:02,819 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 13:51:02,850 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 13:57:42,172 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 13:57:42,219 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 13:57:56,891 - INFO - Loading cached SSO token for wsl-connection
+2026-04-30 13:58:01,780 - INFO - Grid search done.
+2026-04-30 13:58:01,783 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-30 13:58:01,783 - INFO - ========== MODEL TRAINED ==========
+
