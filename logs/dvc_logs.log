@@ -1116,3 +1116,61 @@ models/model.joblib
 models/model_params.json
 2026-04-30 13:58:01,783 - INFO - ========== MODEL TRAINED ==========
 
+2026-04-30 14:04:42,299 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 14:04:42,327 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 14:05:57,773 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 14:05:57,800 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 14:16:54,265 - INFO - Loading cached SSO token for wsl-connection
+2026-04-30 14:17:02,272 - INFO - Grid search done.
+2026-04-30 14:17:02,281 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-30 14:17:02,281 - INFO - ========== MODEL TRAINED ==========
+
+2026-04-30 14:33:47,549 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 14:33:47,589 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 15:09:25,779 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 15:09:25,841 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 15:12:31,388 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 15:12:31,428 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 15:12:47,232 - INFO - Loading cached SSO token for wsl-connection
+2026-04-30 15:12:48,230 - INFO - SSO Token refresh succeeded
+2026-04-30 15:12:53,940 - INFO - Hyperparameter tuning done.
+2026-04-30 15:12:53,954 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-30 15:12:53,954 - INFO - ========== MODEL TRAINED ==========
+
+2026-04-30 15:17:03,825 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-04-30 15:17:03,862 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-04-30 15:17:18,216 - INFO - Loading cached SSO token for wsl-connection
+2026-04-30 15:17:22,967 - INFO - Hyperparameter tuning done.
+2026-04-30 15:17:22,970 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-04-30 15:17:22,970 - INFO - ========== MODEL TRAINED ==========
+

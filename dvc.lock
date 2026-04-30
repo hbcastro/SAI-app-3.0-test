@@ -127,47 +127,69 @@ stages:
     deps:
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 18c1a9e59004a9d22222e655c79602ab
-      size: 198155
+      md5: ae75f2d22cec8997ff21793f04a52bcb
+      size: 199733
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: e62f893486ba5532bc8b270a889474db
-      size: 67010
+      md5: 3d509fa57286d3ff0b14b2a0a1957316
+      size: 68147
     - path: src/utils/models/modeling.py
       hash: md5
-      md5: 6d008e9d7b8b513abe4e9189b73c3aca
-      size: 4637
+      md5: e845230bc4cbdc4df9b2b9b584d5cf6b
+      size: 7749
     params:
       params.yaml:
         train_model:
-          grid_search: false
+          hyperparam_tuning: true
+          cv_method: grid_search
           grid_params:
             n_estimators:
-            - 100
-            - 500
-            - 1000
-            max_depth:
             - 5
             - 10
+            max_depth:
+            - 5
             - 50
             learning_rate:
             - 0.0001
-            - 0.01
-            - 0.1
             subsample:
             - 0.8
             - 0.9
-            - 1
             colsample_bytree:
             - 0.8
-            - 1
+          bayesian_params:
+            n_estimators:
+              type: int
+              range:
+              - 100
+              - 1000
+            max_depth:
+              type: int
+              range:
+              - 5
+              - 50
+            learning_rate:
+              type: real
+              range:
+              - 0.0001
+              - 0.1
+              prior: log-uniform
+            subsample:
+              type: real
+              range:
+              - 0.8
+              - 1.0
+            colsample_bytree:
+              type: real
+              range:
+              - 0.8
+              - 1.0
           target: '% Silica Concentrate'
           model_train_data_path: data/processed/model_train_data.parquet
           model_valid_data_path: data/processed/model_valid_data.parquet
           random_state: 42
           n_splits_cv: 5
           scoring_func: neg_mean_squared_error
-          model_path: models/model.mlem
+          model_path: models/model.joblib
           model_params_path: models/model_params.json
           error_metrics_path: reports/metrics/errors.json
           model_preds_path: reports/metrics/valid_preds.npy
@@ -176,29 +198,29 @@ stages:
       hash: md5
       md5: 63eb420e2618a08dbe76a892905abba5
       size: 1280897
-    - path: models/model.mlem
+    - path: models/model.joblib
       hash: md5
-      md5: 4dafb49d1f552079585a3e21c28a20e9
-      size: 582
+      md5: 626aea5da14f3b75c93d6a1a2e7c72f8
+      size: 30472
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
     - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: ab116b05aae081fdabeb63e4d73778a5
-      size: 41504
+      md5: 41e8ab16d824a2b4f5287bce27577a15
+      size: 42708
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 18c1a9e59004a9d22222e655c79602ab
-      size: 198155
+      md5: ae75f2d22cec8997ff21793f04a52bcb
+      size: 199733
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: e62f893486ba5532bc8b270a889474db
-      size: 67010
-    - path: models/model.mlem
+      md5: 3d509fa57286d3ff0b14b2a0a1957316
+      size: 68147
+    - path: models/model.joblib
       hash: md5
-      md5: 4dafb49d1f552079585a3e21c28a20e9
-      size: 582
+      md5: 626aea5da14f3b75c93d6a1a2e7c72f8
+      size: 30472
     params:
       params.yaml:
         evaluate_model:
@@ -206,7 +228,7 @@ stages:
             train: data/processed/model_train_data.parquet
             validation: data/processed/model_valid_data.parquet
             test: data/processed/model_test_data.parquet
-          model_path: models/model.mlem
+          model_path: models/model.joblib
           target: '% Silica Concentrate'
           figures_folder_path: reports/figures/model
           metrics_folder_path: reports/metrics
