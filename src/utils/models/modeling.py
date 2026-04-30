@@ -187,6 +187,10 @@ def train_and_evaluate_xgboost(
         mlflow.log_param("cv_method", cv_method)
         mlflow.log_params(opt.best_params_)
 
+        # TODO: Save run_id on .txt file that can be accessed on
+        #       evaluate_model stage, where more metrics and figures will
+        #       be logged to it.
+
         mlflow.log_metric("best_cv_score", -opt.best_score_)
 
         valid_preds = best_model.predict(X_valid)

@@ -25,6 +25,9 @@ if __name__ == "__main__":
 
     logging.info(f"Loading model from {MODEL_PATH}.\n")
 
+    #FIXME: Use only run_id saved at train_model stage to load model and log
+    #       more metrics and figures inside evaluate_prediction() function
+
     XGB_model = load_model(MODEL_PATH)
 
     for dataset_name, data_path in DATASETS_TO_EVAL.items():

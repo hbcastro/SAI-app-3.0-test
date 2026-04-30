@@ -37,6 +37,12 @@ def evaluate_prediction(
             the metric" : "value"}
     """
 
+    # TODO: Add mlflow pipeline.
+    #       [ ]: Load the model from mlflow with run_id (must be passed to this
+    #           function)
+    #       [ ]: log train/val/test metrics
+    #       [ ]: log figures (plots of real vs predicted)
+
     model.fit(df_inputs, df_true_outputs)
 
     preds = model.predict(df_inputs)
