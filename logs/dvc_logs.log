@@ -1785,3 +1785,52 @@ data/processed/model_valid_data.parquet
 
 2026-05-04 12:17:12,019 - INFO - =========== MODEL EVALUATED ===========
 
+2026-05-04 13:53:28,713 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 13:53:28,746 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 14:14:16,409 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 14:14:24,154 - INFO - Hyperparameter tuning done.
+2026-05-04 14:14:24,155 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 14:14:24,156 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 14:14:29,446 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 14:14:29,446 - INFO - Loading model from run 398ec694a8924403b03f6d3bde86f11d.
+
+2026-05-04 14:14:30,756 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 14:14:34,604 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 14:14:36,112 - INFO - train_mae: 0.383517581251931
+
+2026-05-04 14:14:36,112 - INFO - train_mse: 0.3007782627683573
+
+2026-05-04 14:14:36,112 - INFO - train_rmse: 0.5484325507921255
+
+2026-05-04 14:14:36,113 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 14:14:36,810 - INFO - validation_mae: 0.472116611643847
+
+2026-05-04 14:14:36,811 - INFO - validation_mse: 0.44761394301499674
+
+2026-05-04 14:14:36,811 - INFO - validation_rmse: 0.6690395676004497
+
+2026-05-04 14:14:36,811 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 14:14:37,336 - INFO - test_mae: 0.555805879381243
+
+2026-05-04 14:14:37,336 - INFO - test_mse: 0.5641981388859465
+
+2026-05-04 14:14:37,336 - INFO - test_rmse: 0.7511312394554939
+
+2026-05-04 14:14:37,345 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 14:14:37,346 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 14:14:37,346 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 14:33:52,224 - INFO - ========== REGISTERYING MODEL ON MLFLOW ==========
+2026-05-04 14:33:53,306 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 14:33:55,719 - INFO - ========== MODEL REGISTERED ==========

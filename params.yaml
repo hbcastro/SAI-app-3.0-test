@@ -56,7 +56,7 @@ feature_selection:
 
 train_model:
   hyperparam_tuning: true
-  cv_method: "baysean_opt"  # "grid_search" or "baysean_opt"
+  cv_method: "grid_search"  # "grid_search" or "baysean_opt"
   grid_params:
     n_estimators: [100, 500, 1000]
     max_depth: [5, 10, 50]
@@ -94,7 +94,8 @@ train_model:
   error_metrics_path: "reports/metrics/errors.json"
   model_preds_path: "reports/metrics/valid_preds.npy"
 
-  best_model_run_id: &best_run_id 802682f96dfd45d7baaae416c066e448
+  best_model_run_id: &best_run_id 398ec694a8924403b03f6d3bde86f11d
+
 evaluate_model:
   datasets_to_eval:
     train: *model_train_data_path
@@ -105,3 +106,11 @@ evaluate_model:
   figures_folder_path: "reports/figures/model"
   metrics_folder_path: "reports/metrics"
   best_model_run_id: *best_run_id
+
+register_model_mlflow:
+  best_model_run_id: *best_run_id
+  model_name: "xgb_challenge_grid_search"
+  model_tags:
+    type: "exp"
+    performance: "satisfatory"
+  model_alias: "xgb_using_lag_vars"

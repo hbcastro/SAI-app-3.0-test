@@ -141,7 +141,7 @@ stages:
       params.yaml:
         train_model:
           hyperparam_tuning: true
-          cv_method: baysean_opt
+          cv_method: grid_search
           grid_params:
             n_estimators:
             - 100
@@ -199,7 +199,7 @@ stages:
           model_params_path: models/model_params.json
           error_metrics_path: reports/metrics/errors.json
           model_preds_path: reports/metrics/valid_preds.npy
-          best_model_run_id: 802682f96dfd45d7baaae416c066e448
+          best_model_run_id: 398ec694a8924403b03f6d3bde86f11d
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
@@ -226,17 +226,33 @@ stages:
           target: '% Silica Concentrate'
           figures_folder_path: reports/figures/model
           metrics_folder_path: reports/metrics
-          best_model_run_id: 802682f96dfd45d7baaae416c066e448
+          best_model_run_id: 398ec694a8924403b03f6d3bde86f11d
     outs:
     - path: reports/metrics/test_predictions.npy
       hash: md5
-      md5: f5738a0bca993582aed98ebc13008ae4
+      md5: e3e65e04d382b32cd07dd08735b91993
       size: 1768
     - path: reports/metrics/train_predictions.npy
       hash: md5
-      md5: 2561940a34577f6655359fe703afcaba
+      md5: 77a4df65588e1fe62e92efd2a95353bd
       size: 11592
     - path: reports/metrics/validation_predictions.npy
       hash: md5
-      md5: df3f17d68e1f1c096adb81f7c08f61fb
+      md5: a92009b1f055f78ad0c90603f4132b65
       size: 3404
+  register_model_mlflow:
+    cmd: python src/register_model_mlflow.py
+    deps:
+    - path: src/utils/mlflow/manage_mlflow.py
+      hash: md5
+      md5: 1021b9de1648b69ee9f39035e6ed1308
+      size: 5700
+    params:
+      params.yaml:
+        register_model_mlflow:
+          best_model_run_id: 398ec694a8924403b03f6d3bde86f11d
+          model_name: xgb_challenge_grid_search
+          model_tags:
+            type: exp
+            performance: satisfatory
+          model_alias: xgb_using_lag_vars
