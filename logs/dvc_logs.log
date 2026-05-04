@@ -1174,3 +1174,220 @@ models/model.joblib
 models/model_params.json
 2026-04-30 15:17:22,970 - INFO - ========== MODEL TRAINED ==========
 
+2026-05-04 08:18:46,367 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 08:18:46,493 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 08:19:01,410 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 08:19:02,017 - WARNING - SSO token refresh attempt failed
+Traceback (most recent call last):
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/tokens.py", line 304, in _refresh_access_token
+    return self._attempt_create_token(token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/tokens.py", line 263, in _attempt_create_token
+    response = self._client.create_token(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.errorfactory.InvalidGrantException: An error occurred (InvalidGrantException) when calling the CreateToken operation: Invalid refresh token provided
+2026-05-04 08:19:02,021 - WARNING - Refreshing temporary credentials failed during mandatory refresh period.
+Traceback (most recent call last):
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/credentials.py", line 600, in _protected_refresh
+    metadata = self._refresh_using()
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/credentials.py", line 750, in fetch_credentials
+    return self._get_cached_credentials()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/credentials.py", line 760, in _get_cached_credentials
+    response = self._get_credentials()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/credentials.py", line 2317, in _get_credentials
+    token = initial_token_data.get_frozen_token().token
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/tokens.py", line 89, in get_frozen_token
+    self._refresh()
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/tokens.py", line 102, in _refresh
+    self._protected_refresh()
+  File "/home/hbcastro/Projects/homero-brina-challenge/env/lib/python3.12/site-packages/botocore/tokens.py", line 129, in _protected_refresh
+    raise TokenRetrievalError(
+botocore.exceptions.TokenRetrievalError: Error when retrieving token from sso: Token has expired and refresh failed
+2026-05-04 08:20:11,390 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 08:20:11,422 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 08:20:23,151 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 08:20:28,241 - INFO - Hyperparameter tuning done.
+2026-05-04 08:20:28,243 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-05-04 08:20:28,243 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 08:27:03,696 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 08:27:03,726 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 08:27:15,801 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 08:27:20,586 - INFO - Hyperparameter tuning done.
+2026-05-04 08:27:20,588 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-05-04 08:27:20,588 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 08:28:19,594 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 08:28:19,623 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 08:28:33,612 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 08:32:54,686 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 08:32:54,713 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 08:33:08,035 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 08:33:12,936 - INFO - Hyperparameter tuning done.
+2026-05-04 08:33:12,938 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-05-04 08:33:12,938 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 08:33:25,060 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 08:33:25,089 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 08:33:37,698 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 08:33:42,474 - INFO - Hyperparameter tuning done.
+2026-05-04 08:33:42,476 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-05-04 08:33:42,476 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:02:47,380 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-05-04 09:14:22,740 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-05-04 09:14:23,928 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:14:24,814 - INFO - SSO Token refresh succeeded
+2026-05-04 09:17:43,040 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-05-04 09:17:44,206 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:17:47,977 - INFO - Model parameters saved to: models/model_params.json
+
+2026-05-04 09:17:47,978 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-05-04 09:24:21,665 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-05-04 09:24:22,816 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:24:26,173 - INFO - Model parameters saved to: models/model_params.json
+
+2026-05-04 09:24:26,173 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-05-04 09:29:36,079 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-05-04 09:29:37,158 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:29:40,892 - INFO - Model parameters saved to: models/model_params.json
+
+2026-05-04 09:29:40,892 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-05-04 09:29:56,487 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:29:56,515 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:30:10,441 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:30:14,537 - INFO - Hyperparameter tuning done.
+2026-05-04 09:30:14,538 - INFO - Model and its parameters saved to:
+models/model.joblib
+models/model_params.json
+2026-05-04 09:30:14,538 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:33:44,977 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:33:45,017 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:33:57,096 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:34:02,353 - INFO - Hyperparameter tuning done.
+2026-05-04 09:34:02,354 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 09:34:02,354 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:34:11,193 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:34:11,225 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:34:24,930 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:34:30,151 - INFO - Hyperparameter tuning done.
+2026-05-04 09:34:30,152 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 09:34:30,152 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:34:43,070 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:34:43,098 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:34:56,763 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:35:01,519 - INFO - Hyperparameter tuning done.
+2026-05-04 09:35:01,519 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 09:35:01,520 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:42:24,976 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:42:25,007 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:42:36,966 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:42:41,811 - INFO - Hyperparameter tuning done.
+2026-05-04 09:42:41,812 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 09:42:41,812 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:45:26,863 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:45:26,888 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:45:40,341 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:45:44,992 - INFO - Hyperparameter tuning done.
+2026-05-04 09:45:44,992 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 09:45:44,992 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 09:46:07,785 - INFO - ========== USING PRE-TRAINED MODEL==========
+
+2026-05-04 09:46:08,870 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:46:12,099 - INFO - Model parameters saved to: models/model_params.json
+
+2026-05-04 09:46:12,100 - INFO - ========== TRAINED MODEL SELECTED ==========
+
+2026-05-04 09:46:33,020 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 09:46:33,048 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 09:46:45,404 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 09:46:50,170 - INFO - Hyperparameter tuning done.
+2026-05-04 09:46:50,171 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 09:46:50,171 - INFO - ========== MODEL TRAINED ==========
+

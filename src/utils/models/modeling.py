@@ -1,4 +1,5 @@
 import json
+import os
 
 import dvc.api
 import joblib
@@ -12,7 +13,11 @@ from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from skopt import BayesSearchCV
 from xgboost import XGBRegressor
 
-from utils.mlflow.manage_mlflow import create_mlflow_experiment
+from utils.data.io import write_param_on_yaml
+from utils.mlflow.manage_mlflow import (
+    config_mlflow,
+    create_mlflow_experiment,
+)
 
 
 def log_data(
@@ -70,7 +75,7 @@ def train_and_evaluate_xgboost(
     mlflow_experiment_tags: dict,
     mlflow_artifact_location: str,
     mlflow_autolog: bool,
-) -> tuple[XGBRegressor, np.ndarray[float], float]:
+) -> tuple[XGBRegressor, dict]:
     """
     Train and evaluate a xgboost with hiperparameter tuning through grid
     search.
@@ -84,7 +89,7 @@ def train_and_evaluate_xgboost(
         y_valid: labels for validation
 
     Returns:
-        tuple: model and validation predictions
+        tuple: model and its parameters
     """
     create_mlflow_experiment(
         artifact_location=mlflow_artifact_location,
@@ -167,7 +172,7 @@ def train_and_evaluate_xgboost(
                         results["std_test_score"][i]
                     )
 
-    with mlflow.start_run(run_name="Best_cv_model"):
+    with mlflow.start_run(run_name="Best_cv_model") as run:
 
         log_data(
             train_data_path=train_data_path,
@@ -187,9 +192,13 @@ def train_and_evaluate_xgboost(
         mlflow.log_param("cv_method", cv_method)
         mlflow.log_params(opt.best_params_)
 
-        # TODO: Save run_id on .txt file that can be accessed on
-        #       evaluate_model stage, where more metrics and figures will
-        #       be logged to it.
+        run_id = run.info.run_id
+        write_param_on_yaml(
+            param_name="best_model_run_id",
+            param_value=run_id,
+            anchor_name="best_run_id",
+            stage="train_model"
+        )
 
         mlflow.log_metric("best_cv_score", -opt.best_score_)
 
@@ -200,7 +209,14 @@ def train_and_evaluate_xgboost(
         mlflow.log_metric("valid_mse", valid_mse)
         mlflow.log_metric("valid_rmse", valid_rmse)
 
-    return best_model, valid_preds
+        client = mlflow.tracking.MlflowClient()
+
+        run_id = run.info.run_id
+        run_data = client.get_run(run_id).data
+
+        model_params = run_data.params
+
+    return best_model, model_params
 
 
 def separate_inputs_outputs(
@@ -256,3 +272,22 @@ def save_model(model: object, model_path: str) -> None:
         model_path (str): path to save the model (ex: model.joblib)
     """
     joblib.dump(model, model_path)
+
+def load_mlflow_model_by_run_id(
+        log_model_run_id: str
+    ) -> tuple[XGBRegressor, dict]:
+    """
+    Configura o MLflow, carrega o modelo do XGBoost e recupera os parâmetros
+    originais registrados na run do MLflow.
+    """
+    config_mlflow()
+    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI"))
+
+    model_uri = f"runs:/{log_model_run_id}/best_model"
+    XGB_model = mlflow.xgboost.load_model(model_uri)
+
+    client = mlflow.tracking.MlflowClient()
+    run_data = client.get_run(log_model_run_id).data
+    XGB_params = run_data.params
+
+    return XGB_model, XGB_params

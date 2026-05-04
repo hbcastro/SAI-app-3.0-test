@@ -48,6 +48,7 @@ stages:
           persist: true
       - models/model:
           persist: true
+    # TODO: Review stage after mlflow implementation
     
 
   evaluate_model:
@@ -63,3 +64,4 @@ stages:
     - reports/metrics/train_predictions.npy
     - reports/metrics/validation_predictions.npy
     - reports/metrics/test_predictions.npy
+    # TODO: Review stage after mlflow implementation

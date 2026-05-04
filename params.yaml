@@ -4,9 +4,9 @@ all:
   mlflow_experiment_name: model_opt
   # tag stages -> dev or prd.
   # tag version -> change according to the version of the project.
-  mlflow_experiment_tags: { "stage": "dev", "version": "v0.0.0" }
+  mlflow_experiment_tags: {"stage": "dev", "version": "v0.0.0"}
   mlflow_artifact_location: s3://ds-capacitacao-homero-castro/mlflow/
-  mlflow_autolog: False
+  mlflow_autolog: false
 
 # Add parameters for other stages here...
 
@@ -15,7 +15,7 @@ data_preprocessing:
   preprocessed_data_path: "data/interim/preprocessed.parquet"
   aggregate_by: "2h"
   aggregate_with: "median"
-  use_shifted_features: True
+  use_shifted_features: true
   n_lags: 2
 
 data_split:
@@ -40,7 +40,7 @@ feature_selection:
 
   method: "rank"
   target: &target "% Silica Concentrate"
-  consider_iron_concentrate: False
+  consider_iron_concentrate: false
   n_features: 10
 
   Random_Forest_params:
@@ -51,11 +51,11 @@ feature_selection:
     min_samples_leaf: 1
     min_weight_fraction_leaf: 0.0
     max_features: "sqrt"
-    bootstrap: True
+    bootstrap: true
     random_state: 42
 
 train_model:
-  hyperparam_tuning: True
+  hyperparam_tuning: true
   cv_method: "grid_search"  # "grid_search" or "baysean_opt"
   # grid_params:
   #   n_estimators: [100, 500, 1000]
@@ -70,10 +70,10 @@ train_model:
     subsample: [0.8, 0.9]
     colsample_bytree: [0.8]
   bayesian_params:
-    n_estimators: 
+    n_estimators:
       type: "int"
       range: [100, 1000]
-    max_depth: 
+    max_depth:
       type: "int"
       range: [5, 50]
     learning_rate:
@@ -87,8 +87,10 @@ train_model:
       type: "real"
       range: [0.8, 1.0]
   target: *target
-  model_train_data_path: &model_train_data_path data/processed/model_train_data.parquet
-  model_valid_data_path: &model_valid_data_path data/processed/model_valid_data.parquet
+  model_train_data_path: &model_train_data_path 
+    data/processed/model_train_data.parquet
+  model_valid_data_path: &model_valid_data_path 
+    data/processed/model_valid_data.parquet
   random_state: 42
   n_splits_cv: 5
   scoring_func: 'neg_mean_squared_error'
@@ -98,6 +100,7 @@ train_model:
   error_metrics_path: "reports/metrics/errors.json"
   model_preds_path: "reports/metrics/valid_preds.npy"
 
+  best_model_run_id: &best_run_id 52ac54b1785142c1b85e4dae529ac4d7
 evaluate_model:
   datasets_to_eval:
     train: *model_train_data_path
@@ -105,6 +108,6 @@ evaluate_model:
     test: "data/processed/model_test_data.parquet"
   model_path: *model_path
   target: *target
-  
   figures_folder_path: "reports/figures/model"
   metrics_folder_path: "reports/metrics"
+  best_model_run_id: *best_run_id
