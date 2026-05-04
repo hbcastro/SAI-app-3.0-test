@@ -43,23 +43,25 @@ stages:
       - data/processed/model_valid_data.parquet
     params:
       - train_model
-    outs:
-      - models/model.mlem:
-          persist: true
-      - models/model:
-          persist: true
     
 
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
-    - models/model.mlem
-    - *model_train_data
-    - *model_val_data
-    - *model_test_data
+      - *model_train_data
+      - *model_val_data
+      - *model_test_data
     params:
-    - evaluate_model
+      - evaluate_model
     outs:
-    - reports/metrics/train_predictions.npy
-    - reports/metrics/validation_predictions.npy
-    - reports/metrics/test_predictions.npy
+      - reports/metrics/train_predictions.npy
+      - reports/metrics/validation_predictions.npy
+      - reports/metrics/test_predictions.npy
+
+  register_model_mlflow:
+    cmd: python src/register_model_mlflow.py
+    deps:
+      - src/utils/mlflow/manage_mlflow.py
+    params:
+      - register_model_mlflow
+    

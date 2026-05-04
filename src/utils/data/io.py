@@ -5,6 +5,8 @@ Module with functions to load and save data
 from pathlib import Path
 
 import pandas as pd
+from ruamel.yaml import YAML
+from ruamel.yaml.scalarstring import PlainScalarString
 
 
 def load_csv_data(filepath: str) -> pd.DataFrame:
@@ -110,4 +112,63 @@ def save_df_as_parquet(df: pd.DataFrame, filepath: str) -> None:
         raise (
             "Unexpected error while saving DataFrame as parquet to "
             f"{filepath}: {e}"
-        )
+        ) from e
+
+def write_param_on_yaml(
+    param_name: str,
+    param_value: str | int | float | dict | list,
+    anchor_name: str = None,
+    stage: str = "all",
+    yaml_path: str = "params.yaml",
+) -> None:
+    """Escreve ou atualiza um parâmetro em um arquivo YAML em um estágio
+        específico.
+
+    Lê um arquivo YAML existente, adiciona ou atualiza o valor do parâmetro
+    dentro do escopo do estágio definido e salva as alterações preservando
+    a formatação e as aspas originais.
+
+    Args:
+        param_name (str): O nome do parâmetro a ser inserido ou atualizado.
+        param_value (str | int | float | dict | list): O valor do parâmetro.
+            Aceita tipos primitivos e estruturas de dados complexas.
+        stage (str, optional): O escopo/estágio do pipeline no YAML onde o
+            parâmetro será salvo. Defaults to "all".
+        yaml_path (str, optional): O caminho para o arquivo YAML.
+            Defaults to "params.yaml".
+
+    Raises:
+        FileNotFoundError: Se o arquivo especificado em `yaml_path`
+            não existir.
+        TypeError: Se a estrutura do YAML lido não for compatível com um
+            dicionário.
+    """
+    yaml = YAML()
+    yaml.preserve_quotes = True
+
+    with open(yaml_path) as f:
+        params = yaml.load(f)
+
+    if params is None:
+        params = {}
+
+    if stage not in params:
+        params[stage] = {}
+
+    if anchor_name is not None:
+        anchored_string = PlainScalarString(param_value)
+        anchored_string.yaml_set_anchor(anchor_name, always_dump=True)
+
+        params[stage][param_name] = anchored_string
+
+        for s in params:
+            if (s != stage
+                and isinstance(params[s], dict)
+                and param_name in params[s]
+            ):
+                params[s][param_name] = anchored_string
+    else:
+        params[stage][param_name] = param_value
+
+    with open(yaml_path, "w") as f:
+        yaml.dump(params, f)

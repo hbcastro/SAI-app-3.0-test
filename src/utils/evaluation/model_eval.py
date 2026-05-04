@@ -1,3 +1,4 @@
+import mlflow
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -37,8 +38,6 @@ def evaluate_prediction(
             the metric" : "value"}
     """
 
-    model.fit(df_inputs, df_true_outputs)
-
     preds = model.predict(df_inputs)
 
     fig = go.Figure()
@@ -73,10 +72,13 @@ def evaluate_prediction(
     fig.write_html(f"{figures_folder_path}/{dataset_name}_eval_plot.html")
 
     errors = {
-        "mae": mean_absolute_error(df_true_outputs, preds),
-        "mse": mean_squared_error(df_true_outputs, preds),
-        "rmse": root_mean_squared_error(df_true_outputs, preds),
+        f"{dataset_name}_mae": mean_absolute_error(df_true_outputs, preds),
+        f"{dataset_name}_mse": mean_squared_error(df_true_outputs, preds),
+        f"{dataset_name}_rmse": root_mean_squared_error(df_true_outputs, preds)
     }
+
+    mlflow.log_metrics(errors)
+    mlflow.log_figure(fig, f"figures/{dataset_name}_eval_plot.html")
 
     np.save(f"{metrics_folder_path}/{dataset_name}_predictions.npy", preds)
 

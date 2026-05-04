@@ -14,8 +14,8 @@ stages:
       size: 1471
     - path: src/utils/data/io.py
       hash: md5
-      md5: 478034ad3aab83542e55d526cf6379ed
-      size: 2644
+      md5: bdbb43c5f5c21249b93bbacccf84b11a
+      size: 4716
     - path: src/utils/data/preprocessing.py
       hash: md5
       md5: 0afac3395f41b31542f2397951e4560d
@@ -32,24 +32,24 @@ stages:
     outs:
     - path: data/interim/preprocessed.parquet
       hash: md5
-      md5: 4972e4f51c078f39c414e9dc167a9378
-      size: 1641963
+      md5: c5cdfbfdb47594f808493fdffb68c64f
+      size: 1654722
   feature_selection:
     cmd: python src/feature_selection.py
     deps:
     - path: data/interim
       hash: md5
-      md5: a85a013bb1dc238f4e29c2be1b5c453c.dir
-      size: 3459873
+      md5: f46a0bf0238935839541e0df051a8909.dir
+      size: 3497647
       nfiles: 5
     - path: src/utils/data/io.py
       hash: md5
-      md5: 478034ad3aab83542e55d526cf6379ed
-      size: 2644
+      md5: bdbb43c5f5c21249b93bbacccf84b11a
+      size: 4716
     - path: src/utils/features/featureengineering.py
       hash: md5
-      md5: b26cdbabf54c7a5d7b428edc22fb00b8
-      size: 4633
+      md5: a6295e923462d3b61df4a064e86971ef
+      size: 4715
     params:
       params.yaml:
         feature_selection:
@@ -80,23 +80,23 @@ stages:
     outs:
     - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: ab116b05aae081fdabeb63e4d73778a5
-      size: 41504
+      md5: 41e8ab16d824a2b4f5287bce27577a15
+      size: 42708
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 18c1a9e59004a9d22222e655c79602ab
-      size: 198155
+      md5: ae75f2d22cec8997ff21793f04a52bcb
+      size: 199733
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: e62f893486ba5532bc8b270a889474db
-      size: 67010
+      md5: 3d509fa57286d3ff0b14b2a0a1957316
+      size: 68147
   data_split:
     cmd: python src/data_split.py
     deps:
     - path: data/interim/preprocessed.parquet
       hash: md5
-      md5: 4972e4f51c078f39c414e9dc167a9378
-      size: 1641963
+      md5: c5cdfbfdb47594f808493fdffb68c64f
+      size: 1654722
     params:
       params.yaml:
         data_split:
@@ -112,35 +112,36 @@ stages:
     outs:
     - path: data/interim/full_test_data.parquet
       hash: md5
-      md5: 2a50277702b33cd331cc012ab7f49138
-      size: 241806
+      md5: 43edb6768678e7aa6ed30032e659897e
+      size: 249232
     - path: data/interim/full_train_data.parquet
       hash: md5
-      md5: 04eb10f0d153256a7eb0f9769db66c56
-      size: 1167437
+      md5: 8c6667d6d6eff01e3874180eb57b0872
+      size: 1177424
     - path: data/interim/full_valid_data.parquet
       hash: md5
-      md5: e8f9337aaf514cae7107c590c0d4aca4
-      size: 408667
+      md5: 28a743b6acee0295b31d0f5e911ee85f
+      size: 416269
   train_model:
     cmd: python src/train_model.py
     deps:
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 18c1a9e59004a9d22222e655c79602ab
-      size: 198155
+      md5: ae75f2d22cec8997ff21793f04a52bcb
+      size: 199733
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: e62f893486ba5532bc8b270a889474db
-      size: 67010
+      md5: 3d509fa57286d3ff0b14b2a0a1957316
+      size: 68147
     - path: src/utils/models/modeling.py
       hash: md5
-      md5: 2c0ae7e36b5784e36e7dc700e177070a
-      size: 3099
+      md5: 77e804dc19773dc43d8cc5de6c26b96e
+      size: 8414
     params:
       params.yaml:
         train_model:
-          grid_search: false
+          hyperparam_tuning: true
+          cv_method: grid_search
           grid_params:
             n_estimators:
             - 100
@@ -161,44 +162,59 @@ stages:
             colsample_bytree:
             - 0.8
             - 1
+          bayesian_params:
+            n_estimators:
+              type: int
+              range:
+              - 100
+              - 1000
+            max_depth:
+              type: int
+              range:
+              - 5
+              - 50
+            learning_rate:
+              type: real
+              range:
+              - 0.0001
+              - 0.1
+              prior: log-uniform
+            subsample:
+              type: real
+              range:
+              - 0.8
+              - 1.0
+            colsample_bytree:
+              type: real
+              range:
+              - 0.8
+              - 1.0
           target: '% Silica Concentrate'
           model_train_data_path: data/processed/model_train_data.parquet
           model_valid_data_path: data/processed/model_valid_data.parquet
           random_state: 42
           n_splits_cv: 5
           scoring_func: neg_mean_squared_error
-          model_path: models/model.mlem
+          model_path: models/model.joblib
           model_params_path: models/model_params.json
           error_metrics_path: reports/metrics/errors.json
           model_preds_path: reports/metrics/valid_preds.npy
-    outs:
-    - path: models/model
-      hash: md5
-      md5: 63eb420e2618a08dbe76a892905abba5
-      size: 1280897
-    - path: models/model.mlem
-      hash: md5
-      md5: 4dafb49d1f552079585a3e21c28a20e9
-      size: 582
+          best_model_run_id: 398ec694a8924403b03f6d3bde86f11d
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
     - path: data/processed/model_test_data.parquet
       hash: md5
-      md5: ab116b05aae081fdabeb63e4d73778a5
-      size: 41504
+      md5: 41e8ab16d824a2b4f5287bce27577a15
+      size: 42708
     - path: data/processed/model_train_data.parquet
       hash: md5
-      md5: 18c1a9e59004a9d22222e655c79602ab
-      size: 198155
+      md5: ae75f2d22cec8997ff21793f04a52bcb
+      size: 199733
     - path: data/processed/model_valid_data.parquet
       hash: md5
-      md5: e62f893486ba5532bc8b270a889474db
-      size: 67010
-    - path: models/model.mlem
-      hash: md5
-      md5: 4dafb49d1f552079585a3e21c28a20e9
-      size: 582
+      md5: 3d509fa57286d3ff0b14b2a0a1957316
+      size: 68147
     params:
       params.yaml:
         evaluate_model:
@@ -206,14 +222,15 @@ stages:
             train: data/processed/model_train_data.parquet
             validation: data/processed/model_valid_data.parquet
             test: data/processed/model_test_data.parquet
-          model_path: models/model.mlem
+          model_path: models/model.joblib
           target: '% Silica Concentrate'
           figures_folder_path: reports/figures/model
           metrics_folder_path: reports/metrics
+          best_model_run_id: 398ec694a8924403b03f6d3bde86f11d
     outs:
     - path: reports/metrics/test_predictions.npy
       hash: md5
-      md5: 90f8cdbe6fa4a78b22e240416a1bb9a0
+      md5: e3e65e04d382b32cd07dd08735b91993
       size: 1768
     - path: reports/metrics/train_predictions.npy
       hash: md5
@@ -221,5 +238,21 @@ stages:
       size: 11592
     - path: reports/metrics/validation_predictions.npy
       hash: md5
-      md5: 67fadb40de8994a26be52eaa5c983543
+      md5: a92009b1f055f78ad0c90603f4132b65
       size: 3404
+  register_model_mlflow:
+    cmd: python src/register_model_mlflow.py
+    deps:
+    - path: src/utils/mlflow/manage_mlflow.py
+      hash: md5
+      md5: 1021b9de1648b69ee9f39035e6ed1308
+      size: 5700
+    params:
+      params.yaml:
+        register_model_mlflow:
+          best_model_run_id: 398ec694a8924403b03f6d3bde86f11d
+          model_name: xgb_challenge_grid_search
+          model_tags:
+            type: exp
+            performance: satisfatory
+          model_alias: xgb_using_lag_vars
