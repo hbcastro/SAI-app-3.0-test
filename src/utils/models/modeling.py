@@ -4,11 +4,9 @@ import os
 import dvc.api
 import joblib
 import mlflow
-import numpy as np
 import pandas as pd
 from git import Repo
 from mlflow.models.signature import infer_signature
-from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from skopt import BayesSearchCV
 from xgboost import XGBRegressor
@@ -201,13 +199,6 @@ def train_and_evaluate_xgboost(
         )
 
         mlflow.log_metric("best_cv_score", -opt.best_score_)
-
-        valid_preds = best_model.predict(X_valid)
-        valid_mse = mean_squared_error(y_valid, valid_preds)
-        valid_rmse = np.sqrt(valid_mse)
-
-        mlflow.log_metric("valid_mse", valid_mse)
-        mlflow.log_metric("valid_rmse", valid_rmse)
 
         client = mlflow.tracking.MlflowClient()
 

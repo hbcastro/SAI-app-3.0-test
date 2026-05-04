@@ -43,18 +43,11 @@ stages:
       - data/processed/model_valid_data.parquet
     params:
       - train_model
-    outs:
-      - models/model.joblib:
-          persist: true
-      - models/model:
-          persist: true
-    # TODO: Review stage after mlflow implementation
     
 
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
-    - models/model.joblib
     - *model_train_data
     - *model_val_data
     - *model_test_data
@@ -64,4 +57,3 @@ stages:
     - reports/metrics/train_predictions.npy
     - reports/metrics/validation_predictions.npy
     - reports/metrics/test_predictions.npy
-    # TODO: Review stage after mlflow implementation

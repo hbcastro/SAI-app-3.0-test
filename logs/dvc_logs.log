@@ -1391,3 +1391,397 @@ data/processed/model_valid_data.parquet
 2026-05-04 09:46:50,171 - INFO - Model parameters saved to: models/model_params.json
 2026-05-04 09:46:50,171 - INFO - ========== MODEL TRAINED ==========
 
+2026-05-04 11:19:27,493 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:19:27,493 - INFO - Loading model from models/model.joblib.
+
+2026-05-04 11:20:07,164 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:20:07,164 - INFO - Loading model from run 52ac54b1785142c1b85e4dae529ac4d7.
+
+2026-05-04 11:20:36,540 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:20:36,540 - INFO - Loading model from run 52ac54b1785142c1b85e4dae529ac4d7.
+
+2026-05-04 11:20:37,834 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:20:38,936 - INFO - SSO Token refresh succeeded
+2026-05-04 11:20:42,299 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:22:38,548 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:22:38,549 - INFO - Loading model from run 52ac54b1785142c1b85e4dae529ac4d7.
+
+2026-05-04 11:22:39,652 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:22:45,103 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:23:17,125 - INFO - mae: 0.10908068493312421
+
+2026-05-04 11:23:17,125 - INFO - mse: 0.02430757838086323
+
+2026-05-04 11:23:17,126 - INFO - rmse: 0.15590887845425364
+
+2026-05-04 11:23:17,127 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:23:30,672 - INFO - mae: 0.009187518163902727
+
+2026-05-04 11:23:30,672 - INFO - mse: 0.00017287428090449094
+
+2026-05-04 11:23:30,672 - INFO - rmse: 0.013148166446485645
+
+2026-05-04 11:23:30,672 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:23:37,237 - INFO - mae: 0.00171818470431831
+
+2026-05-04 11:23:37,237 - INFO - mse: 5.813952166391446e-06
+
+2026-05-04 11:23:37,237 - INFO - rmse: 0.0024112138367203034
+
+2026-05-04 11:23:37,249 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:23:37,249 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:23:37,249 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:25:07,478 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:25:07,478 - INFO - Loading model from run 52ac54b1785142c1b85e4dae529ac4d7.
+
+2026-05-04 11:25:08,659 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:25:12,367 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:25:13,741 - INFO - mae: 0.9226443599149564
+
+2026-05-04 11:25:13,741 - INFO - mse: 1.2652550274614704
+
+2026-05-04 11:25:13,741 - INFO - rmse: 1.124835555742025
+
+2026-05-04 11:25:13,742 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:25:14,411 - INFO - mae: 0.8439276941529997
+
+2026-05-04 11:25:14,411 - INFO - mse: 1.1563468687795664
+
+2026-05-04 11:25:14,411 - INFO - rmse: 1.0753357005045292
+
+2026-05-04 11:25:14,411 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:25:14,934 - INFO - mae: 0.9875362344137052
+
+2026-05-04 11:25:14,935 - INFO - mse: 1.463728334924177
+
+2026-05-04 11:25:14,935 - INFO - rmse: 1.2098464096422228
+
+2026-05-04 11:25:14,943 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:25:14,943 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:25:14,943 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:26:37,483 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 11:26:37,517 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 11:36:27,407 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:36:33,796 - INFO - Hyperparameter tuning done.
+2026-05-04 11:36:33,797 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 11:36:33,797 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 11:36:49,608 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:36:49,608 - INFO - Loading model from run fc29b2c0cc5c4af7b0603d24edb904bc.
+
+2026-05-04 11:36:50,723 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:36:54,945 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:36:56,572 - INFO - mae: 0.41271627029248564
+
+2026-05-04 11:36:56,572 - INFO - mse: 0.33892203950630956
+
+2026-05-04 11:36:56,572 - INFO - rmse: 0.5821701121719575
+
+2026-05-04 11:36:56,572 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:36:57,281 - INFO - mae: 0.4668117443529263
+
+2026-05-04 11:36:57,281 - INFO - mse: 0.43848197836374075
+
+2026-05-04 11:36:57,281 - INFO - rmse: 0.6621797175720053
+
+2026-05-04 11:36:57,281 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:36:57,876 - INFO - mae: 0.5601604452916056
+
+2026-05-04 11:36:57,877 - INFO - mse: 0.5652178687442186
+
+2026-05-04 11:36:57,877 - INFO - rmse: 0.7518097290832426
+
+2026-05-04 11:36:57,885 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:36:57,885 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:36:57,885 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:38:21,563 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:38:21,563 - INFO - Loading model from run fc29b2c0cc5c4af7b0603d24edb904bc.
+
+2026-05-04 11:38:22,843 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:38:27,099 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:38:28,496 - INFO - train_mae: 0.41271627029248564
+
+2026-05-04 11:38:28,496 - INFO - train_mse: 0.33892203950630956
+
+2026-05-04 11:38:28,497 - INFO - train_rmse: 0.5821701121719575
+
+2026-05-04 11:38:28,497 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:38:29,116 - INFO - validation_mae: 0.4668117443529263
+
+2026-05-04 11:38:29,116 - INFO - validation_mse: 0.43848197836374075
+
+2026-05-04 11:38:29,116 - INFO - validation_rmse: 0.6621797175720053
+
+2026-05-04 11:38:29,117 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:38:29,600 - INFO - test_mae: 0.5601604452916056
+
+2026-05-04 11:38:29,600 - INFO - test_mse: 0.5652178687442186
+
+2026-05-04 11:38:29,600 - INFO - test_rmse: 0.7518097290832426
+
+2026-05-04 11:38:29,609 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:38:29,610 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:38:29,610 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:42:45,701 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:42:45,701 - INFO - Loading model from run fc29b2c0cc5c4af7b0603d24edb904bc.
+
+2026-05-04 11:42:46,850 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:42:52,437 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:42:53,815 - INFO - train_mae: 0.41271627029248564
+
+2026-05-04 11:42:53,815 - INFO - train_mse: 0.33892203950630956
+
+2026-05-04 11:42:53,815 - INFO - train_rmse: 0.5821701121719575
+
+2026-05-04 11:42:53,816 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:42:54,486 - INFO - validation_mae: 0.4668117443529263
+
+2026-05-04 11:42:54,486 - INFO - validation_mse: 0.43848197836374075
+
+2026-05-04 11:42:54,486 - INFO - validation_rmse: 0.6621797175720053
+
+2026-05-04 11:42:54,486 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:42:55,017 - INFO - test_mae: 0.5601604452916056
+
+2026-05-04 11:42:55,017 - INFO - test_mse: 0.5652178687442186
+
+2026-05-04 11:42:55,017 - INFO - test_rmse: 0.7518097290832426
+
+2026-05-04 11:42:55,027 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:42:55,027 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:42:55,027 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:45:32,357 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:45:32,358 - INFO - Loading model from run fc29b2c0cc5c4af7b0603d24edb904bc.
+
+2026-05-04 11:45:33,428 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:45:38,357 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:45:39,755 - INFO - train_mae: 0.41271627029248564
+
+2026-05-04 11:45:39,755 - INFO - train_mse: 0.33892203950630956
+
+2026-05-04 11:45:39,756 - INFO - train_rmse: 0.5821701121719575
+
+2026-05-04 11:45:39,756 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:45:40,457 - INFO - validation_mae: 0.4668117443529263
+
+2026-05-04 11:45:40,457 - INFO - validation_mse: 0.43848197836374075
+
+2026-05-04 11:45:40,457 - INFO - validation_rmse: 0.6621797175720053
+
+2026-05-04 11:45:40,458 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:45:41,042 - INFO - test_mae: 0.5601604452916056
+
+2026-05-04 11:45:41,042 - INFO - test_mse: 0.5652178687442186
+
+2026-05-04 11:45:41,042 - INFO - test_rmse: 0.7518097290832426
+
+2026-05-04 11:45:41,051 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:45:41,051 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:45:41,051 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:46:38,008 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:46:38,008 - INFO - Loading model from run fc29b2c0cc5c4af7b0603d24edb904bc.
+
+2026-05-04 11:46:39,051 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:46:43,176 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:48:27,512 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:48:27,512 - INFO - Loading model from run fc29b2c0cc5c4af7b0603d24edb904bc.
+
+2026-05-04 11:48:28,945 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:48:35,257 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:48:59,082 - INFO - train_mae: 0.41271627029248564
+
+2026-05-04 11:48:59,082 - INFO - train_mse: 0.33892203950630956
+
+2026-05-04 11:48:59,083 - INFO - train_rmse: 0.5821701121719575
+
+2026-05-04 11:48:59,084 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:49:04,382 - INFO - validation_mae: 0.4668117443529263
+
+2026-05-04 11:49:04,382 - INFO - validation_mse: 0.43848197836374075
+
+2026-05-04 11:49:04,382 - INFO - validation_rmse: 0.6621797175720053
+
+2026-05-04 11:49:04,383 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:49:06,764 - INFO - test_mae: 0.5601604452916056
+
+2026-05-04 11:49:06,764 - INFO - test_mse: 0.5652178687442186
+
+2026-05-04 11:49:06,764 - INFO - test_rmse: 0.7518097290832426
+
+2026-05-04 11:49:06,773 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:49:06,773 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:49:06,773 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 11:49:57,342 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 11:49:57,372 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 11:50:11,078 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:50:16,073 - INFO - Hyperparameter tuning done.
+2026-05-04 11:50:16,073 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 11:50:16,073 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 11:50:24,398 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 11:50:24,398 - INFO - Loading model from run 6ff6ec7f5f4f4c17854701f5c1be1170.
+
+2026-05-04 11:50:25,675 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 11:50:29,723 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 11:50:31,118 - INFO - train_mae: 0.9226443599149564
+
+2026-05-04 11:50:31,118 - INFO - train_mse: 1.2652550274614704
+
+2026-05-04 11:50:31,118 - INFO - train_rmse: 1.124835555742025
+
+2026-05-04 11:50:31,118 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 11:50:31,758 - INFO - validation_mae: 0.8439276941529997
+
+2026-05-04 11:50:31,758 - INFO - validation_mse: 1.1563468687795664
+
+2026-05-04 11:50:31,759 - INFO - validation_rmse: 1.0753357005045292
+
+2026-05-04 11:50:31,759 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 11:50:32,279 - INFO - test_mae: 0.9875362344137052
+
+2026-05-04 11:50:32,279 - INFO - test_mse: 1.463728334924177
+
+2026-05-04 11:50:32,279 - INFO - test_rmse: 1.2098464096422228
+
+2026-05-04 11:50:32,287 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 11:50:32,287 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 11:50:32,287 - INFO - =========== MODEL EVALUATED ===========
+
+2026-05-04 12:05:39,970 - INFO - ========= LOADING AND PREPROCESSING DATA  ========
+
+2026-05-04 12:05:42,496 - INFO - DataFrame loaded from data/raw/MiningProcess_Flotation_Plant_Database.csv.
+2026-05-04 12:05:42,762 - INFO - Data aggregated by 2h, using median
+2026-05-04 12:05:42,765 - INFO - New features with 1 to 2 lags inserted.
+2026-05-04 12:05:42,831 - INFO - Preprocessed data with lags saved as parquet to data/interim/preprocessed.parquet
+
+2026-05-04 12:05:42,831 - INFO - ========= DATA PREPROCESSED SUCCESSFULLY  =========
+
+2026-05-04 12:05:45,050 - INFO - ========== SELECTING FEATURES ==========
+
+2026-05-04 12:05:45,087 - INFO - Preprocessed df loaded from data/interim/preprocessed.parquet
+2026-05-04 12:05:56,472 - INFO - 11 features selected using rank and not considering % Iron Concentrate
+2026-05-04 12:05:56,473 - INFO - List of selected features saved to reports/features/features_selected.txt
+
+2026-05-04 12:05:56,567 - INFO - Data with selected features saved to:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+data/processed/model_test_data.parquet
+
+2026-05-04 12:05:56,567 - INFO - ========== FEATURES SELECTED ==========
+
+2026-05-04 12:06:00,228 - INFO - ========== TRAINING THE MODEL ==========
+
+2026-05-04 12:06:00,254 - INFO - Data from training and validation loaded from:
+data/processed/model_train_data.parquet
+data/processed/model_valid_data.parquet
+
+2026-05-04 12:15:39,713 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 12:15:40,600 - INFO - SSO Token refresh succeeded
+2026-05-04 12:15:48,290 - INFO - Hyperparameter tuning done.
+2026-05-04 12:15:48,291 - INFO - Model parameters saved to: models/model_params.json
+2026-05-04 12:15:48,291 - INFO - ========== MODEL TRAINED ==========
+
+2026-05-04 12:17:02,364 - INFO - =========== EVALUATING MODEL ============
+
+2026-05-04 12:17:02,364 - INFO - Loading model from run 802682f96dfd45d7baaae416c066e448.
+
+2026-05-04 12:17:03,401 - INFO - Loading cached SSO token for wsl-connection
+2026-05-04 12:17:09,525 - INFO - Evaluating dataset 'train' from data/processed/model_train_data.parquet.
+
+2026-05-04 12:17:10,858 - INFO - train_mae: 0.41271627029248564
+
+2026-05-04 12:17:10,858 - INFO - train_mse: 0.33892203950630956
+
+2026-05-04 12:17:10,858 - INFO - train_rmse: 0.5821701121719575
+
+2026-05-04 12:17:10,858 - INFO - Evaluating dataset 'validation' from data/processed/model_valid_data.parquet.
+
+2026-05-04 12:17:11,512 - INFO - validation_mae: 0.4668117443529263
+
+2026-05-04 12:17:11,513 - INFO - validation_mse: 0.43848197836374075
+
+2026-05-04 12:17:11,513 - INFO - validation_rmse: 0.6621797175720053
+
+2026-05-04 12:17:11,513 - INFO - Evaluating dataset 'test' from data/processed/model_test_data.parquet.
+
+2026-05-04 12:17:12,009 - INFO - test_mae: 0.5601604452916056
+
+2026-05-04 12:17:12,010 - INFO - test_mse: 0.5652178687442186
+
+2026-05-04 12:17:12,010 - INFO - test_rmse: 0.7518097290832426
+
+2026-05-04 12:17:12,018 - INFO - Figures saved to: reports/figures/model.
+
+2026-05-04 12:17:12,019 - INFO - Metrics saved to: reports/metrics.
+
+2026-05-04 12:17:12,019 - INFO - =========== MODEL EVALUATED ===========
+

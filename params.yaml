@@ -1,10 +1,10 @@
 all:
   seed: 42
   # MLflow configuration for the project.
-  mlflow_experiment_name: model_opt
+  mlflow_experiment_name: xgboost_opt
   # tag stages -> dev or prd.
   # tag version -> change according to the version of the project.
-  mlflow_experiment_tags: {"stage": "dev", "version": "v0.0.0"}
+  mlflow_experiment_tags: {"stage": "dev", "version": "v1.0.0"}
   mlflow_artifact_location: s3://ds-capacitacao-homero-castro/mlflow/
   mlflow_autolog: false
 
@@ -56,19 +56,13 @@ feature_selection:
 
 train_model:
   hyperparam_tuning: true
-  cv_method: "grid_search"  # "grid_search" or "baysean_opt"
-  # grid_params:
-  #   n_estimators: [100, 500, 1000]
-  #   max_depth: [5, 10, 50]
-  #   learning_rate: [1e-4, 1e-2, 0.1]
-  #   subsample: [0.8, 0.9, 1]
-  #   colsample_bytree: [0.8, 1]
+  cv_method: "baysean_opt"  # "grid_search" or "baysean_opt"
   grid_params:
-    n_estimators: [5, 10]
-    max_depth: [5, 50]
-    learning_rate: [1e-4]
-    subsample: [0.8, 0.9]
-    colsample_bytree: [0.8]
+    n_estimators: [100, 500, 1000]
+    max_depth: [5, 10, 50]
+    learning_rate: [1e-4, 1e-2, 0.1]
+    subsample: [0.8, 0.9, 1]
+    colsample_bytree: [0.8, 1]
   bayesian_params:
     n_estimators:
       type: "int"
@@ -100,7 +94,7 @@ train_model:
   error_metrics_path: "reports/metrics/errors.json"
   model_preds_path: "reports/metrics/valid_preds.npy"
 
-  best_model_run_id: &best_run_id 52ac54b1785142c1b85e4dae529ac4d7
+  best_model_run_id: &best_run_id 802682f96dfd45d7baaae416c066e448
 evaluate_model:
   datasets_to_eval:
     train: *model_train_data_path

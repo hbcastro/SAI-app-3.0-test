@@ -14,8 +14,8 @@ stages:
       size: 1471
     - path: src/utils/data/io.py
       hash: md5
-      md5: d8ff8e1064c815205d914313b39000e1
-      size: 2682
+      md5: bdbb43c5f5c21249b93bbacccf84b11a
+      size: 4716
     - path: src/utils/data/preprocessing.py
       hash: md5
       md5: 0afac3395f41b31542f2397951e4560d
@@ -44,8 +44,8 @@ stages:
       nfiles: 5
     - path: src/utils/data/io.py
       hash: md5
-      md5: d8ff8e1064c815205d914313b39000e1
-      size: 2682
+      md5: bdbb43c5f5c21249b93bbacccf84b11a
+      size: 4716
     - path: src/utils/features/featureengineering.py
       hash: md5
       md5: a6295e923462d3b61df4a064e86971ef
@@ -135,27 +135,33 @@ stages:
       size: 68147
     - path: src/utils/models/modeling.py
       hash: md5
-      md5: e845230bc4cbdc4df9b2b9b584d5cf6b
-      size: 7749
+      md5: 77e804dc19773dc43d8cc5de6c26b96e
+      size: 8414
     params:
       params.yaml:
         train_model:
           hyperparam_tuning: true
-          cv_method: grid_search
+          cv_method: baysean_opt
           grid_params:
             n_estimators:
-            - 5
-            - 10
+            - 100
+            - 500
+            - 1000
             max_depth:
             - 5
+            - 10
             - 50
             learning_rate:
             - 0.0001
+            - 0.01
+            - 0.1
             subsample:
             - 0.8
             - 0.9
+            - 1
             colsample_bytree:
             - 0.8
+            - 1
           bayesian_params:
             n_estimators:
               type: int
@@ -193,15 +199,7 @@ stages:
           model_params_path: models/model_params.json
           error_metrics_path: reports/metrics/errors.json
           model_preds_path: reports/metrics/valid_preds.npy
-    outs:
-    - path: models/model
-      hash: md5
-      md5: 63eb420e2618a08dbe76a892905abba5
-      size: 1280897
-    - path: models/model.joblib
-      hash: md5
-      md5: 626aea5da14f3b75c93d6a1a2e7c72f8
-      size: 30472
+          best_model_run_id: 802682f96dfd45d7baaae416c066e448
   evaluate_model:
     cmd: python src/evaluate_model.py
     deps:
@@ -217,10 +215,6 @@ stages:
       hash: md5
       md5: 3d509fa57286d3ff0b14b2a0a1957316
       size: 68147
-    - path: models/model.joblib
-      hash: md5
-      md5: 626aea5da14f3b75c93d6a1a2e7c72f8
-      size: 30472
     params:
       params.yaml:
         evaluate_model:
@@ -232,16 +226,17 @@ stages:
           target: '% Silica Concentrate'
           figures_folder_path: reports/figures/model
           metrics_folder_path: reports/metrics
+          best_model_run_id: 802682f96dfd45d7baaae416c066e448
     outs:
     - path: reports/metrics/test_predictions.npy
       hash: md5
-      md5: 90f8cdbe6fa4a78b22e240416a1bb9a0
+      md5: f5738a0bca993582aed98ebc13008ae4
       size: 1768
     - path: reports/metrics/train_predictions.npy
       hash: md5
-      md5: 77a4df65588e1fe62e92efd2a95353bd
+      md5: 2561940a34577f6655359fe703afcaba
       size: 11592
     - path: reports/metrics/validation_predictions.npy
       hash: md5
-      md5: 67fadb40de8994a26be52eaa5c983543
+      md5: df3f17d68e1f1c096adb81f7c08f61fb
       size: 3404
