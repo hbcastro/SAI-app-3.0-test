@@ -1,10 +1,10 @@
-# Configurações Globais (Top-level)
+# Global configs (top level)
 line-length = 79
 indent-width = 4
 target-version = "py312"
 
 [lint]
-# Seleção de regras
+
 select = [
     "E",   # Classic PEP 8 errors and warnings
     "W",   # Classic PEP 8 errors and warnings
@@ -20,7 +20,7 @@ select = [
 ]
 
 ignore = []
-# Corrigido: dentro de [lint], use apenas o nome da opção
+
 fixable = ["ALL"]
 unfixable = []
 
@@ -31,7 +31,6 @@ unfixable = []
 [lint.pydocstyle]
 convention = "google"
 
-# Seção de Formatação (Independente do Lint)
 [format]
 quote-style = "double"
 indent-style = "space"
