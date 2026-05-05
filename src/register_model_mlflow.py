@@ -19,13 +19,14 @@ def _main():
     MODEL_ALIAS = params["model_alias"]
 
     register_mlflow_model(
-        model_name= MODEL_NAME,
+        model_name=MODEL_NAME,
         model_path=f"runs:/{MODEL_RUN_ID}/best_model",
         model_tags=MODEL_TAGS,
         model_alias=MODEL_ALIAS,
     )
 
     logging.info("========== MODEL REGISTERED ==========")
+
 
 if __name__ == "__main__":
     _main()

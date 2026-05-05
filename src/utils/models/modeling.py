@@ -54,13 +54,17 @@ def log_data(
     mlflow.log_param("y_train_shape", y_train.shape)
     mlflow.log_param("features", X_train.columns.to_list())
     mlflow.log_param("target", y_train.name)
-    mlflow.log_param('hash_data_train', ''.join(dvc.api.get_url(
-            train_data_path).split('/')[-2:]))
+    mlflow.log_param(
+        "hash_data_train",
+        "".join(dvc.api.get_url(train_data_path).split("/")[-2:]),
+    )
 
     mlflow.log_param("X_val_shape", X_val.shape)
     mlflow.log_param("y_val_shape", y_val.shape)
-    mlflow.log_param('hash_data_val', ''.join(dvc.api.get_url(
-            val_data_path).split('/')[-2:]))
+    mlflow.log_param(
+        "hash_data_val",
+        "".join(dvc.api.get_url(val_data_path).split("/")[-2:]),
+    )
 
 
 def mlflow_callback(res):
@@ -147,7 +151,7 @@ def train_and_evaluate_xgboost(
     )
 
     if cv_method == "baysean_opt":
-        with mlflow.start_run(run_name="Bayesian Opt.") as parent_run: # noqa
+        with mlflow.start_run(run_name="Bayesian Opt.") as parent_run:  # noqa
             mlflow.set_tags(mlflow_experiment_tags)
             mlflow.log_param("model", "XGBoost")
             mlflow.log_param("cv_strategy", "TimeSeriesSplit")
@@ -170,12 +174,12 @@ def train_and_evaluate_xgboost(
                 cv=tscv,
                 scoring=scoring_func,
                 random_state=random_state,
-                n_jobs=-1
+                n_jobs=-1,
             )
             opt.fit(X_train, y_train, callback=mlflow_callback)
 
     if cv_method == "grid_search":
-        with mlflow.start_run(run_name="Grid Search") as parent_run: # noqa
+        with mlflow.start_run(run_name="Grid Search") as parent_run:  # noqa
             mlflow.set_tags(mlflow_experiment_tags)
             mlflow.log_param("model", "XGBoost")
             mlflow.log_param("cv_strategy", "TimeSeriesSplit")
@@ -202,20 +206,17 @@ def train_and_evaluate_xgboost(
             opt.fit(X_train, y_train)
 
             results = opt.cv_results_
-            for i in range(len(results['params'])):
+            for i in range(len(results["params"])):
                 with mlflow.start_run(run_name=f"Iteration_{i}", nested=True):
                     mlflow.log_params(results["params"][i])
                     mlflow.log_metric(
-                        "mean_test_score",
-                        -results["mean_test_score"][i]
+                        "mean_test_score", -results["mean_test_score"][i]
                     )
                     mlflow.log_metric(
-                        "std_test_score",
-                        results["std_test_score"][i]
+                        "std_test_score", results["std_test_score"][i]
                     )
 
     with mlflow.start_run(run_name="Best_cv_model") as run:
-
         log_data(
             train_data_path=train_data_path,
             X_train=X_train,
@@ -228,9 +229,12 @@ def train_and_evaluate_xgboost(
         best_model = opt.best_estimator_
         signature = infer_signature(X_train, best_model.predict(X_train))
 
-        mlflow.xgboost.log_model(best_model, "best_model",
-                                signature=signature,
-                                input_example=X_train.head())
+        mlflow.xgboost.log_model(
+            best_model,
+            "best_model",
+            signature=signature,
+            input_example=X_train.head(),
+        )
         mlflow.log_param("cv_method", cv_method)
         mlflow.log_params(opt.best_params_)
 
@@ -239,7 +243,7 @@ def train_and_evaluate_xgboost(
             param_name="best_model_run_id",
             param_value=run_id,
             anchor_name="best_run_id",
-            stage="train_model"
+            stage="train_model",
         )
 
         mlflow.log_metric("best_cv_score", -opt.best_score_)
@@ -308,9 +312,10 @@ def save_model(model: object, model_path: str) -> None:
     """
     joblib.dump(model, model_path)
 
+
 def load_mlflow_model_by_run_id(
-        log_model_run_id: str
-    ) -> tuple[XGBRegressor, dict]:
+    log_model_run_id: str,
+) -> tuple[XGBRegressor, dict]:
     """
     Configura o MLflow, carrega o modelo do XGBoost e recupera os parâmetros
     originais registrados na run do MLflow.

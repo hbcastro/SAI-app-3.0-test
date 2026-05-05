@@ -1,4 +1,4 @@
-"""Train and tune an XGBoost model using configured DVC and MLflow utilities."""
+"""Train and tune a XGBoost model using configured DVC and MLflow utilities."""
 
 import logging
 
@@ -25,9 +25,6 @@ def _main():
     TRAIN_DATA_PATH = params["model_train_data_path"]
     VALID_DATA_PATH = params["model_valid_data_path"]
     TARGET = params["target"]
-
-    ERROR_METRICS_PATH = params["error_metrics_path"]
-    MODEL_PREDS_PATH = params["model_preds_path"]
 
     MLFLOW_EXPERIMENT_NAME = params["mlflow_experiment_name"]
     MLFLOW_EXPERIMENT_TAGS = params["mlflow_experiment_tags"]
@@ -111,8 +108,6 @@ def _main():
         XGB_model, XGB_params = load_mlflow_model_by_run_id(
             log_model_run_id=BEST_MODEL_RUN_ID
         )
-
-        valid_predictions = XGB_model.predict(X_valid)
 
         save_to_json(XGB_params, MODEL_PARAMS_PATH)
 

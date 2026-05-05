@@ -139,7 +139,7 @@ def save_selected_feat_to_list(selected_feat: list, txt_path: str) -> None:
 
 def load_features_from_txt(filepath: str) -> list[str]:
     """
-    Read and load the features names from a txt file
+    Read and load the features names from a txt file.
 
     Args:
         filepath: path to the txt file to be read.

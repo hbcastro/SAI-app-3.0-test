@@ -19,7 +19,6 @@ def _main():
     configure_logging()
     params = get_params()
 
-    MODEL_PATH = params["model_path"]
     DATASETS_TO_EVAL = params["datasets_to_eval"]
     TARGET = params["target"]
 
