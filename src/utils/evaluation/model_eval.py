@@ -1,3 +1,5 @@
+"""Model evaluation metrics and visualization utilities."""
+
 import mlflow
 import numpy as np
 import pandas as pd

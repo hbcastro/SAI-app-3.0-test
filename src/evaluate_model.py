@@ -1,3 +1,5 @@
+"""Evaluate model predictions using configured DVC and MLflow utilities."""
+
 import logging
 
 import mlflow
@@ -12,7 +14,8 @@ from utils.models.modeling import (
     separate_inputs_outputs,
 )
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
@@ -61,3 +64,7 @@ if __name__ == "__main__":
     logging.info(f"Metrics saved to: {METRICS_FOLDER_PATH}.\n")
 
     logging.info("=========== MODEL EVALUATED ===========\n")
+
+
+if __name__ == "__main__":
+    _main()

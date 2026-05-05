@@ -1,3 +1,5 @@
+"""Train and tune an XGBoost model using configured DVC and MLflow utilities."""
+
 import logging
 
 from skopt.space import Integer, Real
@@ -12,7 +14,8 @@ from utils.models.modeling import (
     train_and_evaluate_xgboost,
 )
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
@@ -116,3 +119,7 @@ if __name__ == "__main__":
         logging.info(f"Model parameters saved to: {MODEL_PARAMS_PATH}\n")
 
         logging.info("========== TRAINED MODEL SELECTED ==========\n")
+
+
+if __name__ == "__main__":
+    _main()

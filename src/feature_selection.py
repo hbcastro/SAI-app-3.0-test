@@ -1,3 +1,5 @@
+"""Select features from the preprocessed dataset for model training."""
+
 import logging
 
 from utils.data.io import load_parquet_data, save_df_as_parquet
@@ -8,7 +10,8 @@ from utils.features.featureengineering import (
     save_selected_feat_to_list,
 )
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
@@ -72,3 +75,7 @@ if __name__ == "__main__":
     )
 
     logging.info("========== FEATURES SELECTED ==========\n")
+
+
+if __name__ == "__main__":
+    _main()

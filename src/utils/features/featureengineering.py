@@ -1,3 +1,5 @@
+"""Feature engineering, selection, and data splitting utilities."""
+
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.feature_selection import mutual_info_regression
