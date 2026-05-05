@@ -1,41 +1,38 @@
-# Same as Flake8.
+# Configurações Globais (Top-level)
 line-length = 79
 indent-width = 4
 target-version = "py312"
 
+[lint]
+# Seleção de regras
 select = [
-    "E", # Classic PEP 8 errors and warnings
-    "W", # Classic PEP 8 errors and warnings
-    "F", # Pyflakes
-    "I", # isort
-    "B", # flake8-bugbear
-    "UP", # pyupgrade
+    "E",   # Classic PEP 8 errors and warnings
+    "W",   # Classic PEP 8 errors and warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
     "SIM", # flake8-simplify
     "NPY", # NumPy-style suggestions
-    "PD", # pandas-vet
-    "D1", # Docstring presence and formatting
-    "D4", # Docstring content
+    "PD",  # pandas-vet
+    "D1",  # Docstring presence and formatting
+    "D4",  # Docstring content
 ]
 
 ignore = []
-
-exclude = [
-
-]
-
-# Allow fix for all enabled rules (when `--fix`) is provided.
+# Corrigido: dentro de [lint], use apenas o nome da opção
 fixable = ["ALL"]
 unfixable = []
 
-[per-file-ignores]
+[lint.per-file-ignores]
 "tests/**" = ["D1"]
-"**/__init__.py" = ["F401"]
+"**/__init__.py" = ["F401", "D104"]
 
-[pydocstyle]
+[lint.pydocstyle]
 convention = "google"
 
+# Seção de Formatação (Independente do Lint)
 [format]
-# Ruff's formatting configurations were maintained.
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false

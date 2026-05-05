@@ -135,10 +135,12 @@ def test_get_params_missing_stage_fn(params_without_all, mock_yaml_file):
     Expected Outcome:
         A KeyError is raised with an appropriate error message.
     """
-    with patch("builtins.open", mock_yaml_file(params_without_all)):
-        with pytest.raises(KeyError) as exc_info:
-            get_params(stage_fn="nonexistent_stage")
-        assert "Is the stage file name" in str(exc_info.value)
+    with (
+        patch("builtins.open", mock_yaml_file(params_without_all)),
+        pytest.raises(KeyError) as exc_info,
+    ):
+        get_params(stage_fn="nonexistent_stage")
+    assert "Is the stage file name" in str(exc_info.value)
 
 
 def test_get_params_with_inferred_stage_fn_and_all(
@@ -156,16 +158,18 @@ def test_get_params_with_inferred_stage_fn_and_all(
         parameters.
     """
     test_argv = ["stage1.py"]
-    with patch.object(sys, "argv", test_argv):
-        with patch("builtins.open", mock_yaml_file(params_with_all)):
-            params = get_params()
-            expected = {
-                "learning_rate": 0.001,
-                "batch_size": 32,
-                "epochs": 10,
-                "optimizer": "adam",
-            }
-            assert params == expected
+    with (
+        patch.object(sys, "argv", test_argv),
+        patch("builtins.open", mock_yaml_file(params_with_all)),
+    ):
+        params = get_params()
+        expected = {
+            "learning_rate": 0.001,
+            "batch_size": 32,
+            "epochs": 10,
+            "optimizer": "adam",
+        }
+        assert params == expected
 
 
 def test_get_params_with_inferred_stage_fn_without_all(
@@ -182,14 +186,16 @@ def test_get_params_with_inferred_stage_fn_without_all(
         parameters.
     """
     test_argv = ["stage1.py"]
-    with patch.object(sys, "argv", test_argv):
-        with patch("builtins.open", mock_yaml_file(params_without_all)):
-            params = get_params()
-            expected = {
-                "epochs": 10,
-                "optimizer": "adam",
-            }
-            assert params == expected
+    with (
+        patch.object(sys, "argv", test_argv),
+        patch("builtins.open", mock_yaml_file(params_without_all)),
+    ):
+        params = get_params()
+        expected = {
+            "epochs": 10,
+            "optimizer": "adam",
+        }
+        assert params == expected
 
 
 def test_get_params_missing_all_and_stage(params_without_all, mock_yaml_file):
@@ -203,11 +209,13 @@ def test_get_params_missing_all_and_stage(params_without_all, mock_yaml_file):
         A KeyError is raised with an appropriate error message.
     """
     test_argv = ["nonexistent_stage.py"]
-    with patch.object(sys, "argv", test_argv):
-        with patch("builtins.open", mock_yaml_file(params_without_all)):
-            with pytest.raises(KeyError) as exc_info:
-                get_params()
-            assert "Is the stage file name" in str(exc_info.value)
+    with (
+        patch.object(sys, "argv", test_argv),
+        patch("builtins.open", mock_yaml_file(params_without_all)),
+        pytest.raises(KeyError) as exc_info,
+    ):
+        get_params()
+    assert "Is the stage file name" in str(exc_info.value)
 
 
 def test_get_params_yaml_not_found():
@@ -220,6 +228,8 @@ def test_get_params_yaml_not_found():
     Expected Outcome:
         A FileNotFoundError is raised.
     """
-    with patch("builtins.open", side_effect=FileNotFoundError):
-        with pytest.raises(FileNotFoundError):
-            get_params(stage_fn="stage1")
+    with (
+        patch("builtins.open", side_effect=FileNotFoundError),
+        pytest.raises(FileNotFoundError),
+    ):
+        get_params(stage_fn="stage1")
