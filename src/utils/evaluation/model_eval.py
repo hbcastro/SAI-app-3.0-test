@@ -76,7 +76,9 @@ def evaluate_prediction(
     errors = {
         f"{dataset_name}_mae": mean_absolute_error(df_true_outputs, preds),
         f"{dataset_name}_mse": mean_squared_error(df_true_outputs, preds),
-        f"{dataset_name}_rmse": root_mean_squared_error(df_true_outputs, preds)
+        f"{dataset_name}_rmse": root_mean_squared_error(
+            df_true_outputs, preds
+        ),
     }
 
     mlflow.log_metrics(errors)

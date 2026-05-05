@@ -33,21 +33,19 @@ def _main():
 
     if HYPERPARAM_TUNIG:
         if CV_METHOD == "baysean_opt":
-            HYPERPARAMS = params['bayesian_params']
+            HYPERPARAMS = params["bayesian_params"]
             search_spaces = {}
 
             for param_name, settings in HYPERPARAMS.items():
-                p_type = settings['type']
-                p_range = settings['range']
+                p_type = settings["type"]
+                p_range = settings["range"]
 
                 if p_type == "int":
                     search_spaces[param_name] = Integer(p_range[0], p_range[1])
                 elif p_type == "real":
-                    prior = settings.get('prior', 'uniform')
+                    prior = settings.get("prior", "uniform")
                     search_spaces[param_name] = Real(
-                        p_range[0],
-                        p_range[1],
-                        prior=prior
+                        p_range[0], p_range[1], prior=prior
                     )
             HYPERPARAMS = search_spaces
         else:
@@ -91,14 +89,11 @@ def _main():
 
         save_to_json(model_params, MODEL_PARAMS_PATH)
 
-        logging.info(
-            f"Model parameters saved to: {MODEL_PARAMS_PATH}"
-        )
+        logging.info(f"Model parameters saved to: {MODEL_PARAMS_PATH}")
 
         logging.info("========== MODEL TRAINED ==========\n")
 
     else:
-
         BEST_MODEL_RUN_ID = params["best_model_run_id"]
 
         df_valid = load_parquet_data(VALID_DATA_PATH)

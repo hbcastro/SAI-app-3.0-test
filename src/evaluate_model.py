@@ -34,7 +34,6 @@ def _main():
     XGB_model, _ = load_mlflow_model_by_run_id(BEST_MODEL_RUN_ID)
 
     with mlflow.start_run(run_id=BEST_MODEL_RUN_ID):
-
         for dataset_name, data_path in DATASETS_TO_EVAL.items():
             logging.info(
                 f"Evaluating dataset '{dataset_name}' from {data_path}.\n"
