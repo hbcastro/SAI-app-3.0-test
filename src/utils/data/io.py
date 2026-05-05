@@ -1,6 +1,4 @@
-"""
-Module with functions to load and save data
-"""
+"""Module with functions to load and save data."""
 
 from pathlib import Path
 
@@ -114,6 +112,7 @@ def save_df_as_parquet(df: pd.DataFrame, filepath: str) -> None:
             f"{filepath}: {e}"
         ) from e
 
+
 def write_param_on_yaml(
     param_name: str,
     param_value: str | int | float | dict | list,
@@ -121,27 +120,30 @@ def write_param_on_yaml(
     stage: str = "all",
     yaml_path: str = "params.yaml",
 ) -> None:
-    """Escreve ou atualiza um parâmetro em um arquivo YAML em um estágio
-        específico.
+    """Write or update a parameter in a YAML file at a specific stage.
 
-    Lê um arquivo YAML existente, adiciona ou atualiza o valor do parâmetro
-    dentro do escopo do estágio definido e salva as alterações preservando
-    a formatação e as aspas originais.
+    Reads an existing YAML file, adds or updates the parameter value within
+    the scope of the defined stage, and saves the changes while preserving
+    original formatting and quotes. Supports YAML anchors for parameter
+    references across multiple stages.
 
     Args:
-        param_name (str): O nome do parâmetro a ser inserido ou atualizado.
-        param_value (str | int | float | dict | list): O valor do parâmetro.
-            Aceita tipos primitivos e estruturas de dados complexas.
-        stage (str, optional): O escopo/estágio do pipeline no YAML onde o
-            parâmetro será salvo. Defaults to "all".
-        yaml_path (str, optional): O caminho para o arquivo YAML.
-            Defaults to "params.yaml".
+        param_name: The name of the parameter to insert or update.
+        param_value: The parameter value. Accepts primitive types (str, int,
+            float) and complex data structures (dict, list).
+        anchor_name: Optional YAML anchor name to create a reference that
+            can be reused across stages. Defaults to None.
+        stage: The scope/stage of the pipeline in YAML where the parameter
+            will be saved. Defaults to "all".
+        yaml_path: Path to the YAML file. Defaults to "params.yaml".
+
+    Returns:
+        None
 
     Raises:
-        FileNotFoundError: Se o arquivo especificado em `yaml_path`
-            não existir.
-        TypeError: Se a estrutura do YAML lido não for compatível com um
-            dicionário.
+        FileNotFoundError: If the file specified in yaml_path does not exist.
+        TypeError: If the loaded YAML structure is not compatible with a
+            dictionary.
     """
     yaml = YAML()
     yaml.preserve_quotes = True
@@ -162,7 +164,8 @@ def write_param_on_yaml(
         params[stage][param_name] = anchored_string
 
         for s in params:
-            if (s != stage
+            if (
+                s != stage
                 and isinstance(params[s], dict)
                 and param_name in params[s]
             ):

@@ -1,6 +1,4 @@
-"""
-Functions needed to load parameters from params.yaml tracked with DVC
-"""
+"""Functions needed to load parameters from params.yaml tracked with DVC."""
 
 import os
 import sys
@@ -14,9 +12,11 @@ def get_params(stage_fn: str = None):
 
     The stage name is inferred from the name of the python file that calls this
     function.
+
     Args:
         stage_fn (str): Name of the stage. If None, the name of the file
             that calls this function is used. Defaults to None.
+
     Returns:
         dict with parameters for the stage
     Raises:
@@ -27,20 +27,22 @@ def get_params(stage_fn: str = None):
         stage_fn = os.path.basename(sys.argv[0]).replace(".py", "")
 
     try:
-        params = yaml.safe_load(open("params.yaml"))[stage_fn]
+        with open("params.yaml", encoding="utf-8") as f:
+            params = yaml.safe_load(f)[stage_fn]
     except KeyError as exc:
         print(f'ERROR: Key "{stage_fn}" not in parameters.yaml.')
         raise KeyError(
-            f"Is the stage file name ({sys.argv[0]}) " +
-            "the same as the stage name in params.yaml?"
+            f"Is the stage file name ({sys.argv[0]}) "
+            + "the same as the stage name in params.yaml?"
         ) from exc
     try:
-        all_params = yaml.safe_load(open("params.yaml"))["all"]
+        with open("params.yaml", encoding="utf-8") as f:
+            all_params = yaml.safe_load(f)["all"]
         params = {**params, **all_params}
     except KeyError:
         print(
-            'WARNING: Key "all" not in parameters.yaml.' +
-            "Only returning stage parameters."
+            'WARNING: Key "all" not in parameters.yaml.'
+            + "Only returning stage parameters."
         )
 
     return params

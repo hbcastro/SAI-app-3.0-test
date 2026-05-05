@@ -1,3 +1,5 @@
+"""Split preprocessed data into train, validation, and test sets."""
+
 import logging
 
 from utils.data.io import load_parquet_data, save_df_as_parquet
@@ -5,7 +7,8 @@ from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
 from utils.features.featureengineering import data_split
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
@@ -33,3 +36,7 @@ if __name__ == "__main__":
     )
 
     logging.info("========== DATA SPLITTED ==========\n")
+
+
+if __name__ == "__main__":
+    _main()

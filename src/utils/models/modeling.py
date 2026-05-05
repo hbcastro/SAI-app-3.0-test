@@ -1,3 +1,5 @@
+"""Model training, evaluation, and MLflow logging utilities."""
+
 import json
 import os
 
@@ -26,6 +28,23 @@ def log_data(
     X_val,
     y_val,
 ) -> None:
+    """Log dataset metadata to MLflow.
+
+    The function logs repository commit information and metadata for both
+    training and validation datasets, including shapes, feature names, target
+    name, and DVC content hashes.
+
+    Args:
+        train_data_path: Path to the training dataset tracked by DVC.
+        X_train: Training feature DataFrame.
+        y_train: Training target Series.
+        val_data_path: Path to the validation dataset tracked by DVC.
+        X_val: Validation feature DataFrame.
+        y_val: Validation target Series.
+
+    Returns:
+        None
+    """
 
     repo = Repo(".")
     commit_hash = repo.head.commit.hexsha
@@ -35,17 +54,33 @@ def log_data(
     mlflow.log_param("y_train_shape", y_train.shape)
     mlflow.log_param("features", X_train.columns.to_list())
     mlflow.log_param("target", y_train.name)
-    mlflow.log_param('hash_data_train', ''.join(dvc.api.get_url(
-            train_data_path).split('/')[-2:]))
+    mlflow.log_param(
+        "hash_data_train",
+        "".join(dvc.api.get_url(train_data_path).split("/")[-2:]),
+    )
 
     mlflow.log_param("X_val_shape", X_val.shape)
     mlflow.log_param("y_val_shape", y_val.shape)
-    mlflow.log_param('hash_data_val', ''.join(dvc.api.get_url(
-            val_data_path).split('/')[-2:]))
+    mlflow.log_param(
+        "hash_data_val",
+        "".join(dvc.api.get_url(val_data_path).split("/")[-2:]),
+    )
 
 
 def mlflow_callback(res):
-    # Forma robusta de pegar os nomes dos parâmetros no skopt
+    """Log a Bayesian optimization trial to MLflow.
+
+    This callback extracts the parameter names and values from the optimization
+    result object, then writes the current trial as a nested MLflow run with
+    its parameters and score.
+
+    Args:
+        res: Optimization result object returned by a Bayesian search.
+
+    Returns:
+        None
+    """
+
     param_names = [d.name for d in res.space.dimensions]
     param_values = res.x_iters[-1]
     params_dict = dict(zip(param_names, param_values, strict=True))
@@ -74,20 +109,33 @@ def train_and_evaluate_xgboost(
     mlflow_artifact_location: str,
     mlflow_autolog: bool,
 ) -> tuple[XGBRegressor, dict]:
-    """
-    Train and evaluate a xgboost with hiperparameter tuning through grid
-    search.
+    """Train and evaluate an XGBoost model with MLflow logging.
+
+    The function creates or uses an MLflow experiment, trains an XGBoost model
+    using either Bayesian optimization or grid search over the provided
+    hyperparameters, and logs data metadata, parameters, metrics, and the best
+    model to MLflow.
 
     Args:
-        optimization_params: dictionary with the name and the range of the
-            parameter;
-        X_train: input data for training
-        y_train: labels for training
-        X_valid: input data for validation
-        y_valid: labels for validation
+        hyperparams: Hyperparameter search space or grid for model tuning.
+        train_data_path: Path to the training dataset tracked by DVC.
+        X_train: Training feature DataFrame.
+        y_train: Training target Series.
+        val_data_path: Path to the validation dataset tracked by DVC.
+        X_valid: Validation feature DataFrame.
+        y_valid: Validation target Series.
+        random_state: Seed used for reproducibility.
+        n_splits_cv: Number of splits for time-series cross-validation.
+        scoring_func: Scoring function name for model evaluation.
+        cv_method: Cross-validation method: "baysean_opt" or "grid_search".
+        mlflow_experiment_name: MLflow experiment name.
+        mlflow_experiment_tags: Tags to apply to MLflow runs.
+        mlflow_artifact_location: Artifact storage location for MLflow.
+        mlflow_autolog: Flag to enable MLflow autologging.
 
     Returns:
-        tuple: model and its parameters
+        tuple[XGBRegressor, dict]: The best trained XGBoost estimator and the
+            parameters logged for the best run.
     """
     create_mlflow_experiment(
         artifact_location=mlflow_artifact_location,
@@ -103,7 +151,7 @@ def train_and_evaluate_xgboost(
     )
 
     if cv_method == "baysean_opt":
-        with mlflow.start_run(run_name="Bayesian Opt.") as parent_run: # noqa
+        with mlflow.start_run(run_name="Bayesian Opt.") as parent_run:  # noqa
             mlflow.set_tags(mlflow_experiment_tags)
             mlflow.log_param("model", "XGBoost")
             mlflow.log_param("cv_strategy", "TimeSeriesSplit")
@@ -126,12 +174,12 @@ def train_and_evaluate_xgboost(
                 cv=tscv,
                 scoring=scoring_func,
                 random_state=random_state,
-                n_jobs=-1
+                n_jobs=-1,
             )
             opt.fit(X_train, y_train, callback=mlflow_callback)
 
     if cv_method == "grid_search":
-        with mlflow.start_run(run_name="Grid Search") as parent_run: # noqa
+        with mlflow.start_run(run_name="Grid Search") as parent_run:  # noqa
             mlflow.set_tags(mlflow_experiment_tags)
             mlflow.log_param("model", "XGBoost")
             mlflow.log_param("cv_strategy", "TimeSeriesSplit")
@@ -158,20 +206,17 @@ def train_and_evaluate_xgboost(
             opt.fit(X_train, y_train)
 
             results = opt.cv_results_
-            for i in range(len(results['params'])):
+            for i in range(len(results["params"])):
                 with mlflow.start_run(run_name=f"Iteration_{i}", nested=True):
                     mlflow.log_params(results["params"][i])
                     mlflow.log_metric(
-                        "mean_test_score",
-                        -results["mean_test_score"][i]
+                        "mean_test_score", -results["mean_test_score"][i]
                     )
                     mlflow.log_metric(
-                        "std_test_score",
-                        results["std_test_score"][i]
+                        "std_test_score", results["std_test_score"][i]
                     )
 
     with mlflow.start_run(run_name="Best_cv_model") as run:
-
         log_data(
             train_data_path=train_data_path,
             X_train=X_train,
@@ -184,9 +229,12 @@ def train_and_evaluate_xgboost(
         best_model = opt.best_estimator_
         signature = infer_signature(X_train, best_model.predict(X_train))
 
-        mlflow.xgboost.log_model(best_model, "best_model",
-                                signature=signature,
-                                input_example=X_train.head())
+        mlflow.xgboost.log_model(
+            best_model,
+            "best_model",
+            signature=signature,
+            input_example=X_train.head(),
+        )
         mlflow.log_param("cv_method", cv_method)
         mlflow.log_params(opt.best_params_)
 
@@ -195,7 +243,7 @@ def train_and_evaluate_xgboost(
             param_name="best_model_run_id",
             param_value=run_id,
             anchor_name="best_run_id",
-            stage="train_model"
+            stage="train_model",
         )
 
         mlflow.log_metric("best_cv_score", -opt.best_score_)
@@ -234,7 +282,7 @@ def save_to_json(info: dict, filepath: str) -> None:
     Saves any info to a json file.
 
     Args:
-        model_params: parameters of the model to be saved;
+        info: data to be saved;
         filepath: location of the json file
     """
     with open(filepath, "w", encoding="utf-8") as f:
@@ -264,9 +312,10 @@ def save_model(model: object, model_path: str) -> None:
     """
     joblib.dump(model, model_path)
 
+
 def load_mlflow_model_by_run_id(
-        log_model_run_id: str
-    ) -> tuple[XGBRegressor, dict]:
+    log_model_run_id: str,
+) -> tuple[XGBRegressor, dict]:
     """
     Configura o MLflow, carrega o modelo do XGBoost e recupera os parâmetros
     originais registrados na run do MLflow.

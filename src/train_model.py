@@ -1,3 +1,5 @@
+"""Train and tune a XGBoost model using configured DVC and MLflow utilities."""
+
 import logging
 
 from skopt.space import Integer, Real
@@ -12,7 +14,8 @@ from utils.models.modeling import (
     train_and_evaluate_xgboost,
 )
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
@@ -23,9 +26,6 @@ if __name__ == "__main__":
     VALID_DATA_PATH = params["model_valid_data_path"]
     TARGET = params["target"]
 
-    ERROR_METRICS_PATH = params["error_metrics_path"]
-    MODEL_PREDS_PATH = params["model_preds_path"]
-
     MLFLOW_EXPERIMENT_NAME = params["mlflow_experiment_name"]
     MLFLOW_EXPERIMENT_TAGS = params["mlflow_experiment_tags"]
     MLFLOW_ARTIFACT_LOCATION = params["mlflow_artifact_location"]
@@ -33,21 +33,19 @@ if __name__ == "__main__":
 
     if HYPERPARAM_TUNIG:
         if CV_METHOD == "baysean_opt":
-            HYPERPARAMS = params['bayesian_params']
+            HYPERPARAMS = params["bayesian_params"]
             search_spaces = {}
 
             for param_name, settings in HYPERPARAMS.items():
-                p_type = settings['type']
-                p_range = settings['range']
+                p_type = settings["type"]
+                p_range = settings["range"]
 
                 if p_type == "int":
                     search_spaces[param_name] = Integer(p_range[0], p_range[1])
                 elif p_type == "real":
-                    prior = settings.get('prior', 'uniform')
+                    prior = settings.get("prior", "uniform")
                     search_spaces[param_name] = Real(
-                        p_range[0],
-                        p_range[1],
-                        prior=prior
+                        p_range[0], p_range[1], prior=prior
                     )
             HYPERPARAMS = search_spaces
         else:
@@ -91,14 +89,11 @@ if __name__ == "__main__":
 
         save_to_json(model_params, MODEL_PARAMS_PATH)
 
-        logging.info(
-            f"Model parameters saved to: {MODEL_PARAMS_PATH}"
-        )
+        logging.info(f"Model parameters saved to: {MODEL_PARAMS_PATH}")
 
         logging.info("========== MODEL TRAINED ==========\n")
 
     else:
-
         BEST_MODEL_RUN_ID = params["best_model_run_id"]
 
         df_valid = load_parquet_data(VALID_DATA_PATH)
@@ -109,10 +104,12 @@ if __name__ == "__main__":
             log_model_run_id=BEST_MODEL_RUN_ID
         )
 
-        valid_predictions = XGB_model.predict(X_valid)
-
         save_to_json(XGB_params, MODEL_PARAMS_PATH)
 
         logging.info(f"Model parameters saved to: {MODEL_PARAMS_PATH}\n")
 
         logging.info("========== TRAINED MODEL SELECTED ==========\n")
+
+
+if __name__ == "__main__":
+    _main()

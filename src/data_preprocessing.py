@@ -1,3 +1,5 @@
+"""Preprocess raw data for the DVC pipeline."""
+
 import logging
 
 from utils.data.io import load_csv_data, save_df_as_parquet
@@ -5,7 +7,8 @@ from utils.data.preprocessing import aggregate_data, insert_lag
 from utils.dvc.dvclogging import configure_logging
 from utils.dvc.params import get_params
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
@@ -44,3 +47,7 @@ if __name__ == "__main__":
         )
 
     logging.info("========= DATA PREPROCESSED SUCCESSFULLY  =========\n")
+
+
+if __name__ == "__main__":
+    _main()

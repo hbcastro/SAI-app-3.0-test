@@ -1,3 +1,5 @@
+"""Evaluate model predictions using configured DVC and MLflow utilities."""
+
 import logging
 
 import mlflow
@@ -12,11 +14,11 @@ from utils.models.modeling import (
     separate_inputs_outputs,
 )
 
-if __name__ == "__main__":
+
+def _main():
     configure_logging()
     params = get_params()
 
-    MODEL_PATH = params["model_path"]
     DATASETS_TO_EVAL = params["datasets_to_eval"]
     TARGET = params["target"]
 
@@ -32,7 +34,6 @@ if __name__ == "__main__":
     XGB_model, _ = load_mlflow_model_by_run_id(BEST_MODEL_RUN_ID)
 
     with mlflow.start_run(run_id=BEST_MODEL_RUN_ID):
-
         for dataset_name, data_path in DATASETS_TO_EVAL.items():
             logging.info(
                 f"Evaluating dataset '{dataset_name}' from {data_path}.\n"
@@ -61,3 +62,7 @@ if __name__ == "__main__":
     logging.info(f"Metrics saved to: {METRICS_FOLDER_PATH}.\n")
 
     logging.info("=========== MODEL EVALUATED ===========\n")
+
+
+if __name__ == "__main__":
+    _main()

@@ -1,5 +1,6 @@
 """Manage MLflow credentials and use."""
 
+import contextlib
 import logging
 import os
 import random
@@ -7,6 +8,7 @@ import random
 import mlflow
 import numpy as np
 from dotenv import load_dotenv
+from mlflow.pyfunc import PyFuncModel
 
 
 def config_mlflow():
@@ -20,10 +22,10 @@ def config_mlflow():
     os.environ["MLFLOW_TRACKING_PASSWORD"] = POSTGRES_PASSWORD
     os.environ["POSTGRES_DB_MLFLOW"] = POSTGRES_DB_MLFLOW
     os.environ["MLFLOW_TRACKING_URI"] = (
-        f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}/{POSTGRES_DB_MLFLOW}" # noqa E501
+        f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}/{POSTGRES_DB_MLFLOW}"  # noqa E501
     )
     os.environ["PYTHONHASHSEED"] = str(2506)
-    np.random.seed(2506)
+    np.random.Generator(2506)
     random.seed(2506)
 
 
@@ -47,12 +49,10 @@ def create_mlflow_experiment(
     """
     config_mlflow()
 
-    try:
+    with contextlib.suppress(mlflow.exceptions.MlflowException):
         mlflow.create_experiment(
             name=experiment_name, artifact_location=artifact_location
         )
-    except mlflow.exceptions.MlflowException:
-        pass
 
     mlflow.set_experiment(experiment_name)
 
@@ -120,7 +120,7 @@ def get_last_updated_experiment() -> str:
 
 def load_registered_model_by_name(
     model_name: str,
-) -> mlflow.pyfunc.PyFuncModel:
+) -> PyFuncModel:
     """
     Loads a pre-trained model from an MLflow server.
 
