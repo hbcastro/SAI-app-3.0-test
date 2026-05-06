@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Padrão de Projeto - Inteligência Industrial IHM.
 ==============================
 
@@ -51,3 +52,7 @@ root
         │  
         └── visualization -> Funções/classes para visualização  
 ```
+=======
+# SAI-app-3.0-test
+Repository for testing SAI App 3.0.
+>>>>>>> f2c8c62c6fbb66bb502cbed19cb3bbe4009ff5d9
